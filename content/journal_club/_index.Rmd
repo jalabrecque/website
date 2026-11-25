@@ -14,14 +14,14 @@ output:
 
 ## Next session
 
-**Date:** November 13 at 13h (CET) — [sign up below](#subscribe-to-the-mailing-list) to receive a link to the meeting
+**Date:** November 27 at 13h (CET) — [sign up below](#subscribe-to-the-mailing-list) to receive a link to the meeting
 
-**Paper:** [From Claim to Brain: A Public and Patient Involvement and Engagement Project on how Causal Language is interpreted in Healthcare Studies](https://doi.org/10.1093/ajeadv/uuag042)
+**Paper:** [Inferential Statistics and Direct versus Inverse Problems](https://pubmed.ncbi.nlm.nih.gov/40119642/)
 
 
 
 <!-- ![](epidemiology x.png) -->
-[![](paper_screenshot.png)](https://doi.org/10.1093/ajeadv/uuag042)
+[![](paper_screenshot.png)](https://pubmed.ncbi.nlm.nih.gov/40119642/)
 
 <br>
 
@@ -35,7 +35,7 @@ output:
 | October 16 |Yanai and Lercher 2019 | [Night science](https://pmc.ncbi.nlm.nih.gov/articles/PMC6712672/)|
 | October 30 |Collyer 2026 |[Epistemic cultures, knowledge types, and disciplinary tensions in population health research: An international interview study](https://www.sciencedirect.com/science/article/pii/S0277953626008634) |
 | November 13 |Bassett et al 2026 |[From Claim to Brain: A Public and Patient Involvement and Engagement Project on how Causal Language is interpreted in Healthcare Studies](https://doi.org/10.1093/ajeadv/uuag042) |
-| November 27 | | |
+| November 27 |Naimi and Whitcomb 2025 |[Inferential Statistics and Direct versus Inverse Problems](https://pubmed.ncbi.nlm.nih.gov/40119642/) |
 | December 11 | | |
 
 [→ Previous sessions](https://www.jeremylabrecque.org/journal_club/previous_sessions)

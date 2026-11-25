@@ -32,6 +32,12 @@ Your challenge begins with an insubordinate coauthor (don't they want an extra p
 ### What is this research for?
 
 ```
+To: you@university.org
+From: <Annoying co-author> <middle.author@university.org>
+Date: 
+
+
+
 Dear first author,
 
 Clearly a lot of work has gone into this paper. But it's not clear to me what the goal of your paper is. in your objective sentence you say it's “to estimate the association between taking vitamin B supplements and dementia risk.” Is this association meant to be something [descriptive, predictive or causal](https://www.tandfonline.com/doi/full/10.1080/09332480.2019.1579578)? Or do you really just want to know an association? 
@@ -60,11 +66,31 @@ Institute for Better Research Questions
 ## which | gate | 2,3
 ### Which association is “the” association?
 
-Your coauthor turns to your methods section: you adjusted for five covariates chosen with a causal graph (age, sex, baseline cognition, APOE and education).
+```
+To: you@university.org
+From: <Annoying co-author> <middle.author@university.org>
+Date: 
 
-There are many associations between supplement use and dementia: crude, adjusted for age and sex, adjusted for those five covariates, adjusted for some other set. Each is a different quantity to estimate, whether or not the numbers differ.
 
-“The association” names none of them. Which one do you mean?
+Dear first author,
+
+Could be more specific about what you mean by the association? There are many, many associations that could be estimated between vitamin supplements and dementia:
+
+- the crude association
+- the association adjusted for age and sex
+- the association adjusting for all possible confounders
+- the association adjusted for the variables you chose to adjust for in your analysis (age, sex, baseline cognition, APOE and education). 
+- and many, many more
+
+These are all different associations which could qualify as "the" association. Which one do you mean?
+
+Best,
+
+Middle author
+Institute for Better Research Questions
+
+```
+
 
 - [The crude one](crude)
 - [The one adjusted for my five covariates](spec)
@@ -76,7 +102,7 @@ There are many associations between supplement use and dementia: crude, adjusted
 ## many | lesson | 2,2
 ### There are as many associations as analyses
 
-Every set of adjustment variables defines a different statistical estimand. A research question that does not say which one it wants has not said what it wants.
+The words "the association" imply there is one association that you are interested in. The associations listed before all estimate different things. They cannot, therefore, all be "the association". You must choose one. 
 
 - [Back to the gate](which)
 
@@ -85,31 +111,33 @@ Every set of adjustment variables defines a different statistical estimand. A re
 ## crude | gate | 2,4
 ### The crude comparison
 
-A crude comparison of dementia risk in users and non-users is a perfectly good thing to want. It is a description.
+A crude comparison of dementia risk in users and non-users is a perfectly good thing to want. It answers a descriptive question. 
 
-But your methods adjust for five covariates chosen with a causal graph. Why?
+But your methods section say you used a causal graph which suggested adjusted for age, sex, baseline cognition, APOE and education. Why did you choose to adjust for these variables?
 
-- [Drop the adjustment. I only want the comparison.](desc1)
-- [Keep adjusting, otherwise it is confounded](confof)
+- [You're right. I shouldn't have adjusted. I only want the comparison.](desc1)
+- [They are confounders and so I need to adjust for them.](confof)
 
 > Source: BMJ 2026, “Non-causal language in descriptive or predictive research questions”
 
 ## confof | lesson | 3,4
 ### Confounded relative to what?
 
-Confounding is defined only once a causal estimand is defined: a confounder is a problem for an effect. Before you know which confounding to worry about, you need a question that can be confounded.
+If your question is truly descriptive, then you don't need to adjust for confounding. Only if you are answering a causal question are you required to control all confounding. 
 
-If you want to remove confounding, your goal is causal.
+It's ok to adjust for variables in a descriptive study, but they are chosen for other reasons than to control confounding [link to maladjustment Kaufman paper].
+
+If you say you are adjusting for these variables because you want to control all confounding, you are admitting your question is causal.
 
 - [So my question is causal](admit)
-- [I will name the covariates in the question instead](spec)
+- [Tell me more about adjustment to answer descriptive questions](spec)
 
 > Source: EJE commentary, Problem 1; talk “What is the causal effect?”, Oct 2026
 
 ## spec | gate | 3,3
 ### Can I just be more specific?
 
-New objective: “the association between vitamin B use and dementia, adjusted for age, sex, baseline cognition, APOE and education.”
+If your question is descriptive and you want to adjust for age, sex, baseline cognition, APOE and education, then your will estimating the difference in dementia risk between people who use vitamin supplements 
 
 Your coauthor: your methods section explains how you chose these covariates. Why choose covariates that are already fixed by your question?
 
