@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Close the backdoor</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet academic puzzle book, not an arcade
+   IDEA: each level is a page of exercises; the DAG is the board
+   PICTURE: the graph itself, large, with paths lighting up on submit
+   COLOUR and TYPE: paper, navy, one red; EB Garamond throughout
+   LAYOUT: running head, board left, rules and status right; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#FAFAF7,#0f1a2b);--ink:light-dark(#14213D,#E8ECF2);--navy:light-dark(#0E2E57,#9DB4D3);--mute:light-dark(#7A8597,#8E9AAD);--rule:light-dark(#D9DEE6,#2a3a52);--red:light-dark(#C8102E,#F07080);--ok:light-dark(#1E7A46,#6FD19A);--panel:light-dark(#EEF1F5,#16243a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.45 'EB Garamond',Georgia,serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 40px}
+.head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--navy);padding-bottom:8px;font-style:italic;color:var(--mute);font-size:16px;gap:12px;flex-wrap:wrap}
+.head a{color:inherit}
+h1{font-weight:400;font-size:clamp(34px,4.5vw,50px);color:var(--navy);margin:22px 0 2px;line-height:1.05}
+.sub{color:var(--mute);font-style:italic;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.board{position:relative;border-top:2px solid var(--navy);border-bottom:1px solid var(--rule);min-height:420px}
+.board svg{display:block;width:100%;height:auto}
+.node{cursor:pointer}.node.fixed,.node.u{cursor:default}
+.node text{font:italic 600 26px 'EB Garamond',Georgia,serif;fill:var(--ink);dominant-baseline:central;text-anchor:middle;pointer-events:none}
+.node.u text{fill:var(--mute)}
+.node .hit{fill:transparent}
+.node .box{fill:none;stroke:var(--ink);stroke-width:2.5}
+.node:focus{outline:none}.node:focus-visible .ring{stroke:var(--navy);stroke-width:2;stroke-dasharray:3 3}
+.edge{stroke:var(--mute);stroke-width:1.8;fill:none}
+.edge.open{stroke:var(--red);stroke-width:3.5}
+.edge.causal{stroke:var(--ok);stroke-width:3.5}
+.meta{display:flex;gap:22px;flex-wrap:wrap;font-size:17px;margin-bottom:14px}
+.meta b{font-weight:600;color:var(--navy)}
+.lives{color:var(--red);letter-spacing:2px}
+.lvl{font-size:15px;font-style:italic;color:var(--mute)}
+h2{font-weight:400;font-size:30px;color:var(--navy);margin:2px 0 8px;line-height:1.1}
+.task{margin:0 0 14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+button{font:500 18px 'EB Garamond',Georgia,serif;min-height:44px;padding:0 16px;border:1px solid var(--navy);border-radius:2px;background:var(--bg);color:var(--navy);cursor:pointer}
+button.primary{background:var(--navy);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.fb{border-top:1px solid var(--navy);border-bottom:1px solid var(--navy);padding:12px 0;margin-top:6px}
+.fb .v{font-style:italic;font-size:21px}
+.fb .v.y{color:var(--ok)}.fb .v.n{color:var(--red)}
+.fb ul{margin:8px 0 0;padding-left:20px;font-size:17px}
+.stars{color:var(--navy);font-size:22px;letter-spacing:3px}
+.legend{font-size:15px;color:var(--mute);font-style:italic;margin-top:10px}
+.rules{font-size:16px;color:var(--mute);margin-top:18px}
+.rules summary{cursor:pointer;color:var(--ink);font-style:italic;min-height:30px}
+.sel{font-style:italic}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.board{min-height:0}}
+@media(prefers-reduced-motion:no-preference){.edge{transition:stroke .25s,stroke-width .25s}.fb{animation:in .25s ease-out}@keyframes in{from{opacity:0}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><span><a href="./">Causal Thinking — exercises</a></span><span id="modeLab">Campaign</span></div>
+  <h1>Close the backdoor</h1>
+  <p class="sub">Choose the smallest set of variables that identifies the effect of the exposure on the outcome.</p>
+  <div class="grid">
+    <div>
+      <div class="board"><svg id="svg" viewBox="0 0 800 520" role="img" aria-label="Directed acyclic graph for this level"></svg></div>
+      <p class="legend">Click a variable to adjust for it (boxed). Grey variables are unmeasured. After you submit, open non-causal paths turn red and causal paths green.</p>
+    </div>
+    <div>
+      <div class="meta"><span>Score <b id="score">0</b></span><span>Lives <span class="lives" id="lives"></span></span><span class="lvl" id="lvlLab"></span></div>
+      <h2 id="title"></h2>
+      <p class="task" id="task"></p>
+      <p class="sel">Adjusting for: <span id="selTxt">nothing</span></p>
+      <div class="btns">
+        <button class="primary" id="submit">Submit</button>
+        <button id="none">No valid set exists</button>
+        <button id="next" hidden>Next level</button>
+      </div>
+      <div id="fb"></div>
+      <details class="rules"><summary>Rules and scoring</summary>
+        <p>An adjustment set is valid if it blocks every non-causal path between the exposure and the outcome, and contains no descendant of the exposure. A path is blocked if it passes through an adjusted non-collider, or through a collider that is not adjusted and has no adjusted descendant.</p>
+        <p>A valid and minimal set earns 3 stars (30 points); a valid but larger set earns 2 (20). An invalid answer costs a life; you can try the level again. Some levels have no valid set using measured variables.</p>
+      </details>
+    </div>
+  </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+// ---------- levels: n = node:[x,y], e = edges, u = unmeasured ----------
+const LEVELS=[
+ {t:"One confounder",n:{L:[400,90],A:[160,400],Y:[640,400]},e:["L>A","L>Y","A>Y"],
+  ex:"L causes both A and Y, so A ← L → Y is an open backdoor path. Adjusting for L closes it."},
+ {t:"A chain of confounders",n:{L1:[160,90],L2:[160,250],A:[160,420],Y:[640,420]},e:["L1>L2","L2>A","L1>Y","A>Y"],
+  ex:"The only backdoor path is A ← L2 ← L1 → Y. Adjusting for either L1 or L2 blocks it, so one variable is enough."},
+ {t:"Don’t adjust for a mediator",n:{L:[400,80],A:[140,400],M:[400,300],Y:[660,400]},e:["L>A","L>Y","A>M","M>Y","A>Y"],
+  ex:"L is a confounder. M is on the causal path A → M → Y: adjusting for it would block part of the effect you want. The answer is {L}."},
+ {t:"M-bias",n:{U1:[160,80],U2:[640,80],C:[400,230],A:[160,420],Y:[640,420]},e:["U1>A","U1>C","U2>C","U2>Y","A>Y"],u:["U1","U2"],
+  ex:"C is associated with both A and Y, but it is a collider on A ← U1 → C ← U2 → Y. That path is already blocked. Adjusting for C would open it. The minimal set is empty."},
+ {t:"An unmeasured confounder with a measured proxy",n:{U:[400,70],L:[160,230],A:[160,420],Y:[640,420]},e:["U>L","L>A","U>Y","A>Y"],u:["U"],
+  ex:"U is unmeasured, but the backdoor path A ← L ← U → Y runs through L. Adjusting for L blocks it."},
+ {t:"Collider descendant",n:{L:[400,60],A:[150,300],Y:[650,300],S:[400,300],D:[400,450]},e:["L>A","L>Y","A>S","Y>S","S>D","A>Y"],
+  ex:"Adjust for L. S and D are descendants of A, and conditioning on D (a descendant of the collider S) would open A → S ← Y."},
+ {t:"Butterfly bias",n:{U1:[150,70],U2:[650,70],C:[400,230],A:[150,420],Y:[650,420]},e:["U1>A","U1>C","U2>C","U2>Y","C>A","C>Y","A>Y"],u:["U2"],
+  ex:"C is a confounder (A ← C → Y) and a collider (U1 → C ← U2). Adjusting for C closes one path but opens A ← U1 → C ← U2 → Y. Adding U1 closes that again: the answer is {C, U1}."},
+ {t:"Two backdoors",n:{L1:[230,80],L2:[570,80],M:[400,260],A:[130,430],Y:[670,430]},e:["L1>A","L1>M","L2>M","L2>Y","M>A","M>Y","A>Y"],
+  ex:"M is a confounder and a collider. Adjusting for M opens A ← L1 → M ← L2 → Y, so you also need L1 or L2. {M, L1} and {M, L2} are both minimal."},
+ {t:"Time-blindness",n:{"A₋₁":[140,90],L:[420,90],A:[420,420],Y:[690,420]},e:["A₋₁>A","A₋₁>Y","L>A","L>Y","A>Y"],u:["A₋₁"],
+  ex:"Past exposure A₋₁ is unmeasured and opens A ← A₋₁ → Y. No set of measured variables closes it, so the effect is not identified here."},
+ {t:"Front-door shaped, but…",n:{U:[400,70],A:[140,420],M:[400,420],Y:[660,420]},e:["U>A","U>Y","A>M","M>Y"],u:["U"],
+  ex:"The backdoor A ← U → Y can’t be closed: U is unmeasured, and M is a descendant of A. No valid adjustment set exists (although the front-door criterion could identify the effect, which is a different strategy)."},
+];
+// ---------- graph helpers ----------
+function parse(L){const N=Object.keys(L.n),E=L.e.map(s=>s.split(">"));return{N,E,pos:L.n,u:new Set(L.u||[]),A:"A",Y:"Y"}}
+const kids=(G,v)=>G.E.filter(e=>e[0]===v).map(e=>e[1]);
+function desc(G,v){const s=new Set,st=[v];while(st.length)for(const c of kids(G,st.pop()))if(!s.has(c)){s.add(c);st.push(c)}return s}
+function paths(G){const adj={};G.N.forEach(v=>adj[v]=[]);G.E.forEach(([a,b])=>{adj[a].push([b,1]);adj[b].push([a,0])});
+ const out=[],walk=(v,seen,st)=>{if(v===G.Y){out.push(st.slice());return}for(const[w,f]of adj[v])if(!seen.has(w)){seen.add(w);st.push([v,w,f]);walk(w,seen,st);st.pop();seen.delete(w)}};
+ walk(G.A,new Set([G.A]),[]);return out}
+function blocked(G,p,Z){for(let i=0;i<p.length-1;i++){const v=p[i][1],col=p[i][2]===1&&p[i+1][2]===0;
+  if(col){if(!Z.has(v)&&![...desc(G,v)].some(d=>Z.has(d)))return true}else if(Z.has(v))return true}return false}
+function valid(G,Z){const dA=desc(G,G.A);if([...Z].some(z=>dA.has(z)))return false;
+ return paths(G).every(p=>p.every(s=>s[2]===1)||blocked(G,p,Z))}
+let bestSet=null;
+function minimal(G){const C=G.N.filter(v=>v!==G.A&&v!==G.Y&&!G.u.has(v));let best=null;bestSet=null;
+ for(let m=0;m<1<<C.length;m++){const Z=new Set(C.filter((_,i)=>m>>i&1));if(valid(G,Z)&&(best===null||Z.size<best)){best=Z.size;bestSet=[...Z]}}return best} // null = none
+// ---------- random DAGs ----------
+function rnd(n){return Math.floor(Math.random()*n)}
+function randomLevel(k){
+ for(let tries=0;tries<200;tries++){
+  const nn=4+Math.min(4,Math.floor(k/2)),names="LCKMWVRS".split("").slice(0,nn-2);
+  const order=[...names];order.splice(rnd(order.length-1)+1,0,"A");order.push("Y"); // A not first, Y last
+  const E=[];const p=0.32+Math.min(.12,k*.01);
+  for(let i=0;i<order.length;i++)for(let j=i+1;j<order.length;j++)if(Math.random()<p)E.push(order[i]+">"+order[j]);
+  if(!E.includes("A>Y"))E.push("A>Y");
+  const N=order;const indeg=v=>E.filter(e=>e.endsWith(">"+v)).length,deg=v=>E.filter(e=>e.split(">").includes(v)).length;
+  if(N.some(v=>deg(v)===0))continue;
+  const u=Math.random()<Math.min(.7,.2+k*.06)?[names[rnd(names.length)]]:[];
+  // layout: layers by longest path
+  const lay={};N.forEach(v=>lay[v]=0);for(const v of N)for(const e of E){const[a,b]=e.split(">");if(a===v)lay[b]=Math.max(lay[b],lay[a]+1)}
+  const maxL=Math.max(...Object.values(lay)),byL={};N.forEach(v=>(byL[lay[v]]=byL[lay[v]]||[]).push(v));
+  const pos={};for(const l in byL)byL[l].forEach((v,i,a)=>{pos[v]=[90+(620)*(+l/maxL),(520/(a.length+1))*(i+1)+(l%2?30:-10)]});
+  const L={t:`Random DAG ${k}`,n:pos,e:E,u,rand:true};const G=parse(L);
+  if(paths(G).filter(q=>!q.every(s=>s[2]===1)).length<1)continue;
+  const m=minimal(G);if(m===0&&Math.random()<.6)continue;
+  return L}
+ return LEVELS[0]}
+// ---------- state ----------
+let li=0,lv,G,Z=new Set,score=0,lives=3,done=false,endless=false,ek=0,best=0;
+function load(){lv=endless?randomLevel(++ek):LEVELS[li];G=parse(lv);Z=new Set;done=false;
+ $("modeLab").textContent=endless?"Endless mode":"Campaign";
+ $("lvlLab").textContent=endless?`Endless · ${ek}`:`Level ${li+1} of ${LEVELS.length}`;
+ $("title").textContent=lv.t;
+ $("task").innerHTML=`Identify the total effect of <i>A</i> on <i>Y</i>.${G.u.size?` Unmeasured: <i>${[...G.u].join(", ")}</i>.`:""}`;
+ $("fb").innerHTML="";$("next").hidden=true;$("submit").disabled=false;$("none").disabled=false;draw()}
+function hud(){$("score").textContent=score;$("lives").textContent="●".repeat(lives)+"○".repeat(Math.max(0,3-lives));$("selTxt").textContent=Z.size?"{"+[...Z].join(", ")+"}":"nothing"}
+function draw(showP){
+ const pos=G.pos,R=30;const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`;
+ let s=`<defs>${mk("ah","var(--mute)")}${mk("ahopen","var(--red)")}${mk("ahcausal","var(--ok)")}</defs>`;
+ const cls={};if(showP)for(const p of paths(G)){const c=p.every(x=>x[2]===1)?"causal":blocked(G,p,Z)?null:"open";if(c)for(const[a,b,f]of p){const k=f?a+">"+b:b+">"+a;if(cls[k]!=="open")cls[k]=c}}
+ for(const[a,b]of G.E){const[x1,y1]=pos[a],[x2,y2]=pos[b],d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;
+  s+=`<line class="edge ${cls[a+">"+b]||""}" x1="${x1+ux*R}" y1="${y1+uy*R}" x2="${x2-ux*(R+4)}" y2="${y2-uy*(R+4)}" marker-end="url(#ah${cls[a+">"+b]||""})"/>`}
+ for(const v of G.N){const[x,y]=pos[v],fx=v===G.A||v===G.Y,u=G.u.has(v);
+  s+=`<g class="node ${fx?"fixed":""} ${u?"u":""}" data-v="${v}" ${fx||u?"":`tabindex="0" role="button" aria-pressed="${Z.has(v)}"`} aria-label="${v}${u?" (unmeasured)":""}">
+   <circle class="hit" cx="${x}" cy="${y}" r="${R+6}"/><circle class="ring" cx="${x}" cy="${y}" r="${R}" fill="var(--bg)" stroke="${u?"var(--mute)":"transparent"}" stroke-dasharray="${u?"4 4":""}"/>
+   ${Z.has(v)?`<rect class="box" x="${x-R}" y="${y-R}" width="${2*R}" height="${2*R}"/>`:""}
+   <text x="${x}" y="${y}" ${fx?'style="text-decoration:underline"':""}>${v}</text></g>`}
+ $("svg").innerHTML=s;hud()}
+function toggle(v){if(done||v===G.A||v===G.Y||G.u.has(v))return;Z.has(v)?Z.delete(v):Z.add(v);draw()}
+$("svg").addEventListener("click",e=>{const g=e.target.closest(".node");if(g)toggle(g.dataset.v)});
+$("svg").addEventListener("keydown",e=>{const g=e.target.closest(".node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggle(g.dataset.v)}});
+function finish(ok,stars,msg,list){
+ minimal(G);const ex=lv.ex?`<p style="margin:8px 0 0">${lv.ex}</p>`:`<p style="margin:8px 0 0">${bestSet===null?"No set of measured variables blocks every backdoor path.":bestSet.length?`One minimal set: {${bestSet.join(", ")}}.`:"No adjustment is needed: there are no open backdoor paths."}</p>`;
+ $("fb").innerHTML=`<div class="fb"><div class="v ${ok?"y":"n"}">${msg}</div>${ok?`<div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>`:""}${list||""}${ok||lives<=0?ex:""}</div>`;
+ if(ok){done=true;$("submit").disabled=true;$("none").disabled=true;$("next").hidden=false;
+  $("next").textContent=(!endless&&li===LEVELS.length-1)?"Start endless mode":"Next level"}
+ if(lives<=0){done=true;$("submit").disabled=true;$("none").disabled=true;best=Math.max(best,score);
+  $("fb").innerHTML+=`<p style="margin-top:12px">Out of lives. Final score <b>${score}</b>${best>score?` (best ${best})`:""}.</p><div class="btns"><button class="primary" id="restart">Play again</button></div>`;
+  $("restart").onclick=()=>{score=0;lives=3;li=0;endless=false;ek=0;load()}}
+ hud()}
+$("submit").onclick=()=>{if(done)return;draw(true);const m=minimal(G),dA=desc(G,G.A);
+ if(valid(G,Z)){const st=Z.size===m?3:2;score+=st*10;finish(true,st,Z.size===m?"Valid and minimal.":`Valid, but a smaller set exists (size ${m}).`);return}
+ lives--;const why=[];const bad=[...Z].filter(z=>dA.has(z));if(bad.length)why.push(`${bad.join(", ")} ${bad.length>1?"are descendants":"is a descendant"} of A.`);
+ for(const p of paths(G))if(!p.every(x=>x[2]===1)&&!blocked(G,p,Z))why.push(`Open: ${p[0][0]}${p.map(x=>(x[2]?" → ":" ← ")+x[1]).join("")}`);
+ if(m===null)why.push("Hint: is there any valid set at all?");
+ finish(false,0,lives>0?"Not quite. Try again.":"Not quite.",`<ul>${why.map(w=>`<li>${w}</li>`).join("")}</ul>`)};
+$("none").onclick=()=>{if(done)return;const m=minimal(G);draw(true);
+ if(m===null){score+=30;finish(true,3,"Correct: no valid set exists with the measured variables.")}
+ else{lives--;finish(false,0,lives>0?`A valid set does exist (smallest has ${m} variable${m===1?"":"s"}). Try again.`:"A valid set did exist.")}};
+$("next").onclick=()=>{if(!endless&&li<LEVELS.length-1)li++;else endless=true;load()};
+load();
+}
+</script>
+</body>
+</html>
