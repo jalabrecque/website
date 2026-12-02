@@ -28,6 +28,11 @@ name = "Talks"
 url = "#talks"
 weight = 20
 
+[[main]]
+  name = "Recordings"
+  url = "online-talks/"
+  weight = 25
+
 
 #[[main]]
 #  name = "Courses"
