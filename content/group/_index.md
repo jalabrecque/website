@@ -38,6 +38,10 @@ Muhammed’s PhD thesis focuses on dementia risk reduction and prevention throug
 Keling is interested in novel causal thinking methods needed “before and after causal estimation”, namely asking good causal questions, and alternatives in the violation of causal assumptions. Keling's research primarily focuses on the formalization and application of [causal triangulation](https://link.springer.com/article/10.1007/s40471-023-00340-0) methods, with interdisciplinary applied interests in social epidemiology and transgender/queer health. 
 {{< /member >}}
 
+{{< member name="Ali Al-Kassab Cordova" photo="ali.jpg" role="PhD candidate" thesis="Improving causal triangulation" >}}
+Ali’s work focuses on demonstrating how data-driven variable selection methods introduce bias, advancing methods for target trial emulation, and developing a formal framework for causal triangulation.
+{{< /member >}}
+
 
 ## MSc students
 
