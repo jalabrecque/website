@@ -23,7 +23,7 @@ image:
 
 url_code: ""
 url_pdf: ""
-url_slides: ""
+url_slides: "files/Labrecque_causal_lab_slides.pdf"
 url_video: "https://www.youtube.com/watch?v=9B-XyxW7R6w"
 
 slides: ""
