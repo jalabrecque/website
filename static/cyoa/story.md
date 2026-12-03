@@ -111,7 +111,7 @@ The words "the association" imply there is one association that you are interest
 ## crude | gate | 2,4
 ### The crude comparison
 
-A crude comparison of dementia risk in users and non-users is a perfectly good thing to want. It answers a descriptive question. 
+A crude comparison of dementia risk in users and non-users is a perfectly good thing to want to know. It answers a valid and useful descriptive question. 
 
 But your methods section say you used a causal graph which suggested adjusted for age, sex, baseline cognition, APOE and education. Why did you choose to adjust for these variables?
 
@@ -125,7 +125,7 @@ But your methods section say you used a causal graph which suggested adjusted fo
 
 If your question is truly descriptive, then you don't need to adjust for confounding. Only if you are answering a causal question are you required to control all confounding. 
 
-It's ok to adjust for variables in a descriptive study, but they are chosen for other reasons than to control confounding [link to maladjustment Kaufman paper].
+It's ok to adjust for variables in a descriptive study, but they are chosen for [other reasons than to control confounding](https://pubmed.ncbi.nlm.nih.gov/29254468/).
 
 If you say you are adjusting for these variables because you want to control all confounding, you are admitting your question is causal.
 
@@ -137,9 +137,11 @@ If you say you are adjusting for these variables because you want to control all
 ## spec | gate | 3,3
 ### Can I just be more specific?
 
-If your question is descriptive and you want to adjust for age, sex, baseline cognition, APOE and education, then your will estimating the difference in dementia risk between people who use vitamin supplements 
+If your question is, in fact, descriptive and you want to adjust for age, sex, baseline cognition, APOE and education, then you are saying you want to know what differentia in dementia risk would be observed if everyone was the same age, sex, baseline cognition, APOE variant and education level. But in the real world, people are of different ages, sex, baseline cognition, APOE variant and education so adjusting for these things describes a world that is very different from our own. 
 
-Your coauthor: your methods section explains how you chose these covariates. Why choose covariates that are already fixed by your question?
+I am still 
+
+
 
 - [I wrote the question after choosing the covariates](ticket)
 - [The covariates are part of the question by definition](nobias)
@@ -151,7 +153,7 @@ Your coauthor: your methods section explains how you chose these covariates. Why
 
 The research question is the destination on a train ticket. The destination does not change if the train breaks down in the wrong city.
 
-A question written after the analysis is the question you happened to answer, not the one you wanted to ask. The methods should follow the question, never the reverse.
+A question written after the analysis is the question you happened to answer, not the one you wanted to ask.  The methods should follow the question, never the reverse.
 
 - [Back to the gate](spec)
 
