@@ -78,6 +78,7 @@ blockquote{margin:0 0 12px;padding:2px 0 2px 16px;border-left:3px solid var(--li
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.edge.hot{transition:stroke .2s}}
 </style>
+<script data-goatcounter="https://jeremylabrecque.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="band">
@@ -104,6 +105,8 @@ blockquote{margin:0 0 12px;padding:2px 0 2px 16px;border-left:3px solid var(--li
 
 <script>
 {
+/* GoatCounter events: play starts and endings reached. Page views are counted by the script in <head>. */
+const gcEvent=(path,title)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path,title,event:true})}catch(e){}};
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 /* Story text lives in story.md next to this file. */
 function parseStory(md){
@@ -202,7 +205,7 @@ const card=document.getElementById('card'), trail=document.getElementById('trail
 function renderPlay(){
   const n=byId[hist[hist.length-1]];
   card.innerHTML=nodeHTML(n);
-  card.querySelectorAll('.choices button').forEach(b=>b.addEventListener('click',()=>{hist.push(b.dataset.to);seen.add(b.dataset.to);renderPlay();card.scrollIntoView({block:'nearest'})}));
+  card.querySelectorAll('.choices button').forEach(b=>b.addEventListener('click',()=>{hist.push(b.dataset.to);seen.add(b.dataset.to);const e=byId[b.dataset.to];if(e&&(e.type==='end'||e.type==='trap'))gcEvent('cyoa-ending-'+e.id,'CYOA '+e.title);renderPlay();card.scrollIntoView({block:'nearest'})}));
   const ends=N.filter(x=>x.type==='end'||x.type==='trap');
   trail.textContent=`Path: ${hist.map(h=>byId[h].title.replace(/^Ending: /,'')).join(' → ')} · Endings found: ${ends.filter(e=>seen.has(e.id)).length} of ${ends.length}`;
 }
@@ -211,8 +214,10 @@ document.getElementById('bRestart').addEventListener('click',()=>{hist=['start']
 document.getElementById('bShow').addEventListener('click',()=>{sel=hist[hist.length-1];setMode('map')});
 
 const mMap=document.getElementById('mMap'), mPlay=document.getElementById('mPlay');
+let playCounted=false;
 function setMode(m){
   const map=m==='map';
+  if(!map&&!playCounted){playCounted=true;gcEvent('cyoa-play','CYOA: started playing')}
   document.getElementById('mapView').hidden=!map; document.getElementById('playView').hidden=map;
   mMap.setAttribute('aria-pressed',map); mPlay.setAttribute('aria-pressed',!map);
   if(map){drawMap();showDetail()}else{seen.add(hist[hist.length-1]);renderPlay()}
