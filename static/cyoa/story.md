@@ -201,7 +201,7 @@ There's just one problem left. The last paragraph of your discussion still says 
 
 But every answer you have given implies you are not interested in estimating a causal effect and both of those statements require causal evidence. Shouldn't you also get rid of these suggestions?
 
-- [Keep it. It's only a tentative suggestion.](dark)
+- [Keep it. It's only a tentative suggestion.](stolen)
 - [Cut it. We just report the adjusted association.](hollow)
 
 > Source: Stolen causal inference (draft), definition of a causal claim
@@ -226,32 +226,20 @@ You are not alone. In a sample of articles from top epidemiology journals, 69% s
 ## hypgen | gate | 7,3
 ### Is an association evidence for a trial?
 
+We are very used to reading studies that say "we're only claiming to have found associations" and then go on to say "this result should be further studied with an RCT". Many RCTs also state that part of the motivation for running them is from associational research.
+
 Here's a thought experiment. Imagine someone convinced you that people who take vitamin B supplements differ from people who don't in ways you didn't measure. They exercise more, eat better and see their doctor more often. Enough to explain the entire association you found.
 
 Would you still use your result to argue for a trial? Probably not. Your association would be almost no evidence that vitamin B does anything to dementia.
 
 That means that when you use an association as a reason to run a trial, you are already assuming that confounding, selection bias and measurement error don't explain it away. Those are causal assumptions. You're making them these assumptions implicitly maybe even unknown to yourself.
 
-If you want to know whether a trial is worth doing, you want the best evidence you can get about the effect of vitamin B. And the best evidence you can get from the data you already have comes from the best causal analysis you can do with them.
+Even if you have data that you know are not perfect. If you want to produce evidence regarding whether or not a trial is worth doing, the best way to do that is not to do an associational study. It's to do the best causal study possible follow the rules of causal inference to the extent you can. 
 
 - [I'll call it an association and let readers draw the causal conclusion](stolen)
 - [Then I'll do the best causal analysis I can](admit)
 
 > Source: EJE commentary; CIIG talk, “Are associations evidence for causation?”
-
-## dark | trap | 6,2
-### Ending: dark causal inference
-
-You never once used a causal word, and yet your conclusion only makes sense if vitamin B has an effect on dementia. Your paper is doing causal inference, just in the dark. Like dark matter, we can't see it directly, but we can tell it's there from its pull on everything around it.
-
-Here's how your paper does. **Does the conclusion need causal evidence?** Yes. **Is there a causal question?** No. **Are the causal assumptions stated?** Only confounding and selection bias, in passing, in the limitations. **Are there arguments that those assumptions hold?** No.
-
-What happens next? Your paper gets cited in a clinical guideline. Nobody checks the assumptions because nobody knows they were made. In one audit of diabetes guidelines, 27% of statements used stronger causal language than the studies they cited.
-
-- [Bring the causal inference into the light](admit)
-- [Start over](start)
-
-> Source: Labrecque & Wang, Dark causal inference (in prep.); Wang, Wei & Labrecque, BMJ Open 2026; Haber et al., AJE 2022 (60% make action recommendations)
 
 ## stolen | trap | 8,3
 ### Ending: stolen causal inference
@@ -394,7 +382,7 @@ In your methods section you mention that you used a DAG to choose your covariate
 
 In your discussion, if you find the risk of dementia is lower in people taking the supplements, would you suggest mechanisms, say the difference is “explained by” something, or recommend people take supplements?
 
-- [Yes, I could say that supplements may be protective](dark)
+- [Yes, I could say that supplements may be protective](stolen)
 - [No, I'm just describing the difference between these groups](endDesc)
 
 > Source: Stolen causal inference (draft)
@@ -429,7 +417,7 @@ Your model predicts well. And there's vitamin B in the table, with a coefficient
 
 Do you interpret the coefficient?
 
-- [Yes: supplements protect against dementia](dark)
+- [Yes: supplements protect against dementia](stolen)
 - [No: I report how much vitamin B improves discrimination and calibration](endPred)
 
 > Source: BMJ 2026
