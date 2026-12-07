@@ -82,7 +82,9 @@ h2{font-size:24px;line-height:1.15;margin:4px 0 10px;font-weight:600;text-wrap:b
 .choices button small{display:block;color:var(--mute);font-size:13px}
 .play{max-width:760px}
 .play .card{border:1px solid var(--line);border-radius:14px;padding:clamp(22px,5vw,52px) clamp(20px,5vw,56px);background:var(--card);box-shadow:0 1px 2px rgba(16,19,26,.04),0 12px 32px -12px rgba(16,19,26,.18)}
-.play .card{border-top:4px solid var(--pr)}
+.play .card{border-top:4px solid var(--pr);position:relative}
+.scnum{font:11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--mute);opacity:.8;text-align:right;margin-top:8px}
+.play .card .scnum{position:absolute;right:16px;bottom:12px;margin:0}
 .play .card[data-type=lesson]{border-top-color:var(--mute)}
 .play .card[data-type=trap]{border-top-color:var(--cr)}
 .play .card[data-type=end]{border-top-color:var(--pr);background:linear-gradient(var(--prf),var(--card) 140px)}
@@ -203,6 +205,7 @@ function parseStory(md){
     }
     flush(); N.push(n);
   }
+  N.forEach((n,i)=>n.num=i+1);
   const ids=new Set(N.map(n=>n.id)), pos=new Set();
   if(!ids.has('start')) errs.push('There must be a scene with id “start”');
   for(const n of N){
@@ -216,6 +219,8 @@ const fence = t => t.split(/\n\s*\n/).map(par=>{const L=par.split('\n').filter(x
   return `<p>${L.map(x=>fmt(x.trim())).join('<br>')}</p>`}).join('');
 const fmt = s => esc(s).split(/(`[^`]+`)/).map(part=>part.length>1&&part[0]==='`'&&part.endsWith('`')?'<code class="mono">'+part.slice(1,-1)+'</code>':part.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|mailto:[^)\s]+|\/[^)\s]*)\)/g,(m,t,u)=>`<a href="${u.replace(/"/g,'%22')}" target="_blank" rel="noopener">${t}</a>`).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>')).join('');
 let N=[], byId={};
+/* Temporary: small scene numbers so feedback can refer to a scene. Set to false to hide them. */
+const SHOW_NUMBERS = true;
 /* Working version (?work or ?review in the address): hints under choices, working sources and review marks. Without it, the production version hides all three. */
 const REVIEW = !/[?&]public\b/.test(location.search) && /[?&](review|work)\b/.test(location.search);
 const LANES = [[0,'Description and prediction'],[2,'The association road'],[5,'Objections and the causal road']];
@@ -277,7 +282,7 @@ function nodeHTML(n,interactive){
   const isEnd=n.type==='end'||n.type==='trap';
   return `${REVIEW?`<div class="tag"><b>${typeName[n.type]}</b> · node <code>${n.id}</code></div>`:''}<h2>${esc(n.title)}</h2>
   <div class="body${isEnd?' ending'+(n.type==='trap'?' trap':''):''}">${n.text.map(p=>typeof p==='string'?`<p>${fmt(p)}</p>`:p.quote?`<blockquote>${p.quote.map(q=>`<p>${fmt(q)}</p>`).join('')}</blockquote>`:p.table?tableHTML(p.table):p.img?figHTML(p):/^\s*To:/i.test(p.pre)?mailHTML(p.pre):`<div class="mono block">${fence(p.pre)}</div>`).join('')}</div>
-  <div class="choices">${ch}</div>${n.src?`<div class="src">Source: ${fmt(n.src)}</div>`:''}${REVIEW&&n.wsrc?`<div class="src wsrc">Working source: ${fmt(n.wsrc)}</div>`:''}`;
+  <div class="choices">${ch}</div>${SHOW_NUMBERS?`<div class="scnum" title="Scene number, for feedback">${n.num}</div>`:''}${n.src?`<div class="src">Source: ${fmt(n.src)}</div>`:''}${REVIEW&&n.wsrc?`<div class="src wsrc">Working source: ${fmt(n.wsrc)}</div>`:''}`;
 }
 function showDetail(){
   const n=byId[sel];
