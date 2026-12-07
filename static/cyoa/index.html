@@ -44,7 +44,17 @@ button:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
 .node.sel rect{stroke-width:3.2}
 .node.seen rect{fill:var(--prf)}
 .rv{font:600 13px Literata,Georgia,serif;pointer-events:none}.rv-ok{fill:var(--pr)}.rv-inc{fill:var(--cr)}.rv-todo{fill:none;stroke:var(--mute);stroke-width:1.2}
+.wsrc{border-top:1px dashed var(--line);margin-top:6px;font-style:italic}
+.mapnote{margin:28px 0 0;font-size:12px}.linkbtn{font:inherit;background:none;border:0;padding:4px 0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.linkbtn:hover{color:var(--pr)}
 .revbar{font-size:13px;color:var(--mute)}.revbar b{color:var(--ink);font-weight:600}.st-inc{color:var(--cr)}
+.tblwrap{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.tbl{border-collapse:collapse;font-size:13px;line-height:1.4;min-width:760px;width:100%}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line)}
+.tbl thead th{font-weight:600;border-bottom:2px solid var(--ink)}
+.tbl tbody th{font-weight:400;font-style:italic;color:var(--mute);width:15%}
+.tbl tr:last-child>*{border-bottom:0}
+.tbl td.q{color:var(--mute);text-align:center;background:var(--card);border-left:1px dashed var(--line)}
+.tbl thead th.q{border-left:1px dashed var(--line)}
 .edge{fill:none;stroke:var(--mute);stroke-width:1.1;opacity:.45}
 .edge.hot{opacity:1}
 .edge.back{stroke-dasharray:4 4}
@@ -86,7 +96,7 @@ blockquote{margin:0 0 12px;padding:2px 0 2px 16px;border-left:3px solid var(--li
 <header class="band">
 <h1>The Association Road</h1>
 <p class="lede">A choose-your-own-adventure for researchers who ask associational questions. The quest: keep the word “association” in your research question, legitimately. Most roads lead somewhere else.</p>
-<div class="bar">
+<div class="bar" id="bar">
 <div class="seg" role="group" aria-label="Mode"><button id="mMap" aria-pressed="true">Map</button><button id="mPlay" aria-pressed="false">Play</button></div>
 <div class="key"><span><i style="border-color:var(--ink)"></i>Start / crossroads</span><span><i style="border-color:var(--pr)"></i>Gate</span><span><i style="border-color:var(--mute);border-style:dashed"></i>Lesson (loops back)</span><span><i style="border-color:var(--cr);background:var(--crf)"></i>Trap ending</span><span><i style="border-color:var(--pr);background:var(--prf)"></i>Legitimate ending</span></div>
 </div>
@@ -103,6 +113,7 @@ blockquote{margin:0 0 12px;padding:2px 0 2px 16px;border-left:3px solid var(--li
 <div class="card" id="card"></div>
 <div class="ctrl"><button id="bBack">Back one step</button><button id="bRestart">Start over</button><button id="bShow">Show my path on the map</button></div>
 <div class="trail" id="trail"></div>
+<p class="mapnote"><button id="toMap" class="linkbtn">See the map of every road</button></p>
 </section>
 </main>
 
@@ -119,19 +130,22 @@ function parseStory(md){
     const lines = blk.split('\n');
     const head = lines.shift().split('|').map(x=>x.trim());
     const [id,type,cr] = head; const [col,row] = (cr||'').split(',').map(Number);
-    const n = {id,type,col,row,title:'',text:[],src:'',choices:[],status:'',statusNote:''};
+    const n = {id,type,col,row,title:'',text:[],src:'',choices:[],status:'',statusNote:'',wsrc:''};
     if(!['mid','gate','lesson','trap','end'].includes(type)) errs.push(`Scene “${id}”: unknown type “${type}”`);
     if(isNaN(col)||isNaN(row)) errs.push(`Scene “${id}”: position should look like 3,2`);
-    let para=[], fence=null, quote=null;
+    let para=[], fence=null, quote=null, tbl=null;
     const flushQ=()=>{if(quote){if(quote.cur.length)quote.ps.push(quote.cur.join(' '));if(quote.ps.length)n.text.push({quote:quote.ps});quote=null}};
     const flush=()=>{flushQ();if(para.length){n.text.push(para.join(' '));para=[]}};
     for(const raw of lines){
       const l = raw.trim(); let m;
       if(fence!==null){ if(l.startsWith('```')){n.text.push({pre:fence.join('\n')});fence=null} else fence.push(raw.replace(/\s+$/,'')); continue; }
-      if(l.startsWith('```')){flush();fence=[];continue}
+      if(l.startsWith('```')){flush();fence=[];tbl=null;continue}
+      if(l.startsWith('|')){flush();if(!tbl){tbl=[];n.text.push({table:tbl})}const cells=l.replace(/^\|/,'').replace(/\|\s*$/,'').split(/(?<!\\)\|/).map(c=>c.replace(/\\\|/g,'|').trim());if(!cells.every(c=>/^:?-{2,}:?$/.test(c)))tbl.push(cells);continue}
+      tbl=null;
       if(l.startsWith('### ')){n.title=l.slice(4).trim()}
       else if(m=l.match(/^[-*] \[(.+)\]\(([^)\s:/]+)\)$/)){flush();n.choices.push([m[1],m[2]])}
       else if(m=l.match(/^>\s*Source:\s*(.*)$/i)){flush();n.src=m[1]}
+      else if(m=l.match(/^>\s*Working source:\s*(.*)$/i)){flush();n.wsrc=m[1]}
       else if(m=l.match(/^>\s*Reviewed\s*$/i)){flush();n.status='reviewed'}
       else if(m=l.match(/^>\s*Incomplete\s*:?\s*(.*)$/i)){flush();n.status='incomplete';n.statusNote=m[1]}
       else if(l.startsWith('>')){ if(para.length){n.text.push(para.join(' '));para=[]} if(!quote)quote={ps:[],cur:[]}; const q=l.replace(/^>\s?/,'').trim(); if(q)quote.cur.push(q); else if(quote.cur.length){quote.ps.push(quote.cur.join(' '));quote.cur=[]} }
@@ -153,8 +167,8 @@ const fence = t => t.split(/\n\s*\n/).map(par=>{const L=par.split('\n').filter(x
   return `<p>${L.map(x=>fmt(x.trim())).join('<br>')}</p>`}).join('');
 const fmt = s => esc(s).split(/(`[^`]+`)/).map(part=>part.length>1&&part[0]==='`'&&part.endsWith('`')?'<code class="mono">'+part.slice(1,-1)+'</code>':part.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|mailto:[^)\s]+|\/[^)\s]*)\)/g,(m,t,u)=>`<a href="${u.replace(/"/g,'%22')}" target="_blank" rel="noopener">${t}</a>`).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>')).join('');
 let N=[], byId={};
-/* Review marks (> Reviewed, > Incomplete in story.md) show only with ?review in the address, or on a local server. */
-const REVIEW = /[?&]review\b/.test(location.search) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+/* Working version (?work or ?review in the address, or a local server): hints under choices, working sources and review marks. Without it, the production version hides all three. ?public forces the production version, even on a local server. */
+const REVIEW = !/[?&]public\b/.test(location.search) && (/[?&](review|work)\b/.test(location.search) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname));
 const LANES = [[0,'Description and prediction'],[2,'The association road'],[5,'Objections and the causal road']];
 const CW=158, RH=82, BW=136, BH=50, PX=24, PY=34;
 const pos = n => ({x:PX+n.col*CW, y:PY+n.row*RH});
@@ -197,13 +211,15 @@ function drawMap(){
   plate.querySelectorAll('.node').forEach(g=>{const go=()=>{sel=g.dataset.id;drawMap();showDetail()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 }
 
+function tableHTML(rows){if(!rows.length)return '';const [h,...b]=rows;const q=c=>c==='?'?' class="q"':'';
+  return `<div class="tblwrap"><table class="tbl"><thead><tr>${h.map(c=>`<th${q(c)||(c==='Association'?' class="q"':'')}>${fmt(c)}</th>`).join('')}</tr></thead><tbody>${b.map(r=>`<tr>${r.map((c,i)=>i===0?`<th scope="row">${fmt(c)}</th>`:`<td${q(c)}>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 const typeName={mid:'Crossroads',gate:'Gate',lesson:'Lesson',trap:'Trap ending',end:'Legitimate ending'};
 function nodeHTML(n,interactive){
-  const ch = n.choices.map(([l,t])=>`<button data-to="${t}"${byId[t]?'':' disabled'}>${fmt(l)}<small>→ ${byId[t]?esc(byId[t].title):'(missing scene)'}</small></button>`).join('');
+  const ch = n.choices.map(([l,t])=>`<button data-to="${t}"${byId[t]?'':' disabled'}>${fmt(l)}${REVIEW?`<small>→ ${byId[t]?esc(byId[t].title):'(missing scene)'}</small>`:''}</button>`).join('');
   const isEnd=n.type==='end'||n.type==='trap';
-  return `<div class="tag"><b>${typeName[n.type]}</b> · node <code>${n.id}</code></div><h2>${esc(n.title)}</h2>
-  <div class="body${isEnd?' ending'+(n.type==='trap'?' trap':''):''}">${n.text.map(p=>typeof p==='string'?`<p>${fmt(p)}</p>`:p.quote?`<blockquote>${p.quote.map(q=>`<p>${fmt(q)}</p>`).join('')}</blockquote>`:`<div class="mono block">${fence(p.pre)}</div>`).join('')}</div>
-  <div class="choices">${ch}</div><div class="src">Source: ${fmt(n.src)}</div>`;
+  return `${REVIEW?`<div class="tag"><b>${typeName[n.type]}</b> · node <code>${n.id}</code></div>`:''}<h2>${esc(n.title)}</h2>
+  <div class="body${isEnd?' ending'+(n.type==='trap'?' trap':''):''}">${n.text.map(p=>typeof p==='string'?`<p>${fmt(p)}</p>`:p.quote?`<blockquote>${p.quote.map(q=>`<p>${fmt(q)}</p>`).join('')}</blockquote>`:p.table?tableHTML(p.table):`<div class="mono block">${fence(p.pre)}</div>`).join('')}</div>
+  <div class="choices">${ch}</div>${n.src?`<div class="src">Source: ${fmt(n.src)}</div>`:''}${REVIEW&&n.wsrc?`<div class="src wsrc">Working source: ${fmt(n.wsrc)}</div>`:''}`;
 }
 function showDetail(){
   const n=byId[sel];
@@ -217,7 +233,7 @@ const card=document.getElementById('card'), trail=document.getElementById('trail
 function renderPlay(){
   const n=byId[hist[hist.length-1]];
   card.innerHTML=nodeHTML(n);
-  card.querySelectorAll('.choices button').forEach(b=>b.addEventListener('click',()=>{hist.push(b.dataset.to);seen.add(b.dataset.to);const e=byId[b.dataset.to];if(e&&(e.type==='end'||e.type==='trap'))gcEvent('cyoa-ending-'+e.id,'CYOA '+e.title);renderPlay();card.scrollIntoView({block:'nearest'})}));
+  card.querySelectorAll('.choices button').forEach(b=>b.addEventListener('click',()=>{if(!playCounted){playCounted=true;gcEvent('cyoa-play','CYOA: started playing')}hist.push(b.dataset.to);seen.add(b.dataset.to);const e=byId[b.dataset.to];if(e&&(e.type==='end'||e.type==='trap'))gcEvent('cyoa-ending-'+e.id,'CYOA '+e.title);renderPlay();card.scrollIntoView({block:'nearest'})}));
   const ends=N.filter(x=>x.type==='end'||x.type==='trap');
   trail.textContent=`Path: ${hist.map(h=>byId[h].title.replace(/^Ending: /,'')).join(' → ')} · Endings found: ${ends.filter(e=>seen.has(e.id)).length} of ${ends.length}`;
 }
@@ -229,18 +245,20 @@ const mMap=document.getElementById('mMap'), mPlay=document.getElementById('mPlay
 let playCounted=false;
 function setMode(m){
   const map=m==='map';
-  if(!map&&!playCounted){playCounted=true;gcEvent('cyoa-play','CYOA: started playing')}
   document.getElementById('mapView').hidden=!map; document.getElementById('playView').hidden=map;
   mMap.setAttribute('aria-pressed',map); mPlay.setAttribute('aria-pressed',!map);
+  document.getElementById('bar').hidden = !REVIEW && !map;
   if(map){drawMap();showDetail()}else{seen.add(hist[hist.length-1]);renderPlay()}
 }
 mMap.addEventListener('click',()=>setMode('map'));
 mPlay.addEventListener('click',()=>setMode('play'));
+document.getElementById('toMap').addEventListener('click',()=>{sel=hist[hist.length-1];setMode('map')});
 fetch('story.md',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(md=>{
   const r=parseStory(md); N=r.N; byId=Object.fromEntries(N.map(n=>[n.id,n]));
   if(r.errs.length){const w=document.getElementById('warn');w.hidden=false;w.innerHTML='<b>Problems in story.md</b><ul>'+r.errs.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>'}
-  if(REVIEW){const rb=document.getElementById('revbar');const ok=N.filter(n=>n.status==='reviewed').length, inc=N.filter(n=>n.status==='incomplete').length;rb.hidden=false;rb.innerHTML=`Review mode: <b>${ok}</b> of ${N.length} scenes reviewed · <b>${inc}</b> incomplete · <b>${N.length-ok-inc}</b> not reviewed yet. ✓ reviewed, ! incomplete, ○ not yet.`}
-  seen.add('start'); setMode('map');
+  if(REVIEW){const rb=document.getElementById('revbar');const ok=N.filter(n=>n.status==='reviewed').length, inc=N.filter(n=>n.status==='incomplete').length;rb.hidden=false;rb.innerHTML=`Working version: <b>${ok}</b> of ${N.length} scenes reviewed · <b>${inc}</b> incomplete · <b>${N.length-ok-inc}</b> not reviewed yet. ✓ reviewed, ! incomplete, ○ not yet.`}
+  if(!REVIEW){document.getElementById('bShow').hidden=true;document.getElementById('toMap').textContent='See the map of every road (spoilers)'}
+  seen.add('start'); setMode(REVIEW?'map':'play');
 }).catch(e=>{const w=document.getElementById('warn');w.hidden=false;w.innerHTML='<b>Could not load story.md.</b> It must sit in the same folder as this page, and the page must be served by a web server (for example <code>hugo server</code>), not opened as a file. ('+esc(e.message)+')'});
 }
 </script>

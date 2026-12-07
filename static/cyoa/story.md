@@ -9,8 +9,10 @@ How this file works (everything above the first `## ` line is ignored by the pag
 - The next line `### ...` is the scene title.
 - Paragraphs are separated by a blank line. *Italic* and **bold** work.
 - Choices are list items: `- [What the button says](id-it-leads-to)`
-- The source line starts with `> Source:`
-- Review marks (only you see them, in Map mode with `?review` at the end of the address, or on `hugo server`): add a line `> Reviewed` to a scene once you have gone through it, or `> Incomplete: what is missing` for a scene that still needs work. Players never see these lines.
+- Sources: `> Source:` is for published work and shows in both versions. `> Working source:` is for drafts, talks, slides and anything not yet published; it shows only in the working version.
+- Two versions: the public page is the production version (no hints under the choices, no working sources, no review marks). The working version shows everything; open it with `?work` at the end of the address, or on a local server.
+- Tables: lines starting with `|`, cells separated by `|`, as in Markdown. The first row is the header and the first column is the row labels. A `|` inside a cell is written `\|`. A cell that is just `?` is shown greyed out.
+- Review marks (working version only): add a line `> Reviewed` to a scene once you have gone through it, or `> Incomplete: what is missing` for a scene that still needs work. Players never see these lines.
 - Any text is fine, including apostrophes and quotation marks.
 
 
@@ -63,7 +65,7 @@ Institute for Better Research Questions
 - [Deciding whether people should take vitamin B](admit)
 - [Nothing in particular. I just want the association.](which)
 
-> Source: Labrecque & Kezios, “Why are we still using associational language in research questions?” (forthcoming, EJE)
+> Working source: Labrecque & Kezios, “Why are we still using associational language in research questions?” (forthcoming, EJE)
 > Reviewed
 
 ## which | gate | 2,3
@@ -100,7 +102,7 @@ Institute for Better Research Questions
 - [The one adjusted for confounders](confof)
 - [Any of them; they are all “the association”](many)
 
-> Source: BMJ 2026, “What associations are and how they arise”
+> Source: Labrecque & Kezios, BMJ 2026, “What associations are and how they arise”
 > Reviewed
 
 ## many | lesson | 2,2
@@ -110,7 +112,8 @@ The words "the association" imply there is one association that you are interest
 
 - [Back to the gate](which)
 
-> Source: BMJ 2026; CIIG talk, May 2026
+> Source: Labrecque & Kezios, BMJ 2026
+> Working source: CIIG talk, May 2026
 > Reviewed
 
 ## crude | gate | 2,4
@@ -123,7 +126,7 @@ But your methods section says you used a causal graph which suggested adjusting 
 - [You're right. I shouldn't have adjusted. I only want the comparison.](desc1)
 - [They are confounders and so I need to adjust for them.](confof)
 
-> Source: BMJ 2026, “Non-causal language in descriptive or predictive research questions”
+> Source: Labrecque & Kezios, BMJ 2026, “Non-causal language in descriptive or predictive research questions”
 > Reviewed
 
 ## confof | lesson | 3,4
@@ -138,7 +141,7 @@ If you say you are adjusting for these variables because you want to control all
 - [So my question is causal](admit)
 - [Tell me more about adjustment to answer descriptive questions](spec)
 
-> Source: EJE commentary, Problem 1; talk “What is the causal effect?”, Oct 2026
+> Working source: EJE commentary, Problem 1; talk “What is the causal effect?”, Oct 2026
 > Reviewed
 
 ## spec | gate | 3,3
@@ -151,7 +154,7 @@ Do you still think your question is associational or do you think what you want 
 - [I still think my question is the association adjusted for these five variables](nobias)
 - [I'm interested in a useful descriptive comparison so I'll adjust for fewer (maybe just age and sex) or no variables](desc2)
 
-> Source: BMJ 2026, Issue 1: research questions should come before the methods
+> Source: Labrecque & Kezios, BMJ 2026, Issue 1: research questions should come before the methods
 > Incomplete: the paragraph stops at “I am still”
 > Reviewed
 
@@ -198,7 +201,7 @@ Institute for Better Research Questions
 - [If I find another confounder, I'll just add it to the question](ticket)
 - [I am worried about unmeasured confounding because I'm worried my estimate will be biased away from the effect of vitamin B on dementia](admit)
 
-> Source: BMJ 2026, Issue 2: questions about associations make it difficult to talk about bias
+> Source: Labrecque & Kezios, BMJ 2026, Issue 2: questions about associations make it difficult to talk about bias
 > Reviewed
 
 ## noLimits | gate | 5,3
@@ -213,7 +216,7 @@ But every answer you have given thus far implies you are not interested in estim
 - [Keep it. It's only a tentative suggestion.](stolen)
 - [Cut it. We just report the adjusted association.](hollow)
 
-> Source: Stolen causal inference (draft), definition of a causal claim
+> Working source: Stolen causal inference (draft), definition of a causal claim
 > Reviewed
 
 ## hollow | gate | 6,3
@@ -231,7 +234,8 @@ What is your study evidence for?
 - [Ok. Maybe you're right. My question is descriptive.](desc1)
 - [Ok, I'm convinced, my question is causal.](admit)
 
-> Source: Kezios, Epidemiol Rev 2021; Stolen causal inference (draft)
+> Source: Kezios, Epidemiol Rev 2021
+> Working source: Stolen causal inference (draft)
 > Reviewed
 
 ## hypgen | gate | 7,3
@@ -248,7 +252,7 @@ If you want to produce evidence regarding whether or not a trial is worth doing,
 - [I'll call it an association and let readers draw their own causal conclusion](stolen)
 - [Then I'll do the best causal analysis I can](admit)
 
-> Source: EJE commentary; CIIG talk, “Are associations evidence for causation?”
+> Working source: EJE commentary; CIIG talk, “Are associations evidence for causation?”
 > Reviewed
 
 ## stolen | trap | 8,3
@@ -265,7 +269,8 @@ Sure, this type of paper can be published, even in high-impact journals, but tha
 - [I want to arrive at my causal conclusions honestly](c1)
 - [Start over](start)
 
-> Source: Labrecque & Wang, Stolen causal inference (draft)
+> Source: Russell, Introduction to Mathematical Philosophy, 1919
+> Working source: Labrecque & Wang, Stolen causal inference (draft)
 > Reviewed
 
 ## admit | mid | 4,5
@@ -281,7 +286,8 @@ It's OK if that feels uncomfortable. Most of us were taught to avoid causal lang
 - [Surely there is such a thing as an "associational" research question](table2)
 - [No objections. Show me the causal road.](c1)
 
-> Source: BMJ 2026, Fig 1
+> Source: Labrecque & Kezios, BMJ 2026, Fig 1
+> Reviewed
 
 ## obsdata | lesson | 3,5
 ### My data can't answer causal questions, so it's an association
@@ -297,7 +303,8 @@ Third, if it were true, nothing could ever justify the first trial. Trials are u
 - [Fair. Back to my objections.](admit)
 - [I have seen the light! My question is causal.](c1)
 
-> Source: Separating research questions from uncertainty (draft); Labrecque, AJE 2026 (ticket to nowhere); Prasad et al., J Clin Epidemiol 2013
+> Source: Labrecque, AJE 2026 (ticket to nowhere); Prasad et al., J Clin Epidemiol 2013
+> Working source: Separating research questions from uncertainty (draft)
 > Reviewed
 
 ## humility | lesson | 3,6
@@ -305,70 +312,87 @@ Third, if it were true, nothing could ever justify the first trial. Trials are u
 
 People often use "associational" to mean "uncertain" and "causal" to mean "certain." But these are two different things: what you are asking and how sure you are of the answer.
 
-A causal question can have a very uncertain answer. The answer can even be "we don't know." And a descriptive question can have a very certain one. Putting all of this on a single scale running from association to causation makes it harder to talk clearly about either.
+A causal question can have a very uncertain answer. The answer can even be "we don't know." And a descriptive question can have a very certain one. Putting all of this on a single scale running from association to causation makes it impossible to separate the question from how certain you are about the answer.
 
-Your research question is what you want to know. It isn't a promise about what your study will be able to deliver. You can express all the uncertainty you like in your discussion, which is where it belongs. You'll meet these two dimensions again when it's time to write your conclusion.
+Your research question is what you want to know. It isn't a promise about what your study will be able to deliver. You can express all the uncertainty you like in your discussion, which is where it belongs.
 
 - [Fair. Back to my objections.](admit)
-- [Show me the causal road](c1)
+- [I have seen the light! My question is causal.](c1)
 
-> Source: Labrecque, Separating research questions from uncertainty (draft); Petitti, AJE 1991; BMJ 2026
+> Source: Petitti, AJE 1991; Labrecque & Kezios, BMJ 2026
+> Working source: Labrecque, Separating research questions from uncertainty (draft)
+> Reviewed
 
 ## journal | gate | 4,6
 ### But the journal won't let me
 
 Some journals only allow causal language for randomized trials and sometimes for Mendelian randomization. That's a strange place to draw the line, since Mendelian randomization is observational and relies on strong assumptions that can't be tested. What these rules really do is use study design as a stand-in for certainty, which is the same mix-up of question and certainty you may have already run into.
 
-But a rule is a rule and you still need to publish your paper somewhere. Who are you?
+But a rule is a rule and you still need to publish your paper somewhere. What do you do?
 
-- [A PhD student or early-career researcher](pragmatic)
-- [Someone on an editorial board](editor)
+- [Use associational language because the journal forces you to, but do the causal work anyway](pragmatic)
+- [Push to change the rule](editor)
 
-> Source: Dahabreh & Bibbins-Domingo, JAMA 2024; Separating research questions from uncertainty (draft)
+> Source: Dahabreh & Bibbins-Domingo, JAMA 2024
+> Working source: Separating research questions from uncertainty (draft)
+> Reviewed
 
 ## pragmatic | end | 4,7
 ### Ending: play the game, but do the work
 
-This isn't your fight, at least not yet, and it isn't worth risking your career over.
+Not every paper has to be where you fight this, especially if you're early in your career and a rejection costs you more than it costs the journal.
 
 Design your study as a causal study. Do the best causal analysis you can, state your assumptions and argue for them. Then write it up in whatever language the journal requires. The words in the paper may say association, but the thinking behind it will be causal, and that's what determines whether your results are any good.
 
-And when you end up on an editorial board yourself, change the rule.
+And when you're in a position to change the rule, as a reviewer, an editor or on an editorial board, change it.
 
 - [Walk the causal road anyway](c1)
 - [Start over](start)
 
-> Source: “What is the causal effect?” talk, Oct 2026; CIIG talk, May 2026
+> Working source: “What is the causal effect?” talk, Oct 2026; CIIG talk, May 2026
+> Reviewed
 
 ## editor | end | 5,7
 ### Ending: the ball is in your court
 
 As long as journals don't allow causal language, researchers have very little reason to learn causal inference. Why learn to state and defend assumptions for a question you aren't allowed to ask?
 
-You can change that. When you handle a paper with an associational research question, ask the authors which association is "the" association. Ask them what their results should be used for. Ask that research questions be clearly descriptive, predictive or causal, and that causal questions come with their assumptions and the arguments for them.
+You can change that. As an author, make the case to the editor that your question is causal and should be written that way, even if it costs you a round of review (and you're not a PhD or early-career researcher who is putting their career in jeopardy). As a reviewer or editor, when you get a paper with an associational research question, ask the authors which association is "the" association. Ask them what their results should be used for. Ask that research questions be clearly descriptive, predictive or causal, and that causal questions come with their assumptions and the arguments for them.
 
 - [Start over](start)
 
-> Source: Harvard Epidemiology seminar; CIIG talk
+> Working source: Harvard Epidemiology seminar; CIIG talk
+> Reviewed
 
 ## table2 | gate | 5,6
 ### Fill in the association column
 
 If association really is its own kind of research question, separate from description, prediction and causation, then you should be able to say what its estimand is, how to estimate it, what assumptions it needs, how to choose covariates and what bias means for it. And at least some of these should be different from the other three.
 
+| Research task | Description | Prediction | Causation | Association |
+|---|---|---|---|---|
+| Example research question | “What is the incidence of Y among people in the population with A?” | “Does A help predict risk of Y beyond established predictors X?” | “What is the effect of A on Y?” | ? |
+| Estimand | Incidence of Y among people with A in the population of interest | Difference in a prespecified measure of predictive performance between a model including A and X and a model including just X | ψ = E[Yᵃ⁼¹] − E[Yᵃ⁼⁰] | ? |
+| Estimator/estimation approach | Proportion, incidence rate, survival-based methods (e.g., Kaplan-Meier), survey-weighted methods, etc. | Prediction model/algorithm + validation procedure | Regression coefficient, standardization, inverse probability of treatment weighting, etc. | ? |
+| Assumptions/conditions for validity | No measurement error; sampling/selection permits valid estimation in the population of interest; appropriate handling of missing data and other sources of selection bias | No measurement error; predictive relationships observed in the development data are applicable to the population and setting in which prediction models will be applied; appropriate handling of overfitting; appropriate handling of missing data and other sources of selection bias | Consistency; positivity; conditional exchangeability; no measurement error; well-specified models | ? |
+| Covariate selection | May be unnecessary or may be used to define subgroups or standardize to the population of interest | X comprises the reference set of established predictors; A is added to evaluate its incremental predictive value; causal roles of predictors do not determine their inclusion | Select variables to satisfy conditional exchangeability (e.g., with a DAG) | ? |
+| Estimate | Estimated incidence of Y among people with A | Estimated difference in predictive performance with vs. without A | ψ̂, e.g. by standardization: Σₗ (Ê[Y\|A=1,L=l] − Ê[Y\|A=0,L=l]) P̂r(L=l) | ? |
+| Interpretation | Estimated incidence of Y among those with A in the population of interest | Incremental predictive value of A beyond established predictors | Estimated effect of A on Y | ? |
+| Bias | Difference between the expectation of the estimate and the true descriptive quantity | Difference between the expectation of the estimated improvement in predictive performance and true improvement in predictive performance | E[ψ̂] − (E[Yᵃ⁼¹] − E[Yᵃ⁼⁰]) | ? |
+
 Let's start with the estimand. What quantity is your study trying to estimate?
 
 - [Σₗ (E[Y|A=1,L=l] − E[Y|A=0,L=l]) Pr(L=l), where L are the confounders](t2conf)
-- [The same formula, but L are the variables that define the comparison I want to describe (e.g., age-standardisation)](desc1)
-- [Whatever predicts dementia best](pred1)
-- [I can't fill it in](t2conf)
+- [Σₗ (E[Y|A=1,L=l] − E[Y|A=0,L=l]) Pr(L=)l, but L are the variables that define the comparison I want to describe (e.g., age-standardisation)](desc1)
+- [How good of a predictor vitamin B use is for dementia risk](pred1)
+- [I don't actually know what the estimand, assumptions, etc. of an associational study are](t2conf)
 
-> Source: EJE commentary, Table 2
+> Working source: EJE commentary, Table 2
 
 ## t2conf | lesson | 6,6
 ### The column fills itself in
 
-If L is chosen to control confounding, then what you have written down is the standardization estimator from the causal column. To interpret it, you need the causal assumptions: consistency, positivity and exchangeability. Your association column has turned into the causal column.
+If L is chosen to control confounding, then what you have written down is the standardization estimator from the causal column. To interpret it, you need the causal assumptions: consistency, positivity, exchangeability and no measurement error. Your association column has turned into the causal column.
 
 And if you couldn't fill it in at all, that tells you something too. Every attempt to fill in this column either leaves it empty or ends up copying one of the other three.
 
@@ -377,7 +401,8 @@ So far, at least, association doesn't seem to be a fourth kind of research quest
 - [Back to my objections](admit)
 - [Show me the causal road](c1)
 
-> Source: EJE commentary; Journal club 2026
+> Working source: EJE commentary; Journal club 2026
+> Reviewed
 
 ## desc1 | gate | 2,0
 ### A descriptive question
@@ -389,7 +414,7 @@ In your methods section you mention that you used a DAG to choose your covariate
 - [To remove confounding](confof)
 - [I want to see what difference is left after I adjust for these variables](desc2)
 
-> Source: BMJ 2026; Fox et al., AJE 2022; Conroy & Murray, Br J Cancer 2020
+> Source: Labrecque & Kezios, BMJ 2026; Fox et al., AJE 2022; Conroy & Murray, Br J Cancer 2020
 > Reviewed
 
 ## desc2 | gate | 3,0
@@ -400,7 +425,7 @@ In your discussion, if you find the risk of dementia is lower in people taking t
 - [Yes, I could say that supplements may be protective](stolen)
 - [No, I'm just describing the difference between these groups](endDesc)
 
-> Source: Stolen causal inference (draft)
+> Working source: Stolen causal inference (draft)
 > Reviewed
 
 ## endDesc | end | 4,0
@@ -412,7 +437,7 @@ It would be clearest to use language like describe, differences between, distrib
 
 - [Start over](start)
 
-> Source: BMJ 2026, Fig 1; e.g., Ahmad et al., Ann Intern Med 2026 (hemoglobin and mortality by age and sex)
+> Source: Labrecque & Kezios, BMJ 2026, Fig 1; e.g., Ahmad et al., Ann Intern Med 2026 (hemoglobin and mortality by age and sex)
 > Reviewed
 
 ## pred1 | gate | 2,1
@@ -425,7 +450,7 @@ How will you choose which other variables to include in your prediction model?
 - [I will select variables that remove confounding](confof)
 - [I will select variables that are good predictors](pred2)
 
-> Source: BMJ 2026; Steyerberg, Clinical Prediction Models
+> Source: Labrecque & Kezios, BMJ 2026; Steyerberg, Clinical Prediction Models
 > Reviewed
 
 ## pred2 | gate | 3,1
@@ -438,7 +463,7 @@ How do you interpret the coefficient of vitamin B in the model?
 - [Vitamin B supplements protect against dementia](stolen)
 - [The coefficient is less useful than how vitamin B improves discrimination and calibration](endPred)
 
-> Source: BMJ 2026
+> Source: Labrecque & Kezios, BMJ 2026
 > Reviewed
 
 ## endPred | end | 4,1
@@ -450,7 +475,7 @@ In a prediction model, variables are chosen because they help predict, not becau
 
 - [Start over](start)
 
-> Source: BMJ 2026, Fig 1
+> Source: Labrecque & Kezios, BMJ 2026, Fig 1
 > Reviewed
 
 ## c1 | gate | 5,5
@@ -478,21 +503,23 @@ Institute for Better Research Questions
 
 ```
 
-- ["Vitamin B use" is clear enough](cons)
+- [Isn't "Vitamin B use" is clear enough](cons)
 - [Daily B12 and folate starting at age 65 for five years, compared with no supplements](c2)
 
 > Source: Hernán & Robins, What If; Petersen & van der Laan 2014 (Roadmap)
+> Reviewed
 
 ## cons | lesson | 5,4
-### The forgotten assumption
+### The consistency assumption
 
-If "vitamin B use" can mean many different things, then it isn't clear which intervention your estimate is about, and people who take vitamin B in different ways may well have different risks of dementia. This is the consistency assumption and it's the one almost everyone forgets.
+If "vitamin B use" can mean many different things, then it isn't clear which intervention your estimate is about, and people who take vitamin B in different ways may well have different risks of dementia. This is the consistency assumption.
 
-Among papers using g-methods in top epidemiology journals, only 42% mentioned consistency. In a review of ICU studies, it was 11%.
+Among papers using g-methods in top epidemiology journals, only 42% mentioned consistency. In a review of ICU studies, it was 11%. Sad.
 
 - [Back to the question](c1)
 
 > Source: Eisenberg-Guyot et al., IJE 2025; Smit et al., npj Digit Med 2023
+> Reviewed
 
 ## c2 | gate | 6,5
 ### 2. State every assumption
@@ -502,7 +529,8 @@ Now that you know what you want to estimate, you need to show how to get from th
 - [No unmeasured confounding](invalid)
 - [Consistency, positivity, conditional exchangeability, no measurement error and a correctly specified model](c3)
 
-> Source: Harvard seminar, “Causal assumptions”
+> Working source: Harvard seminar, “Causal assumptions”
+> Reviewed
 
 ## invalid | lesson | 7,4
 ### An invalid argument
@@ -515,7 +543,9 @@ The same thing happens when a causal analysis only mentions no unmeasured confou
 
 - [Back](c2)
 
-> Source: Harvard seminar; Eisenberg-Guyot et al., IJE 2025
+> Source: Eisenberg-Guyot et al., IJE 2025
+> Working source: Harvard seminar
+> Reviewed
 
 ## c3 | gate | 7,5
 ### 3. Argue for the assumptions
@@ -528,25 +558,27 @@ Arguing that your assumptions hold is by far the hardest part of causal inferenc
 - [We assume they hold](stolen)
 - [A DAG based on subject-matter knowledge, negative controls, quantitative bias analysis and triangulation](c4)
 
-> Source: Causal inference is not sufficient to infer causation (outline); Harvard seminar
+> Working source: Causal inference is not sufficient to infer causation (outline); Harvard seminar
+> Reviewed
 
 ## partial | lesson | 7,6
 ### Consistent with anything
 
 "RR 1.15 (95% CI 1.04–1.27). Residual confounding remains possible."
 
-We've all written sentences like these. But without saying how much confounding there could be and in which direction, these two sentences together are consistent with any true effect, from strongly protective to strongly harmful.
+We've all written sentences like these. But without saying how much confounding there could be and in which direction, these two sentences together are consistent with any true effect, from strongly protective to strongly harmful. Why? Because "residual confounding remains possible" puts no limits on how much confounding there could actually be? I could the RR=10 and that still consistency with the statement above!
 
 You know your data and your topic better than anyone. If you can't say how big the bias might be, who can?
 
 - [Back](c3)
 
-> Source: CIIG talk (loneliness and CVD); Harvard seminar (coffee and mortality)
+> Working source: CIIG talk (loneliness and CVD); Harvard seminar (coffee and mortality)
+> Reviewed
 
 ## c4 | gate | 8,5
 ### 4. Use each word for what it means
 
-You don't have to stop using the word association. You just have to use it for the right thing.
+You don't have to stop using the word association. You just have to use it for what it means.
 
 The **causal effect** is the true quantity you want to know but can never observe. It belongs in your introduction and research question, and it's what bias is defined relative to.
 
@@ -556,7 +588,8 @@ The **estimated causal effect** is that number interpreted through your assumpti
 
 - [Write the conclusion](c5)
 
-> Source: BMJ 2026, Table 1
+> Source: Labrecque & Kezios, BMJ 2026, Table 1
+> Reviewed
 
 ## c5 | gate | 9,5
 ### 5. The conclusion
@@ -567,7 +600,8 @@ You've stated your question, your assumptions and your arguments for them. What 
 - [Vitamin B supplements are associated with a lower risk of dementia, but we can't conclude causation](crutch)
 - [A careful sentence on how much causal evidence this study adds, which could be a lot or very little](endCausal)
 
-> Source: “What is the causal effect?” talk, Oct 2026
+> Working source: “What is the causal effect?” talk, Oct 2026
+> Reviewed
 
 ## crutch | lesson | 9,4
 ### The association crutch
@@ -588,16 +622,18 @@ That sentence tells the reader exactly what you were trying to learn and exactly
 
 - [Back to my conclusion](c5)
 
-> Source: Labrecque, Separating research questions from uncertainty (draft)
+> Working source: Labrecque, Separating research questions from uncertainty (draft)
+> Reviewed
 
 ## over | lesson | 9,6
 ### Asking is not answering
 
-Asking a causal question doesn't make your answer any more causal. How strongly you can conclude something depends on how strong your arguments for the assumptions are. If those arguments are weak, your conclusion should be too.
+Asking a causal question doesn't necessarily make your answer causal. How strongly you can conclude something depends on how strong your arguments for the assumptions are. If those arguments are weak, your conclusion should be too.
 
 - [Back](c5)
 
-> Source: BMJ 2026, “Asking a causal question does not mean the estimate will be causal”
+> Source: Labrecque & Kezios, BMJ 2026, “Asking a causal question does not mean the estimate will be causal”
+> Reviewed
 
 ## endCausal | end | 10,5
 ### Ending: honest toil
@@ -610,5 +646,7 @@ You may now look at your old papers. Sorry about the doubt and grief.
 
 - [Start over](start)
 
-> Source: BMJ 2026; Causal inference is not sufficient to infer causation (outline)
+> Source: Labrecque & Kezios, BMJ 2026
+> Working source: Causal inference is not sufficient to infer causation (outline)
+> Reviewed
 
