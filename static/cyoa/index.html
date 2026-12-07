@@ -86,12 +86,7 @@ h2{font-size:24px;line-height:1.15;margin:4px 0 10px;font-weight:600;text-wrap:b
 .play .card[data-type=lesson]{border-top-color:var(--mute)}
 .play .card[data-type=trap]{border-top-color:var(--cr)}
 .play .card[data-type=end]{border-top-color:var(--pr);background:linear-gradient(var(--prf),var(--card) 140px)}
-.rq{margin:0 0 16px;padding:12px 16px;border-left:3px solid var(--pr);background:var(--card);border-radius:0 8px 8px 0}
-.rq .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
-.rq .old{margin:0 0 2px;font-size:14px;color:var(--mute);text-decoration:line-through;text-decoration-color:var(--cr)}
-.rq .cur{margin:0;font-style:italic;font-size:16px;line-height:1.45}
-@media(prefers-reduced-motion:no-preference){.rq .cur.changed{animation:rqin .5s ease-out}@keyframes rqin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
-.fig{margin:6px 0 16px;padding:14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+@media(prefers-reduced-motion:no-preference){.fig{margin:6px 0 16px;padding:14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .fig svg{display:block;width:100%;height:auto;max-height:280px}
 .mail{margin:6px 0 24px;border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
 .mailhead{padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line);font:13px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--mute)}
@@ -159,7 +154,6 @@ blockquote{margin:0 0 12px;padding:2px 0 2px 16px;border-left:3px solid var(--li
 </section>
 <section id="playView" class="play" hidden>
 <div class="road" id="road" aria-hidden="true"></div>
-<div class="rq" id="rq" hidden aria-live="polite"></div>
 <div class="card" id="card"></div>
 <div class="ctrl"><button id="bBack">Back one step</button><button id="bRestart">Start over</button><button id="bShow">Show my path on the map</button></div>
 <div class="trail" id="trail"></div>
@@ -297,10 +291,6 @@ const card=document.getElementById('card'), trail=document.getElementById('trail
 function renderPlay(){
   const n=byId[hist[hist.length-1]];
   card.innerHTML=nodeHTML(n); card.dataset.type=n.type;
-  { const qs=[]; for(const h of hist){const q=byId[h].q; if(q&&qs[qs.length-1]!==q)qs.push(q)}
-    const rq=document.getElementById('rq'); rq.hidden=!qs.length;
-    if(qs.length){const cur=qs[qs.length-1], prev=qs[qs.length-2]; const changed=rq.dataset.cur&&rq.dataset.cur!==cur; rq.dataset.cur=cur;
-      rq.innerHTML=`<p class="lab">Your research question</p>${prev?`<p class="old">${fmt(prev)}</p>`:''}<p class="cur${changed?' changed':''}">${fmt(cur)}</p>`} }
   { const ends=N.filter(x=>x.type==='end'||x.type==='trap'); const got=ends.filter(e=>found.has(e.id)).length;
     document.getElementById('stamps').innerHTML=`<span class="lab">Endings found: ${got} of ${ends.length}</span>`+ends.map(e=>found.has(e.id)?`<span class="stamp${e.type==='trap'?' trap':''}" title="${esc(e.title)}">${esc(e.title.replace(/^Ending: /,''))}</span>`:'<span class="stamp empty" title="Not found yet">?</span>').join('')+(got?'<button class="linkbtn resetf" id="resetF">Reset endings</button>':'');
     const rf=document.getElementById('resetF'); if(rf) rf.addEventListener('click',()=>{found=new Set(); try{localStorage.removeItem(FKEY)}catch(e){} renderPlay()}); }

@@ -11,7 +11,6 @@ How this file works (everything above the first `## ` line is ignored by the pag
 - Choices are list items: `- [What the button says](id-it-leads-to)`
 - Sources: `> Source:` is for published work and shows in both versions. `> Working source:` is for drafts, talks, slides and anything not yet published; it shows only in the working version.
 - Two versions: the public page is the production version (no hints under the choices, no working sources, no review marks). The working version shows everything; open it with `?work` at the end of the address (also on a local server, e.g. http://localhost:8000/?work).
-- `> Question: …` sets the research question shown in the panel above the scene; it stays until a later scene on the player's path sets a new one.
 - Diagrams: a line `![description](fig-name.svg)` shows that SVG file from this folder at that point in the scene.
 - Tables: lines starting with `|`, cells separated by `|`, as in Markdown. The first row is the header and the first column is the row labels. A `|` inside a cell is written `\|`. A cell that is just `?` is shown greyed out.
 - Review marks (working version only): add a line `> Reviewed` to a scene once you have gone through it, or `> Incomplete: what is missing` for a scene that still needs work. Players never see these lines.
@@ -31,7 +30,6 @@ Your challenge begins with an insubordinate coauthor (don't they want an extra p
 
 - [Read the email from your coauthor](purpose)
 
-> Question: to estimate the association between taking vitamin B supplements and dementia risk
 > Source: [Labrecque & Kezios, BMJ 2026;392:e085749](https://doi.org/10.1136/bmj-2025-085749), Box 1
 > Reviewed
 
@@ -206,7 +204,6 @@ Institute for Better Research Questions
 - [If I find another confounder, I'll just add it to the question](ticket)
 - [I am worried about unmeasured confounding because I'm worried my estimate will be biased away from the effect of vitamin B on dementia](admit)
 
-> Question: to estimate the association between taking vitamin B supplements and dementia risk, adjusted for age, sex, baseline cognition, APOE and education
 > Source: [Labrecque & Kezios, BMJ 2026](https://doi.org/10.1136/bmj-2025-085749), Issue 2: questions about associations make it difficult to talk about bias
 > Reviewed
 
@@ -292,7 +289,6 @@ It's OK if that feels uncomfortable. Most of us were taught to avoid causal lang
 - [Surely there is such a thing as an "associational" research question](table2)
 - [No objections. Show me the causal road.](c1)
 
-> Question: to estimate the effect of taking vitamin B supplements on dementia risk
 > Source: [Labrecque & Kezios, BMJ 2026](https://doi.org/10.1136/bmj-2025-085749), Fig 1
 > Reviewed
 
@@ -424,7 +420,6 @@ In your methods section you mention that you used a DAG to choose your covariate
 - [To remove confounding](confof)
 - [I want to see what difference is left after I adjust for these variables](desc2)
 
-> Question: to describe the difference in five-year dementia risk between people who do and do not take vitamin B
 > Source: Labrecque & Kezios, BMJ 2026; [Fox et al., AJE 2022](https://doi.org/10.1093/aje/kwac056); [Conroy & Murray, Br J Cancer 2020](https://doi.org/10.1038/s41416-020-1019-z)
 > Reviewed
 
@@ -461,7 +456,6 @@ How will you choose which other variables to include in your prediction model?
 - [I will select variables that remove confounding](confof)
 - [I will select variables that are good predictors](pred2)
 
-> Question: to assess whether vitamin B supplement use improves the prediction of five-year dementia risk beyond established predictors
 > Source: Labrecque & Kezios, BMJ 2026; [Steyerberg, Clinical Prediction Models](https://doi.org/10.1007/978-3-030-16399-0)
 > Reviewed
 
@@ -541,7 +535,6 @@ Now that you know what you want to estimate, you need to show how to get from th
 - [No unmeasured confounding](invalid)
 - [Consistency, positivity, conditional exchangeability, no measurement error and a correctly specified model](c3)
 
-> Question: to estimate the effect of daily B12 and folate from age 65 for five years, compared with no supplements, on five-year dementia risk
 > Working source: Harvard seminar, “Causal assumptions”
 > Reviewed
 
