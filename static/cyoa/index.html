@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Association Road</title>
+<title>The Estimand Strikes Back</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
@@ -18,7 +18,9 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
-header.band{padding-bottom:12px}
+header.band{padding-bottom:0}
+.hrule{border-top:1px solid var(--line);margin-top:clamp(20px,3vh,28px);max-width:760px}
+body.mode-map .hrule{max-width:none}
 h1{font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:600;margin:0 0 8px;text-wrap:balance}
 .lede{max-width:70ch;color:var(--mute);margin:0}
 .bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:18px}
@@ -46,6 +48,11 @@ button:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
 .rv{font:600 13px Literata,Georgia,serif;pointer-events:none}.rv-ok{fill:var(--pr)}.rv-inc{fill:var(--cr)}.rv-todo{fill:none;stroke:var(--mute);stroke-width:1.2}
 .wsrc{border-top:1px dashed var(--line);margin-top:6px;font-style:italic}
 .mapnote{margin:28px 0 0;font-size:12px}.linkbtn{font:inherit;background:none;border:0;padding:4px 0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.linkbtn:hover{color:var(--pr)}
+.ainote{padding-top:8px}
+.ainote>*{max-width:760px}
+.ainote h2{font-size:14px;font-weight:600;margin:0 0 6px;color:var(--mute);border-top:1px solid var(--line);padding-top:18px}
+.ainote a{color:inherit;text-underline-offset:2px}
+.ainote p{font-size:13px;line-height:1.6;color:var(--mute);margin:0 0 8px}
 .revbar{font-size:13px;color:var(--mute)}.revbar b{color:var(--ink);font-weight:600}.st-inc{color:var(--cr)}
 .tblwrap{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
 .tbl{border-collapse:collapse;font-size:13px;line-height:1.4;min-width:760px;width:100%}
@@ -69,13 +76,55 @@ h2{font-size:24px;line-height:1.15;margin:4px 0 10px;font-weight:600;text-wrap:b
 .body p{margin:0 0 10px}
 .src{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
 .choices{display:grid;gap:8px;margin-top:14px}
-.choices button{font:inherit;font-size:15px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--pr);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+.choices button{font:inherit;font-size:15px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--pr);border-radius:8px;padding:10px 14px 10px 10px;min-height:44px;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center}
 .choices button:hover{background:var(--prf)}
+.ck{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--pr);color:var(--pr);font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;text-box:trim-both cap alphabetic;padding:0}
+.choices button:hover .ck{background:var(--pr);color:var(--bg)}
+@media(prefers-reduced-motion:no-preference){.choices button{transition:background .15s}.ck{transition:background .15s,color .15s}}
 .choices button small{display:block;color:var(--mute);font-size:13px}
-.play{max-width:720px}
-.play .card{border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,32px);background:var(--card)}
-.trail{font-size:13px;color:var(--mute);margin-top:14px}
+.play{max-width:760px}
+.play .card{border:1px solid var(--line);border-radius:14px;padding:clamp(22px,5vw,52px) clamp(20px,5vw,56px);background:var(--card);box-shadow:0 1px 2px rgba(16,19,26,.04),0 12px 32px -12px rgba(16,19,26,.18)}
+.play .card{border-top:4px solid var(--pr)}
+.play .card[data-type=lesson]{border-top-color:var(--mute)}
+.play .card[data-type=trap]{border-top-color:var(--cr)}
+.play .card[data-type=end]{border-top-color:var(--pr);background:linear-gradient(var(--prf),var(--card) 140px)}
+.rq{margin:0 0 16px;padding:12px 16px;border-left:3px solid var(--pr);background:var(--card);border-radius:0 8px 8px 0}
+.rq .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.rq .old{margin:0 0 2px;font-size:14px;color:var(--mute);text-decoration:line-through;text-decoration-color:var(--cr)}
+.rq .cur{margin:0;font-style:italic;font-size:16px;line-height:1.45}
+@media(prefers-reduced-motion:no-preference){.rq .cur.changed{animation:rqin .5s ease-out}@keyframes rqin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+.fig{margin:6px 0 16px;padding:14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.fig svg{display:block;width:100%;height:auto;max-height:280px}
+.mail{margin:6px 0 24px;border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
+.mailhead{padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line);font:13px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--mute)}
+.mailhead b{display:inline-block;min-width:48px;font-weight:600;color:var(--ink)}
+.mailhead .who{color:var(--ink)}
+.mailbody{padding:26px 28px 14px;font-size:16px;line-height:1.7}
+.mailbody p{margin:0 0 18px}.mailbody blockquote{font-size:15px;margin:4px 0 22px}
+.stamps{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.stamps .resetf{font-size:12px;margin-left:6px}
+.stamps .lab{font-size:13px;color:var(--mute);margin-right:4px}
+.stamp{display:inline-flex;align-items:center;min-height:30px;padding:3px 10px;border:1.5px solid var(--pr);border-radius:6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--pr);transform:rotate(-2deg)}
+.stamp:nth-child(odd){transform:rotate(1.5deg)}
+.stamp.trap{border-color:var(--cr);color:var(--cr)}
+.stamp.empty{border-style:dashed;border-color:var(--line);color:var(--mute);font-weight:400;transform:none;min-width:38px;justify-content:center}
+.road{display:flex;align-items:center;gap:0;margin:0 0 14px;min-height:12px;flex-wrap:wrap}
+.road i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--pr);background:var(--bg)}
+.road i.t-lesson{border-color:var(--mute)}
+.road i.t-trap{border-color:var(--cr)}
+.road i.now{width:12px;height:12px;background:var(--pr)}
+.road i.t-lesson.now{background:var(--mute)}
+.road i.t-trap.now{background:var(--cr)}
+.road b{width:18px;height:0;border-top:1.5px dotted var(--mute)}
+.play .card h2{font-size:clamp(24px,3vw,30px);margin-bottom:18px}
+.play .card .body{font-size:17px;line-height:1.65}
+.play .card .choices{margin-top:26px;gap:10px}
+.play .card .src{margin-top:22px}
+.trail{font-size:13px;color:var(--mute);margin-top:10px}
 .ctrl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.play>.ctrl{gap:4px 28px;margin-top:clamp(36px,6vh,56px);padding-top:14px;border-top:1px solid var(--line)}
+.play>.ctrl button{border:0;background:none;padding:0 2px;min-height:40px;color:var(--mute);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.play>.ctrl button:hover{color:var(--pr);text-decoration-color:currentColor}
 .ctrl button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
 .ending{border-left:4px solid var(--pr);padding-left:12px}
 .ending.trap{border-color:var(--cr)}
@@ -94,15 +143,16 @@ blockquote{margin:0 0 12px;padding:2px 0 2px 16px;border-left:3px solid var(--li
 </head>
 <body>
 <header class="band">
-<h1>The Association Road</h1>
+<h1>The Estimand Strikes Back</h1>
 <p class="lede">A choose-your-own-adventure for researchers who ask associational questions. The quest: keep the word “association” in your research question, legitimately. Most roads lead somewhere else.</p>
 <div class="bar" id="bar">
 <div class="seg" role="group" aria-label="Mode"><button id="mMap" aria-pressed="true">Map</button><button id="mPlay" aria-pressed="false">Play</button></div>
 <div class="key"><span><i style="border-color:var(--ink)"></i>Start / crossroads</span><span><i style="border-color:var(--pr)"></i>Gate</span><span><i style="border-color:var(--mute);border-style:dashed"></i>Lesson (loops back)</span><span><i style="border-color:var(--cr);background:var(--crf)"></i>Trap ending</span><span><i style="border-color:var(--pr);background:var(--prf)"></i>Legitimate ending</span></div>
 </div>
+<div class="hrule"></div>
 </header>
 
-<main class="band" style="padding-top:8px">
+<main class="band" style="padding-top:clamp(24px,4vh,40px)">
 <div id="warn" class="warn" hidden></div>
 <p id="revbar" class="revbar" hidden></p>
 <section id="mapView" class="wrap">
@@ -110,12 +160,22 @@ blockquote{margin:0 0 12px;padding:2px 0 2px 16px;border-left:3px solid var(--li
 <aside id="detail"></aside>
 </section>
 <section id="playView" class="play" hidden>
+<div class="road" id="road" aria-hidden="true"></div>
+<div class="rq" id="rq" hidden aria-live="polite"></div>
 <div class="card" id="card"></div>
 <div class="ctrl"><button id="bBack">Back one step</button><button id="bRestart">Start over</button><button id="bShow">Show my path on the map</button></div>
 <div class="trail" id="trail"></div>
+<div class="stamps" id="stamps"></div>
 <p class="mapnote"><button id="toMap" class="linkbtn">See the map of every road</button></p>
 </section>
 </main>
+<footer class="band ainote">
+<h2>A note on AI use</h2>
+<p>So, without AI, I would have no idea how to make this type of tool. That kind of makes me uncomfortable. I hate that AI stands on the back of work stolen from other people. But I also see value in tools like this.</p>
+<p>As for the text, I gave the AI all of my papers and slides relevant to this, and it came up with original text and structure, and I went through and edited the text and structure heavily. So I've either edited or looked over every single word or sentence in this game. I take full responsibility for all the content.</p>
+<p>If anybody would like to talk about AI use, please get in touch (you can find my email on the <a href="https://jeremylabrecque.org">website</a>), because I'm also in a place where I don't know how to exactly feel about all of this.</p>
+</footer>
+
 
 <script>
 {
@@ -130,7 +190,7 @@ function parseStory(md){
     const lines = blk.split('\n');
     const head = lines.shift().split('|').map(x=>x.trim());
     const [id,type,cr] = head; const [col,row] = (cr||'').split(',').map(Number);
-    const n = {id,type,col,row,title:'',text:[],src:'',choices:[],status:'',statusNote:'',wsrc:''};
+    const n = {id,type,col,row,title:'',text:[],src:'',choices:[],status:'',statusNote:'',wsrc:'',q:''};
     if(!['mid','gate','lesson','trap','end'].includes(type)) errs.push(`Scene “${id}”: unknown type “${type}”`);
     if(isNaN(col)||isNaN(row)) errs.push(`Scene “${id}”: position should look like 3,2`);
     let para=[], fence=null, quote=null, tbl=null;
@@ -146,6 +206,8 @@ function parseStory(md){
       else if(m=l.match(/^[-*] \[(.+)\]\(([^)\s:/]+)\)$/)){flush();n.choices.push([m[1],m[2]])}
       else if(m=l.match(/^>\s*Source:\s*(.*)$/i)){flush();n.src=m[1]}
       else if(m=l.match(/^>\s*Working source:\s*(.*)$/i)){flush();n.wsrc=m[1]}
+      else if(m=l.match(/^>\s*Question:\s*(.*)$/i)){flush();n.q=m[1]}
+      else if(m=l.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/)){flush();n.text.push({img:m[2],alt:m[1]})}
       else if(m=l.match(/^>\s*Reviewed\s*$/i)){flush();n.status='reviewed'}
       else if(m=l.match(/^>\s*Incomplete\s*:?\s*(.*)$/i)){flush();n.status='incomplete';n.statusNote=m[1]}
       else if(l.startsWith('>')){ if(para.length){n.text.push(para.join(' '));para=[]} if(!quote)quote={ps:[],cur:[]}; const q=l.replace(/^>\s?/,'').trim(); if(q)quote.cur.push(q); else if(quote.cur.length){quote.ps.push(quote.cur.join(' '));quote.cur=[]} }
@@ -167,8 +229,8 @@ const fence = t => t.split(/\n\s*\n/).map(par=>{const L=par.split('\n').filter(x
   return `<p>${L.map(x=>fmt(x.trim())).join('<br>')}</p>`}).join('');
 const fmt = s => esc(s).split(/(`[^`]+`)/).map(part=>part.length>1&&part[0]==='`'&&part.endsWith('`')?'<code class="mono">'+part.slice(1,-1)+'</code>':part.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|mailto:[^)\s]+|\/[^)\s]*)\)/g,(m,t,u)=>`<a href="${u.replace(/"/g,'%22')}" target="_blank" rel="noopener">${t}</a>`).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>')).join('');
 let N=[], byId={};
-/* Working version (?work or ?review in the address, or a local server): hints under choices, working sources and review marks. Without it, the production version hides all three. ?public forces the production version, even on a local server. */
-const REVIEW = !/[?&]public\b/.test(location.search) && (/[?&](review|work)\b/.test(location.search) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname));
+/* Working version (?work or ?review in the address): hints under choices, working sources and review marks. Without it, the production version hides all three. */
+const REVIEW = !/[?&]public\b/.test(location.search) && /[?&](review|work)\b/.test(location.search);
 const LANES = [[0,'Description and prediction'],[2,'The association road'],[5,'Objections and the causal road']];
 const CW=158, RH=82, BW=136, BH=50, PX=24, PY=34;
 const pos = n => ({x:PX+n.col*CW, y:PY+n.row*RH});
@@ -178,6 +240,7 @@ function wrapLabel(t){const w=t.split(' ');const L=[];let cur='';for(const x of 
 
 const plate = document.getElementById('plate'), detail = document.getElementById('detail');
 let sel='start', seen=new Set(), hist=['start'];
+const FKEY='tesb-endings-found'; let found=new Set(); try{if(/[?&]reset\b/.test(location.search))localStorage.removeItem(FKEY);found=new Set(JSON.parse(localStorage.getItem(FKEY)||'[]'))}catch(e){}
 
 function drawMap(){
   const mc=Math.max(...N.map(n=>n.col)), mr=Math.max(...N.map(n=>n.row));
@@ -211,14 +274,22 @@ function drawMap(){
   plate.querySelectorAll('.node').forEach(g=>{const go=()=>{sel=g.dataset.id;drawMap();showDetail()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 }
 
+const SVG={}; let svgN=0;
+const uniq=s=>{if(!s)return s;const k='_'+(++svgN);return s.replace(/id="([^"]+)"/g,(m,i)=>`id="${i}${k}"`).replace(/url\(#([^)]+)\)/g,(m,i)=>`url(#${i}${k})`)};
+function figHTML(p){const k=p.img;if(SVG[k]===undefined){SVG[k]=null;fetch(k,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(s=>{SVG[k]=s.includes('<svg')?s.slice(s.indexOf('<svg')):'';document.querySelectorAll(`.fig[data-src="${k}"]`).forEach(f=>{f.innerHTML=uniq(SVG[k])||esc(p.alt)})}).catch(()=>{SVG[k]=''})}
+  return `<figure class="fig" data-src="${esc(k)}">${uniq(SVG[k])||''}</figure>`}
+function mailHTML(raw){const L=raw.split('\n');const head=[];let i=0;
+  for(;i<L.length;i++){const m=L[i].match(/^\s*(To|From|Date|Subject|Cc):\s*(.*)$/i);if(!m)break;if(m[2].trim())head.push([m[1][0].toUpperCase()+m[1].slice(1).toLowerCase(),m[2].trim()])}
+  const ord=['From','To','Cc','Subject','Date'];head.sort((a,b)=>ord.indexOf(a[0])-ord.indexOf(b[0]));
+  return `<div class="mail"><div class="mailhead">${head.map(([k,v])=>`<div><b>${k}</b> <span class="who">${esc(v)}</span></div>`).join('')}</div><div class="mailbody">${fence(L.slice(i).join('\n').replace(/^\s*\n/,''))}</div></div>`}
 function tableHTML(rows){if(!rows.length)return '';const [h,...b]=rows;const q=c=>c==='?'?' class="q"':'';
   return `<div class="tblwrap"><table class="tbl"><thead><tr>${h.map(c=>`<th${q(c)||(c==='Association'?' class="q"':'')}>${fmt(c)}</th>`).join('')}</tr></thead><tbody>${b.map(r=>`<tr>${r.map((c,i)=>i===0?`<th scope="row">${fmt(c)}</th>`:`<td${q(c)}>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 const typeName={mid:'Crossroads',gate:'Gate',lesson:'Lesson',trap:'Trap ending',end:'Legitimate ending'};
 function nodeHTML(n,interactive){
-  const ch = n.choices.map(([l,t])=>`<button data-to="${t}"${byId[t]?'':' disabled'}>${fmt(l)}${REVIEW?`<small>→ ${byId[t]?esc(byId[t].title):'(missing scene)'}</small>`:''}</button>`).join('');
+  const ch = n.choices.map(([l,t],i)=>`<button data-to="${t}"${byId[t]?'':' disabled'}><span class="ck">${'ABCDEFGH'[i]||''}</span><span class="cl">${fmt(l)}${REVIEW?`<small>→ ${byId[t]?esc(byId[t].title):'(missing scene)'}</small>`:''}</span></button>`).join('');
   const isEnd=n.type==='end'||n.type==='trap';
   return `${REVIEW?`<div class="tag"><b>${typeName[n.type]}</b> · node <code>${n.id}</code></div>`:''}<h2>${esc(n.title)}</h2>
-  <div class="body${isEnd?' ending'+(n.type==='trap'?' trap':''):''}">${n.text.map(p=>typeof p==='string'?`<p>${fmt(p)}</p>`:p.quote?`<blockquote>${p.quote.map(q=>`<p>${fmt(q)}</p>`).join('')}</blockquote>`:p.table?tableHTML(p.table):`<div class="mono block">${fence(p.pre)}</div>`).join('')}</div>
+  <div class="body${isEnd?' ending'+(n.type==='trap'?' trap':''):''}">${n.text.map(p=>typeof p==='string'?`<p>${fmt(p)}</p>`:p.quote?`<blockquote>${p.quote.map(q=>`<p>${fmt(q)}</p>`).join('')}</blockquote>`:p.table?tableHTML(p.table):p.img?figHTML(p):/^\s*To:/i.test(p.pre)?mailHTML(p.pre):`<div class="mono block">${fence(p.pre)}</div>`).join('')}</div>
   <div class="choices">${ch}</div>${n.src?`<div class="src">Source: ${fmt(n.src)}</div>`:''}${REVIEW&&n.wsrc?`<div class="src wsrc">Working source: ${fmt(n.wsrc)}</div>`:''}`;
 }
 function showDetail(){
@@ -232,10 +303,18 @@ function showDetail(){
 const card=document.getElementById('card'), trail=document.getElementById('trail');
 function renderPlay(){
   const n=byId[hist[hist.length-1]];
-  card.innerHTML=nodeHTML(n);
-  card.querySelectorAll('.choices button').forEach(b=>b.addEventListener('click',()=>{if(!playCounted){playCounted=true;gcEvent('cyoa-play','CYOA: started playing')}hist.push(b.dataset.to);seen.add(b.dataset.to);const e=byId[b.dataset.to];if(e&&(e.type==='end'||e.type==='trap'))gcEvent('cyoa-ending-'+e.id,'CYOA '+e.title);renderPlay();card.scrollIntoView({block:'nearest'})}));
+  card.innerHTML=nodeHTML(n); card.dataset.type=n.type;
+  { const qs=[]; for(const h of hist){const q=byId[h].q; if(q&&qs[qs.length-1]!==q)qs.push(q)}
+    const rq=document.getElementById('rq'); rq.hidden=!qs.length;
+    if(qs.length){const cur=qs[qs.length-1], prev=qs[qs.length-2]; const changed=rq.dataset.cur&&rq.dataset.cur!==cur; rq.dataset.cur=cur;
+      rq.innerHTML=`<p class="lab">Your research question</p>${prev?`<p class="old">${fmt(prev)}</p>`:''}<p class="cur${changed?' changed':''}">${fmt(cur)}</p>`} }
+  { const ends=N.filter(x=>x.type==='end'||x.type==='trap'); const got=ends.filter(e=>found.has(e.id)).length;
+    document.getElementById('stamps').innerHTML=`<span class="lab">Endings found: ${got} of ${ends.length}</span>`+ends.map(e=>found.has(e.id)?`<span class="stamp${e.type==='trap'?' trap':''}" title="${esc(e.title)}">${esc(e.title.replace(/^Ending: /,''))}</span>`:'<span class="stamp empty" title="Not found yet">?</span>').join('')+(got?'<button class="linkbtn resetf" id="resetF">Reset endings</button>':'');
+    const rf=document.getElementById('resetF'); if(rf) rf.addEventListener('click',()=>{found=new Set(); try{localStorage.removeItem(FKEY)}catch(e){} renderPlay()}); }
+  document.getElementById('road').innerHTML=hist.map((h,i)=>(i?'<b></b>':'')+`<i class="t-${byId[h].type}${i===hist.length-1?' now':''}" title="${esc(byId[h].title)}"></i>`).join('');
+  card.querySelectorAll('.choices button').forEach(b=>b.addEventListener('click',()=>{if(!playCounted){playCounted=true;gcEvent('cyoa-play','CYOA: started playing')}{const to=b.dataset.to,k=hist.indexOf(to);if(k>=0)hist=hist.slice(0,k+1);else hist.push(to)}seen.add(b.dataset.to);const e=byId[b.dataset.to];if(e&&(e.type==='end'||e.type==='trap')){found.add(e.id);try{localStorage.setItem(FKEY,JSON.stringify([...found]))}catch(err){}}if(e&&(e.type==='end'||e.type==='trap'))gcEvent('cyoa-ending-'+e.id,'CYOA '+e.title);renderPlay();card.scrollIntoView({block:'nearest'})}));
   const ends=N.filter(x=>x.type==='end'||x.type==='trap');
-  trail.textContent=`Path: ${hist.map(h=>byId[h].title.replace(/^Ending: /,'')).join(' → ')} · Endings found: ${ends.filter(e=>seen.has(e.id)).length} of ${ends.length}`;
+  trail.textContent=`Path: ${hist.map(h=>byId[h].title.replace(/^Ending: /,'')).join(' → ')}`;
 }
 document.getElementById('bBack').addEventListener('click',()=>{if(hist.length>1){hist.pop();renderPlay()}});
 document.getElementById('bRestart').addEventListener('click',()=>{hist=['start'];renderPlay()});
@@ -245,6 +324,7 @@ const mMap=document.getElementById('mMap'), mPlay=document.getElementById('mPlay
 let playCounted=false;
 function setMode(m){
   const map=m==='map';
+  document.body.classList.toggle('mode-map',map);
   document.getElementById('mapView').hidden=!map; document.getElementById('playView').hidden=map;
   mMap.setAttribute('aria-pressed',map); mPlay.setAttribute('aria-pressed',!map);
   document.getElementById('bar').hidden = !REVIEW && !map;

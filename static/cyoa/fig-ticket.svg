@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 170" role="img" aria-label="A train ticket from 'your data' with a blank destination, valid for any destination">
+<g font-family="inherit" fill="var(--ink)">
+<path d="M14 14H466V66A19 19 0 0 0 466 104V156H14V104A19 19 0 0 0 14 66Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+<line x1="350" y1="22" x2="350" y2="148" stroke="var(--mute)" stroke-dasharray="4 5"/>
+<text x="36" y="44" font-size="12" letter-spacing="2" fill="var(--mute)">SINGLE · ANY CLASS</text>
+<text x="36" y="84" font-size="15" fill="var(--mute)">From</text><text x="96" y="84" font-size="18">Your data</text>
+<text x="36" y="122" font-size="15" fill="var(--mute)">To</text><line x1="96" y1="124" x2="320" y2="124" stroke="var(--ink)"/>
+<text x="408" y="76" font-size="12" text-anchor="middle" fill="var(--mute)">Valid for</text>
+<text x="408" y="94" font-size="12" text-anchor="middle" fill="var(--mute)">any</text>
+<text x="408" y="112" font-size="12" text-anchor="middle" fill="var(--mute)">destination</text>
+</g></svg>

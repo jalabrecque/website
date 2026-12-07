@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" role="img" aria-label="Causal diagram: the covariates L cause both vitamin B use and dementia; vitamin B use may cause dementia">
+<defs><marker id="dg-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="dg-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--pr)"/></marker></defs>
+<g font-family="inherit" font-size="15" fill="var(--ink)">
+<rect x="70" y="10" width="420" height="66" rx="8" fill="none" stroke="var(--ink)"/>
+<text x="280" y="35" text-anchor="middle" font-weight="600">L</text>
+<text x="280" y="59" text-anchor="middle" font-size="13" fill="var(--mute)">age, sex, baseline cognition, APOE, education</text>
+<rect x="20" y="140" width="150" height="48" rx="8" fill="none" stroke="var(--ink)"/>
+<text x="95" y="169" text-anchor="middle">Vitamin B</text>
+<rect x="390" y="140" width="150" height="48" rx="8" fill="none" stroke="var(--ink)"/>
+<text x="465" y="169" text-anchor="middle">Dementia</text>
+<path d="M200 76L120 136" stroke="var(--ink)" fill="none" marker-end="url(#dg-a)"/>
+<path d="M360 76L440 136" stroke="var(--ink)" fill="none" marker-end="url(#dg-a)"/>
+<path d="M172 164L386 164" stroke="var(--pr)" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#dg-b)"/>
+<text x="279" y="154" text-anchor="middle" font-size="13" fill="var(--pr)">the effect you want</text>
+</g></svg>
