@@ -10,6 +10,7 @@ How this file works (everything above the first `## ` line is ignored by the pag
 - Paragraphs are separated by a blank line. *Italic* and **bold** work.
 - Choices are list items: `- [What the button says](id-it-leads-to)`
 - The source line starts with `> Source:`
+- Review marks (only you see them, in Map mode with `?review` at the end of the address, or on `hugo server`): add a line `> Reviewed` to a scene once you have gone through it, or `> Incomplete: what is missing` for a scene that still needs work. Players never see these lines.
 - Any text is fine, including apostrophes and quotation marks.
 
 
@@ -27,6 +28,7 @@ Your challenge begins with an insubordinate coauthor (don't they want an extra p
 - [Read the email from your coauthor](purpose)
 
 > Source: Labrecque & Kezios, BMJ 2026;392:e085749, Box 1
+> Reviewed
 
 ## purpose | mid | 1,3
 ### What is this research for?
@@ -62,6 +64,7 @@ Institute for Better Research Questions
 - [Nothing in particular. I just want the association.](which)
 
 > Source: Labrecque & Kezios, “Why are we still using associational language in research questions?” (forthcoming, EJE)
+> Reviewed
 
 ## which | gate | 2,3
 ### Which association is “the” association?
@@ -98,6 +101,7 @@ Institute for Better Research Questions
 - [Any of them; they are all “the association”](many)
 
 > Source: BMJ 2026, “What associations are and how they arise”
+> Reviewed
 
 ## many | lesson | 2,2
 ### There are as many associations as analyses
@@ -107,6 +111,7 @@ The words "the association" imply there is one association that you are interest
 - [Back to the gate](which)
 
 > Source: BMJ 2026; CIIG talk, May 2026
+> Reviewed
 
 ## crude | gate | 2,4
 ### The crude comparison
@@ -119,6 +124,7 @@ But your methods section says you used a causal graph which suggested adjusting 
 - [They are confounders and so I need to adjust for them.](confof)
 
 > Source: BMJ 2026, “Non-causal language in descriptive or predictive research questions”
+> Reviewed
 
 ## confof | lesson | 3,4
 ### Confounded relative to what?
@@ -133,33 +139,35 @@ If you say you are adjusting for these variables because you want to control all
 - [Tell me more about adjustment to answer descriptive questions](spec)
 
 > Source: EJE commentary, Problem 1; talk “What is the causal effect?”, Oct 2026
+> Reviewed
 
 ## spec | gate | 3,3
 ### Can I just be more specific?
 
-If your question is, in fact, descriptive and you want to adjust for age, sex, baseline cognition, APOE and education, then you are saying you want to know what difference in dementia risk would be observed if everyone was the same age, sex, baseline cognition, APOE variant and education level. But in the real world, people are of different ages, sex, baseline cognition, APOE variant and education, so adjusting for these things describes a world that is very different from our own. 
+If your question is, in fact, descriptive and you want to adjust for age, sex, baseline cognition, APOE and education, then you are saying you want to know what difference in dementia risk would be observed if everyone was the same age, sex, baseline cognition, APOE variant and education level. Why do you want to know this specific difference adjusted for these specific covariates? In the real world, people are of different ages, sex, baseline cognition, APOE variant and education, so adjusting for these things describes a world that is very different from our own. It is possible to have covariates in research questions but this is driven by a specific question, not by controlling for confounding. 
 
-I am still 
-
-
+Do you still think your question is associational or do you think what you want to know is descriptive?
 
 - [I still think my question is the association adjusted for these five variables](nobias)
 - [I'm interested in a useful descriptive comparison so I'll adjust for fewer (maybe just age and sex) or no variables](desc2)
 
 > Source: BMJ 2026, Issue 1: research questions should come before the methods
+> Incomplete: the paragraph stops at “I am still”
+> Reviewed
 
 ## ticket | lesson | 3,2
 ### A ticket to nowhere
 
 Imagine buying a train ticket and leaving the destination blank. You get on the train and, wherever it stops, you get off and say "this is where I wanted to go." You can never be late, never get lost and never end up at the wrong station.
 
-That's what a question defined by its covariates does. Every time you find a new confounder, you add it to the question, and the question moves to wherever the analysis happens to be. Your estimate can never be biased because the question always follows the analysis. But it also means the question can no longer tell anyone why the analysis was worth doing, or which confounders you should have been looking for in the first place.
+If you say you're not interested in a causal question but in an associational question, each time you change your covariates, you change the question. This is problematic because it means the covariates are what is choosing your destination, not you. 
 
-A research question is supposed to work the other way around. It's the destination, and it tells you which covariates you need to get there.
+A research question is supposed to work the other way around. You choose your destination and you use covariates to help you get there.
 
 - [Back to my co-author's email](nobias)
 
 > Source: Labrecque, “Epidemiologic research questions are too often a ticket to nowhere”, AJE 2026
+> Reviewed
 
 ## nobias | gate | 4,3
 ### Biased away from what?
@@ -175,7 +183,7 @@ Dear first author,
 
 Thanks for the new version. I see the research question is now "to estimate the association between vitamin B supplements and dementia risk, adjusted for age, sex, baseline cognition, APOE and education."
 
-But now I'm confused by your limitations paragraph. You write that your results may be biased by unmeasured confounding. How can you have unmeasured confounders if the question you ask and your analysis adjust for exactly the same variables. The only way you could have an unmeasured confounder is if the reserach question you state is not really your true research question. 
+But now I'm confused by your limitations paragraph. You write that your results may be biased by unmeasured confounding. How can you have unmeasured confounders if the question you ask and your analysis adjust for exactly the same variables? The only way you could have an unmeasured confounder is if the reserach question you state is not really your true research question. 
 
 So your options are either to remove the mention of unmeasured confounding from your limitations or your true question is not the one you state in your manuscript. Maybe one way to help you think about this is to think about what you would do if someone told you about a confounder that you had not adjusted for.
 
@@ -191,69 +199,74 @@ Institute for Better Research Questions
 - [I am worried about unmeasured confounding because I'm worried my estimate will be biased away from the effect of vitamin B on dementia](admit)
 
 > Source: BMJ 2026, Issue 2: questions about associations make it difficult to talk about bias
+> Reviewed
 
 ## noLimits | gate | 5,3
 ### A paper with nothing wrong with it
 
-Your paper is now perfectly consistent. The question asks for an adjusted association, the methods estimate it and there is nothing for it to be biased away from. No reviewer will ever find a flaw!
+Your paper is now perfectly consistent. The question asks for an adjusted association, the methods estimate exactly that association and there is nothing for it to be biased away from. No reviewer will ever find a flaw!
 
 There's just one problem left. The last paragraph of your discussion still says that vitamin B supplements "may protect against dementia" and that "a randomized trial is warranted."
 
-But every answer you have given implies you are not interested in estimating a causal effect and both of those statements require causal evidence. Shouldn't you also get rid of these suggestions?
+But every answer you have given thus far implies you are not interested in estimating a causal effect and both of those statements require causal evidence. Shouldn't you also get rid of these suggestions?
 
 - [Keep it. It's only a tentative suggestion.](stolen)
 - [Cut it. We just report the adjusted association.](hollow)
 
 > Source: Stolen causal inference (draft), definition of a causal claim
+> Reviewed
 
 ## hollow | gate | 6,3
 ### Why go to all that trouble?
 
-Your paper now reports an adjusted association and says nothing about what it means. Before you submit, ask yourself what a reader is supposed to do with it.
+Your paper now reports an adjusted association and says nothing about what it means. Before you submit, ask yourself what a reader is supposed to do with it. What would the reader do differently after having read your paper (assuming they believe your results)?
 
-You drew a DAG and chose age, sex, baseline cognition, APOE and education so that your comparison would not be confounded. That's a lot of work to produce a number that, according to you, isn't about anything.
-
-The problem is that an association on its own isn't evidence for anything. It only becomes evidence once it's tied to a question. If the question is descriptive, it's evidence about how dementia risk differs between groups of people. If the question is predictive, it's evidence about whether vitamin B use helps predict who will get dementia. If you read it through causal assumptions, it's evidence about the effect of vitamin B. Tied to no question at all, there is nothing for the number to be right or wrong about. You can't even say what bias would mean.
+The problem is that an association on its own isn't evidence for anything. It only becomes evidence once it's tied to a question. If the question is descriptive, it's evidence about how dementia risk differs between groups of people. If the question is predictive, it's evidence about whether vitamin B use helps predict who will get dementia. If your question is causal, it might be evidence about the effect of vitamin B. Tied to no question at all, there is nothing for the number to be right or wrong about. You can't even say what bias would mean.
 
 You are not alone. In a sample of articles from top epidemiology journals, 69% stated "seemingly causal" goals that didn't fit cleanly into description, prediction or causation.
 
-- [It's hypothesis-generating. It tells us whether a trial is worth doing.](hypgen)
-- [It describes something](desc1)
-- [Fine. It's causal.](admit)
+What is your study evidence for?
+
+- [It's hypothesis-generating. It tells us whether a trial is worth doing or whether the question should be studied more carefully in a causal way.](hypgen)
+- [Ok. Maybe you're right. My question is descriptive.](desc1)
+- [Ok, I'm convinced, my question is causal.](admit)
 
 > Source: Kezios, Epidemiol Rev 2021; Stolen causal inference (draft)
+> Reviewed
 
 ## hypgen | gate | 7,3
 ### Is an association evidence for a trial?
 
 We are very used to reading studies that say "we're only claiming to have found associations" and then go on to say "this result should be further studied with an RCT". Many RCTs also state that part of the motivation for running them is from associational research.
 
-Here's a thought experiment. Imagine someone convinced you that people who take vitamin B supplements differ from people who don't in ways you didn't measure. They exercise more, eat better and see their doctor more often. Enough to explain the entire association you found.
+Here's a thought experiment. Imagine someone convinced you that there is a strong confounder that you haven't measured. Would you still use your result to argue for a trial? Probably not. If there is an unmeasured confounder, you will find an association whether the effect is causal or not. How could that possibly serve as evidence to do a trial? 
 
-Would you still use your result to argue for a trial? Probably not. Your association would be almost no evidence that vitamin B does anything to dementia.
+Associations alone are not evidence of anything. If you want to generate evidence that can be used to motivate a trial, you still need to make causal assumptions that make it reasonable that there is a possibility that the association you found is the result of a causal effect and not some other bias mechanism. So you don't get to ignore these causal assumptions if you're just looking at an association. 
 
-That means that when you use an association as a reason to run a trial, you are already assuming that confounding, selection bias and measurement error don't explain it away. Those are causal assumptions. You're making them these assumptions implicitly maybe even unknown to yourself.
+If you want to produce evidence regarding whether or not a trial is worth doing, the best way to do that is NOT to do an associational study. It's to do the best causal study possible follow the rules of causal inference to the extent you can and then interpreting the results with caution and nuance. 
 
-Even if you have data that you know are not perfect. If you want to produce evidence regarding whether or not a trial is worth doing, the best way to do that is not to do an associational study. It's to do the best causal study possible follow the rules of causal inference to the extent you can. 
-
-- [I'll call it an association and let readers draw the causal conclusion](stolen)
+- [I'll call it an association and let readers draw their own causal conclusion](stolen)
 - [Then I'll do the best causal analysis I can](admit)
 
 > Source: EJE commentary; CIIG talk, “Are associations evidence for causation?”
+> Reviewed
 
 ## stolen | trap | 8,3
 ### Ending: stolen causal inference
 
 Bertrand Russell once wrote that "the method of 'postulating' what we want has many advantages; they are the same as the advantages of theft over honest toil."
 
-Your paper has done the same thing with causation. Readers will come away thinking that vitamin B protects against dementia, but you never stated a causal question, never stated the assumptions needed to answer it and never argued that they hold. The causal conclusion was taken without being paid for.
+Russell was talking about mathematicians but there's a similar phenomenon in health research where people arrive at causal conclusions (or conclusions that require causal inference) without doing that. I have begun to call this stolen causal inference.
 
-In 1928, a set of newly discovered Van Gogh paintings fooled some of the leading experts of the day. What eventually gave them away was not the brushstrokes but the provenance: nobody could say where they had come from. A causal estimate also has a provenance: the question it answers, the assumptions it needs and the arguments that those assumptions hold. Without them, the estimate might be genuine, but nobody has any way of knowing.
+There is a huge, and I mean HUGE, body of literature on causal inference which talks about how to produce causal evidence with observational (or any) data. There is no excuse for not using causal inference if you are coming to any kind of causal conclusion.
 
-- [Do the honest toil](c1)
+Sure, this type of paper can be published, even in high-impact journals, but that doesn't remove the fact that any causal conclusions from such studies are not justified (or at least explicitly justified).
+
+- [I want to arrive at my causal conclusions honestly](c1)
 - [Start over](start)
 
 > Source: Labrecque & Wang, Stolen causal inference (draft)
+> Reviewed
 
 ## admit | mid | 4,5
 ### Your question was causal all along
@@ -275,16 +288,17 @@ It's OK if that feels uncomfortable. Most of us were taught to avoid causal lang
 
 This is probably the most common reason people give for using associational language. But it mixes up what you want to know with how well you can answer it.
 
-First, your research question is your destination, and the destination on your ticket doesn't change because the train might break down. A randomized trial with lots of loss to follow-up still asked a causal question. By the logic of this objection, we couldn't call a trial causal until we knew how many participants dropped out.
+First, does the destination on you ticket change if your train breaks down in the wrong city? No, the train breaking down doesn't change the fact that you want to get to a different city. The same is true of research questions. You ask the question you want the answer to. You don't change your research question just because there were problems getting the answer you wanted. If you think there are problems with your answer, write that in your discussion section. Give the reader all the reason they should believe your results and all the reasons they should not. 
 
-Second, it isn't true that observational data can't answer causal questions. Causal inference tells us exactly when they can: when certain assumptions hold. Whether they hold in your study is something you have to argue for, and that's hard, but it's a different problem from what your question is.
+Second, it isn't true that observational data can't answer causal questions. If it was true, there are thousands or tens of thousands of articles and textbooks that clearly explain how you come to causal conclusions with observational data that would need to be retracted. Causal inference tells us exactly how and when we should come to causal conclusions: when we have good reason to believe that the causal assumptions we rely on are satisfied. Whether they hold in your study is something you have to argue for, and that's hard. But it's better to do this hard word than to take the easy way out and say "it's just an association."
 
 Third, if it were true, nothing could ever justify the first trial. Trials are usually run because observational studies suggested an effect. If those studies weren't allowed to be about effects, they couldn't be a reason to run a trial either.
 
 - [Fair. Back to my objections.](admit)
-- [Show me the causal road](c1)
+- [I have seen the light! My question is causal.](c1)
 
 > Source: Separating research questions from uncertainty (draft); Labrecque, AJE 2026 (ticket to nowhere); Prasad et al., J Clin Epidemiol 2013
+> Reviewed
 
 ## humility | lesson | 3,6
 ### Two dimensions, not one
@@ -293,7 +307,7 @@ People often use "associational" to mean "uncertain" and "causal" to mean "certa
 
 A causal question can have a very uncertain answer. The answer can even be "we don't know." And a descriptive question can have a very certain one. Putting all of this on a single scale running from association to causation makes it harder to talk clearly about either.
 
-Your research question is what you want to know. It isn't a promise about what your study will be able to deliver. You can express all the uncertainty you like in your discussion, which is where it belongs.
+Your research question is what you want to know. It isn't a promise about what your study will be able to deliver. You can express all the uncertainty you like in your discussion, which is where it belongs. You'll meet these two dimensions again when it's time to write your conclusion.
 
 - [Fair. Back to my objections.](admit)
 - [Show me the causal road](c1)
@@ -376,6 +390,7 @@ In your methods section you mention that you used a DAG to choose your covariate
 - [I want to see what difference is left after I adjust for these variables](desc2)
 
 > Source: BMJ 2026; Fox et al., AJE 2022; Conroy & Murray, Br J Cancer 2020
+> Reviewed
 
 ## desc2 | gate | 3,0
 ### The discussion test
@@ -386,6 +401,7 @@ In your discussion, if you find the risk of dementia is lower in people taking t
 - [No, I'm just describing the difference between these groups](endDesc)
 
 > Source: Stolen causal inference (draft)
+> Reviewed
 
 ## endDesc | end | 4,0
 ### Ending: a legitimate descriptive question
@@ -397,30 +413,33 @@ It would be clearest to use language like describe, differences between, distrib
 - [Start over](start)
 
 > Source: BMJ 2026, Fig 1; e.g., Ahmad et al., Ann Intern Med 2026 (hemoglobin and mortality by age and sex)
+> Reviewed
 
 ## pred1 | gate | 2,1
 ### A predictive question
 
-If your goal is to decide who should be screened for dementia, your question is predictive. A clearer research question might be "to assess whether vitamin B supplement use improves the prediction of five-year dementia risk beyond established predictors."
+If your goal is to decide who should be screened for dementia then you want to know who is at highest risk. Therefore, your question is predictive. Predictive questions are usually about trying to produce a prediction of the outcome and not about the relationship between two variables. Sometimes, though, predictive questions can be about whether adding a specific variable to a prediction model improves the predictions. In this case, a clearer research question might be "to assess whether vitamin B supplement use improves the prediction of five-year dementia risk beyond established predictors."
 
 How will you choose which other variables to include in your prediction model?
 
-- [By their causal relationships, to avoid confounding](confof)
-- [By how much they improve prediction, checked with validation](pred2)
+- [I will select variables that remove confounding](confof)
+- [I will select variables that are good predictors](pred2)
 
 > Source: BMJ 2026; Steyerberg, Clinical Prediction Models
+> Reviewed
 
 ## pred2 | gate | 3,1
 ### The coefficient temptation
 
-Your model predicts well. And there's vitamin B in the table, with a coefficient that looks protective. It's very tempting to say something about it.
+You find that your model predicts dementia risk well and using vitamin B supplements is a good predictor.
 
-Do you interpret the coefficient?
+How do you interpret the coefficient of vitamin B in the model?
 
-- [Yes: supplements protect against dementia](stolen)
-- [No: I report how much vitamin B improves discrimination and calibration](endPred)
+- [Vitamin B supplements protect against dementia](stolen)
+- [The coefficient is less useful than how vitamin B improves discrimination and calibration](endPred)
 
 > Source: BMJ 2026
+> Reviewed
 
 ## endPred | end | 4,1
 ### Ending: a legitimate predictive question
@@ -432,6 +451,7 @@ In a prediction model, variables are chosen because they help predict, not becau
 - [Start over](start)
 
 > Source: BMJ 2026, Fig 1
+> Reviewed
 
 ## c1 | gate | 5,5
 ### 1. State the causal question
@@ -544,9 +564,31 @@ The **estimated causal effect** is that number interpreted through your assumpti
 You've stated your question, your assumptions and your arguments for them. What do you conclude?
 
 - [Vitamin B supplements prevent dementia](over)
+- [Vitamin B supplements are associated with a lower risk of dementia, but we can't conclude causation](crutch)
 - [A careful sentence on how much causal evidence this study adds, which could be a lot or very little](endCausal)
 
 > Source: “What is the causal effect?” talk, Oct 2026
+
+## crutch | lesson | 9,4
+### The association crutch
+
+You've done all this work on a causal question and now, at the very last sentence, you retreat to "associated with." Why? Probably because you aren't sure your estimate is the causal effect, and "association" feels like the safe way to say so.
+
+But this treats association and causation as if they were points on the same scale as uncertain and certain: if you're unsure, you say association, and if you're sure, you say causal. They aren't. Association versus causal is about *what question* you're answering (although, as you may have noticed by now, I don't think association is really a question at all). Uncertain versus certain is about *how sure you are* of the answer. These are two separate dimensions, the same two that keep your research question apart from how certain you are of the answer.
+
+Once you pull them apart, talking about your results gets much easier. Your question is causal, so you say causal. Then you use the other dimension to say how sure you are:
+
+```
+Our results suggest vitamin B supplements reduce the risk of dementia,
+but we are very uncertain: residual confounding by health-consciousness
+could explain much of the effect we estimated.
+```
+
+That sentence tells the reader exactly what you were trying to learn and exactly how much you think you learned. "Associated with" tells them neither. It just leans on the unprincipled idea that association means uncertain and causation means certain.
+
+- [Back to my conclusion](c5)
+
+> Source: Labrecque, Separating research questions from uncertainty (draft)
 
 ## over | lesson | 9,6
 ### Asking is not answering

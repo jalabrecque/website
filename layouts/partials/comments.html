@@ -1,14 +1,2 @@
-{{/* Cusdis comments. Overrides the theme's utterances partial.
-     App ID lives in config/_default/params.toml as cusdis_app_id. */}}
-{{ with site.Params.cusdis_app_id }}
-{{ if ne $.Params.commentable false }}
-<div id="cusdis_thread"
-  data-host="https://cusdis.com"
-  data-app-id="{{ . }}"
-  data-page-id="{{ $.RelPermalink }}"
-  data-page-url="{{ $.Permalink }}"
-  data-page-title="{{ $.Title }}"
-></div>
-<script async defer src="https://cusdis.com/js/cusdis.es.js"></script>
-{{ end }}
-{{ end }}
+{{/* Comments turned off. This empty file overrides the theme's utterances partial.
+     Delete this file to bring utterances (GitHub comments) back. */}}

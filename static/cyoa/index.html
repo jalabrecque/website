@@ -43,6 +43,8 @@ button:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
 .t-mid rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
 .node.sel rect{stroke-width:3.2}
 .node.seen rect{fill:var(--prf)}
+.rv{font:600 13px Literata,Georgia,serif;pointer-events:none}.rv-ok{fill:var(--pr)}.rv-inc{fill:var(--cr)}.rv-todo{fill:none;stroke:var(--mute);stroke-width:1.2}
+.revbar{font-size:13px;color:var(--mute)}.revbar b{color:var(--ink);font-weight:600}.st-inc{color:var(--cr)}
 .edge{fill:none;stroke:var(--mute);stroke-width:1.1;opacity:.45}
 .edge.hot{opacity:1}
 .edge.back{stroke-dasharray:4 4}
@@ -92,6 +94,7 @@ blockquote{margin:0 0 12px;padding:2px 0 2px 16px;border-left:3px solid var(--li
 
 <main class="band" style="padding-top:8px">
 <div id="warn" class="warn" hidden></div>
+<p id="revbar" class="revbar" hidden></p>
 <section id="mapView" class="wrap">
 <div class="plate" id="plate"></div>
 <aside id="detail"></aside>
@@ -116,7 +119,7 @@ function parseStory(md){
     const lines = blk.split('\n');
     const head = lines.shift().split('|').map(x=>x.trim());
     const [id,type,cr] = head; const [col,row] = (cr||'').split(',').map(Number);
-    const n = {id,type,col,row,title:'',text:[],src:'',choices:[]};
+    const n = {id,type,col,row,title:'',text:[],src:'',choices:[],status:'',statusNote:''};
     if(!['mid','gate','lesson','trap','end'].includes(type)) errs.push(`Scene “${id}”: unknown type “${type}”`);
     if(isNaN(col)||isNaN(row)) errs.push(`Scene “${id}”: position should look like 3,2`);
     let para=[], fence=null, quote=null;
@@ -129,6 +132,8 @@ function parseStory(md){
       if(l.startsWith('### ')){n.title=l.slice(4).trim()}
       else if(m=l.match(/^[-*] \[(.+)\]\(([^)\s:/]+)\)$/)){flush();n.choices.push([m[1],m[2]])}
       else if(m=l.match(/^>\s*Source:\s*(.*)$/i)){flush();n.src=m[1]}
+      else if(m=l.match(/^>\s*Reviewed\s*$/i)){flush();n.status='reviewed'}
+      else if(m=l.match(/^>\s*Incomplete\s*:?\s*(.*)$/i)){flush();n.status='incomplete';n.statusNote=m[1]}
       else if(l.startsWith('>')){ if(para.length){n.text.push(para.join(' '));para=[]} if(!quote)quote={ps:[],cur:[]}; const q=l.replace(/^>\s?/,'').trim(); if(q)quote.cur.push(q); else if(quote.cur.length){quote.ps.push(quote.cur.join(' '));quote.cur=[]} }
       else if(!l){flush()}
       else para.push(l);
@@ -148,6 +153,8 @@ const fence = t => t.split(/\n\s*\n/).map(par=>{const L=par.split('\n').filter(x
   return `<p>${L.map(x=>fmt(x.trim())).join('<br>')}</p>`}).join('');
 const fmt = s => esc(s).split(/(`[^`]+`)/).map(part=>part.length>1&&part[0]==='`'&&part.endsWith('`')?'<code class="mono">'+part.slice(1,-1)+'</code>':part.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|mailto:[^)\s]+|\/[^)\s]*)\)/g,(m,t,u)=>`<a href="${u.replace(/"/g,'%22')}" target="_blank" rel="noopener">${t}</a>`).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>')).join('');
 let N=[], byId={};
+/* Review marks (> Reviewed, > Incomplete in story.md) show only with ?review in the address, or on a local server. */
+const REVIEW = /[?&]review\b/.test(location.search) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const LANES = [[0,'Description and prediction'],[2,'The association road'],[5,'Objections and the causal road']];
 const CW=158, RH=82, BW=136, BH=50, PX=24, PY=34;
 const pos = n => ({x:PX+n.col*CW, y:PY+n.row*RH});
@@ -181,6 +188,10 @@ function drawMap(){
     const cls=`node t-${n.type}${n.id===sel?' sel':''}${seen.has(n.id)&&n.type!=='end'&&n.type!=='trap'?' seen':''}`;
     s+=`<g class="${cls}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.title)}"><rect x="${p.x}" y="${p.y}" width="${BW}" height="${BH}"/>`;
     const y0=p.y+BH/2-(L.length-1)*8+4; L.forEach((l,i)=>{s+=`<text x="${p.x+10}" y="${y0+i*16}">${esc(l)}</text>`});
+    if(REVIEW){const cx=p.x+BW-10, cy=p.y+11;
+      if(n.status==='reviewed') s+=`<text class="rv rv-ok" x="${cx-5}" y="${cy+5}">✓</text>`;
+      else if(n.status==='incomplete') s+=`<text class="rv rv-inc" x="${cx-3}" y="${cy+5}">!</text>`;
+      else s+=`<circle class="rv rv-todo" cx="${cx}" cy="${cy}" r="4"/>`;}
     s+=`</g>`}
   plate.innerHTML = s+'</svg>';
   plate.querySelectorAll('.node').forEach(g=>{const go=()=>{sel=g.dataset.id;drawMap();showDetail()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
@@ -196,7 +207,8 @@ function nodeHTML(n,interactive){
 }
 function showDetail(){
   const n=byId[sel];
-  detail.innerHTML = nodeHTML(n)+`<div class="ctrl"><button id="pf">Play from here</button></div>`;
+  const st = !REVIEW?'':n.status==='reviewed'?'<p class="revbar">✓ Reviewed</p>':n.status==='incomplete'?`<p class="revbar st-inc">! Incomplete${n.statusNote?': '+fmt(n.statusNote):''}</p>`:'<p class="revbar">○ Not reviewed yet</p>';
+  detail.innerHTML = st+nodeHTML(n)+`<div class="ctrl"><button id="pf">Play from here</button></div>`;
   detail.querySelectorAll('.choices button').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.to;drawMap();showDetail()}));
   document.getElementById('pf').addEventListener('click',()=>{hist=[sel];seen=new Set([sel]);setMode('play')});
 }
@@ -227,6 +239,7 @@ mPlay.addEventListener('click',()=>setMode('play'));
 fetch('story.md',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(md=>{
   const r=parseStory(md); N=r.N; byId=Object.fromEntries(N.map(n=>[n.id,n]));
   if(r.errs.length){const w=document.getElementById('warn');w.hidden=false;w.innerHTML='<b>Problems in story.md</b><ul>'+r.errs.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>'}
+  if(REVIEW){const rb=document.getElementById('revbar');const ok=N.filter(n=>n.status==='reviewed').length, inc=N.filter(n=>n.status==='incomplete').length;rb.hidden=false;rb.innerHTML=`Review mode: <b>${ok}</b> of ${N.length} scenes reviewed · <b>${inc}</b> incomplete · <b>${N.length-ok-inc}</b> not reviewed yet. ✓ reviewed, ! incomplete, ○ not yet.`}
   seen.add('start'); setMode('map');
 }).catch(e=>{const w=document.getElementById('warn');w.hidden=false;w.innerHTML='<b>Could not load story.md.</b> It must sit in the same folder as this page, and the page must be served by a web server (for example <code>hugo server</code>), not opened as a file. ('+esc(e.message)+')'});
 }

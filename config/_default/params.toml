@@ -138,11 +138,6 @@ docs_section_pager = true  # Display pager in Docs layout (e.g. tutorials)?
 # Enable in-built social sharing buttons? (true/false)
 sharing = true
 
-# Cusdis comments (https://cusdis.com).
-# PASTE your Cusdis App ID between the quotes (Cusdis dashboard > your website > Embed Code).
-# Comments stay hidden while this is empty.
-cusdis_app_id = ""
-
 # Configuration of publication pages.
 [publications]
   # Date format (refer to https://sourcethemes.com/academic/docs/customization/#date-format )
