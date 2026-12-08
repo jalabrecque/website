@@ -31,7 +31,7 @@ header-includes:
 
 Assistant Professor and head of the Causal Inference Group, Department of Epidemiology, _Erasmus MC_ \hfill 2022--present
 
-Associate Programme Director, Epidemiology major, Research Master Health Sciences, _Erasmus MC_ \hfill 2024--present
+Associate Programme Director, Epidemiology major, Research Master Health Sciences, _Erasmus MC_ \hfill 09/2022--present
 
 ### Work and education history
 
@@ -52,12 +52,13 @@ University Teaching Qualification (BKO) \hfill 2026
 \begin{table}[H]
 \begin{tabular}{p{10.2cm}lr}
 \textbf{Grant or award} & \textbf{Years} & \textbf{Amount} \\
+\parbox[t]{10cm}{\raggedright Erasmus MC IMPULSE Grant for Early Career Researchers (personal grant)} & 2026 & \texteuro{}59,900 \\
 \parbox[t]{10cm}{\raggedright NWO Open Competition ENW-XL: \emph{Safe Causal Inference} (co-applicant; WP2 leader)} & 2025--2031 & \texteuro{}2,638,356 (EMC: \texteuro{}661,900) \\
 \parbox[t]{10cm}{\raggedright NWO Veni (ZonMw): \emph{Making better decisions with imperfect data: integrating causal bias analysis into cost-effectiveness research}} & 2022--2025 & \texteuro{}270,000 \\
 \parbox[t]{10cm}{\raggedright Erasmus MC Graduate School education project (SOB): \emph{Causal Thinking} (course development)} & 2024 & \texteuro{}10,863 \\
 \parbox[t]{10cm}{\raggedright EUR Community for Learning \& Innovation (HoKa): \emph{From Science to Society} (team member)} & 2023--2024 & \texteuro{}2,940 \\
 \parbox[t]{10cm}{\raggedright Banting Postdoctoral Fellowship (CIHR)} & 2020--2022 & CAD 150,000 \\
-\parbox[t]{10cm}{\raggedright NWO Replication Studies: \emph{Replication of the effect of light or moderate alcohol consumption during pregnancy on cognitive outcomes in children using Mendelian randomization} (PI)} & 2019--2021 & \texteuro{}80,000 \\
+\parbox[t]{10cm}{\raggedright NWO Replication Studies (401.18.067): \emph{Replication of the effect of light or moderate alcohol consumption during pregnancy on cognitive outcomes in children using Mendelian randomization} (PI)} & 2019--2021 & \texteuro{}80,000 \\
 \parbox[t]{10cm}{\raggedright Banting and Best Doctoral Fellowship (CIHR)} & 2013--2016 & CAD 105,000 \\
 \parbox[t]{10cm}{\raggedright Graduate Excellence Fellowship, McGill University} & 2012--2013 & CAD 10,100 \\
 \parbox[t]{10cm}{\raggedright Graduate Student Award, The Arthritis Society} & 2010--2012 & CAD 20,000 \\
@@ -120,9 +121,11 @@ Chang Wei & MSc & 2023 \\
 \begin{table}[H]
 \begin{tabular}{p{12.2cm}r}
 \textbf{Activity} & \textbf{Years} \\
+\parbox[t]{12cm}{\raggedright Lead, Methods Activity Group, Netherlands Cohorts Consortium (NCC)} & 2026--present \\
 \parbox[t]{12cm}{\raggedright Member, Einstein Circle \emph{Causal Inference from Observational Health Data}, Einstein Foundation Berlin} & 2025--2026 \\
 \parbox[t]{12cm}{\raggedright Consultant, Consultation Centre for Patient Oriented Research, Erasmus MC} & present \\
 \parbox[t]{12cm}{\raggedright Member of the Editorial Board, \emph{Epidemiology}} & 2022--present \\
+\parbox[t]{12cm}{\raggedright Member, Education Committee Research Masters (ECRM), Erasmus MC} & 2021--2024 \\
 \parbox[t]{12cm}{\raggedright Co-organiser, Annual Conference of the Dutch Epidemiologic Society (WEON)} & 2023 \\
 \parbox[t]{12cm}{\raggedright Organiser, symposium on causal triangulation, Society for Epidemiologic Research Annual Meeting} & 2019 \\
 \parbox[t]{12cm}{\raggedright Invited reviewer for over 20 epidemiologic and clinical journals} & 2016--present \\
