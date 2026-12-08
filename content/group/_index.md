@@ -49,7 +49,7 @@ Ali’s work focuses on demonstrating how data-driven variable selection methods
 TBD
 {{< /member >}}
 
-{{< member name="Alexandra Popescu" photo="alexandra.jpg" role="Research master student" thesis="Using observational data to supplement the control arm of a tria" >}}
+{{< member name="Alexandra Popescu" photo="alexandra.jpeg" role="Research master student" thesis="Using observational data to supplement the control arm of a trial" >}}
 Alexandra is a master's student in Health Sciences, majoring in Biostatistics at Erasmus MC. Her interest focuses on advanced statistical methodology for clinical trials, and what those can tell us about patients. In her internship within the Clinical Data Science team at Danone and under the supervision of Jeremy, she is exploring whether and how real-world data can serve as an external control trial arm for a clinical trial.
 {{< /member >}}
 
