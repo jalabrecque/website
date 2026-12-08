@@ -56,7 +56,6 @@ Alexandra is a master's student in Health Sciences, majoring in Biostatistics at
 
 
 
-Alexandra Popescu is a master's student in Health Sciences, majoring in Biostatistics at Erasmus MC. Her interest focuses on advanced statistical methodology for clinical trials, and what those can tell us about patients. In her internship within the Clinical Data Science team at Danone and under the supervision of Asst. Prof. Jeremy Labrecque, she is exploring whether real-world data can serve as an external control trial arm for a clinical trial.
 
 ## Former members
 
