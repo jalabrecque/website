@@ -93,8 +93,12 @@ University Teaching Qualification (BKO) \hfill 2026
 \parbox[t]{3.2cm}{\raggedright Chang Wei} & \parbox[t]{5.2cm}{\raggedright The consistency assumption in epidemiology} & \parbox[t]{4cm}{\raggedright Primary supervisor; co-promotor} & 09/2023 \\
 \parbox[t]{3.2cm}{\raggedright Keling Wang} & \parbox[t]{5.2cm}{\raggedright Causal triangulation and epidemiologic methods} & \parbox[t]{4cm}{\raggedright Primary supervisor; co-promotor} & 09/2025 \\
 \parbox[t]{3.2cm}{\raggedright Muhammed Sambou} & \parbox[t]{5.2cm}{\raggedright Modifiable causes of dementia} & \parbox[t]{4cm}{\raggedright Co-promotor (with Frank Wolters)} & 07/2023 \\
+\parbox[t]{3.2cm}{\raggedright Annet Dijkzeul} & \parbox[t]{5.2cm}{\raggedright ADHD medication and brain imaging} & \parbox[t]{4cm}{\raggedright Co-promotor (with Ryan Muetzel and Henning Tiemeier)} & 2022 \\
+\parbox[t]{3.2cm}{\raggedright Matej Havelka (TU Delft)} & \parbox[t]{5.2cm}{\raggedright Relaxing conditional exchangeability: comparing, extending and applying sensitivity models} & \parbox[t]{4cm}{\raggedright Co-promotor (with Jesse Krijthe)} & 2025 \\
 \end{tabular}
 \end{table}
+
+\textbf{Incoming PhD candidate:} Olivier Danel (VU Amsterdam), starting 2027; co-promotor with Stéphanie van der Pas and Nan van Geloven.
 
 \textbf{Postdoctoral researcher:} Colleen A. Reynolds: Causal inference in health equity research
 
@@ -157,19 +161,23 @@ Chang Wei & MSc & 2023 \\
 
 @. Enthoven CA, El Marroun H, \textbf{Labrecque JA}. An alternative to causal mediation for inequality research: which questions can be answered?. _Social psychiatry and psychiatric epidemiology. 1–4_. 2026.
 
-@. Gravesteijn BY, Schoenmakers S, Boderie N, Van Den Akker T, Vanden Auweele K, Bertens LC, Van Dillen J, De Jonge A, Kazemier BM, \textbf{Labrecque J}, et al.. [COVID-19 lockdown and association with placental function--a quasi-experimental analysis](https://doi.org/10.1016/j.preghy.2026.101452). _Pregnancy Hypertension. 44:101452_. 2026.
-
 @. Wang K, Wei C, \textbf{Labrecque JA}. Causal language jumps and non-alignments between clinical practice guidelines and original studies: a systematic evaluation of diabetes guidelines and their cited evidence. _BMJ open. 16(2):e109205_. 2026.
+
+@. \textbf{Labrecque JA}. Epidemiologic research questions are too often a ticket to nowhere. _American Journal of Epidemiology. kwag248_. 2026.
+
+@. \textbf{Labrecque JA}, Kezios KL. [How and when to use causal and associational language](https://doi.org/10.1136/bmj-2024-085749). _bmj. 392_. 2026.
+
+@. \textbf{Labrecque JA}, Wei C, Post RA. [What is your ideal trial?](https://doi.org/10.1097/EDE.0000000000001837). _Epidemiology. 37(2):163–165_. 2026.
+
+@. Burgess S, Woolf B, Bassett E, Robertson DS, Villar S, \textbf{Labrecque JA}. What phases of the drug development framework can epidemiological studies emulate?. _American Journal of Epidemiology. kwag194_. 2026.
+
+@. Gravesteijn BY, Schoenmakers S, Boderie N, Van Den Akker T, Vanden Auweele K, Bertens LC, Van Dillen J, De Jonge A, Kazemier BM, \textbf{Labrecque J}, et al.. [COVID-19 lockdown and association with placental function--a quasi-experimental analysis](https://doi.org/10.1016/j.preghy.2026.101452). _Pregnancy Hypertension. 44:101452_. 2026.
 
 @. Selie AP, van Der Willik KD, Ikram MA, \textbf{Labrecque JA}, Schagen SB. Dementia and cancer: unravelling methodological biases in a population-based cohort. _Neuroepidemiology. 60(5):847–856_. 2026.
 
 @. Menart AC, Ikram MK, van Rosmalen J, \textbf{Labrecque JA}, Wolters FJ, Ikram MA. [Dual-task gait from midlife to older age in the population-based Rotterdam Study](https://doi.org/10.1016/j.gaitpost.2026.110162). _Gait \& Posture. 110162_. 2026.
 
-@. \textbf{Labrecque JA}. Epidemiologic research questions are too often a ticket to nowhere. _American Journal of Epidemiology. kwag248_. 2026.
-
 @. Socha PM, \textbf{Labrecque J}, Been JV. Harms of Antenatal Corticosteroids Among Infants Born at Term: Cause for Concern or Caused by Bias?. _Acta Psychiatrica Scandinavica. 154(1):89–91_. 2026.
-
-@. \textbf{Labrecque JA}, Kezios KL. [How and when to use causal and associational language](https://doi.org/10.1136/bmj-2024-085749). _bmj. 392_. 2026.
 
 @. Sambou ML, Ikram MA, Ikram MK, \textbf{Labrecque JA}, Wolters FJ. [Interaction of diet and physical activity on dementia risk: the Rotterdam study](https://doi.org/10.1016/j.tjpad.2026.100594). _The Journal of Prevention of Alzheimer's Disease. 13(7):100594_. 2026.
 
@@ -183,13 +191,13 @@ Chang Wei & MSc & 2023 \\
 
 @. Nekouei Shahraki M, \textbf{Labrecque JA}, Ahmadizar F, Stricker BH, Kavousi M, Bos D. Statin Use and Arterial Calcification in the General Population: A Longitudinal Analysis and a Negative Control Population. _Clinical drug investigation. 1–12_. 2026.
 
-@. \textbf{Labrecque JA}, Wei C, Post RA. [What is your ideal trial?](https://doi.org/10.1097/EDE.0000000000001837). _Epidemiology. 37(2):163–165_. 2026.
+@. Korf MN, Van Geloven N, Krijthe JH, \textbf{Labrecque JA}. [Causal clarity in statistical software](https://doi.org/10.1093/ije/dyaf136). _International journal of epidemiology. 54(4):dyaf136_. 2025.
 
-@. Burgess S, Woolf B, Bassett E, Robertson DS, Villar S, \textbf{Labrecque JA}. What phases of the drug development framework can epidemiological studies emulate?. _American Journal of Epidemiology. kwag194_. 2026.
+@. \textbf{Labrecque JA}, Poole C, Stang A. [The exposure potential restriction rule revisited](https://doi.org/10.1093/aje/kwaf204). _American Journal of Epidemiology. 194(12):3624–3629_. 2025.
+
+@. \textbf{Labrecque JA}. What would we learn from empirical evaluations of epidemiologic methods?. _International Journal of Epidemiology. 54(5):dyaf155_. 2025.
 
 @. Polak TB, \textbf{Labrecque JA}, Uyl-de Groot CA, van Rosmalen J. [Augmenting Treatment Arms With External Data Through Propensity-Score Weighted Power Priors: An Application in Expanded Access](https://doi.org/10.1002/sim.70168). _Statistics in medicine. 44(18-19):e70168_. 2025.
-
-@. Korf MN, Van Geloven N, Krijthe JH, \textbf{Labrecque JA}. [Causal clarity in statistical software](https://doi.org/10.1093/ije/dyaf136). _International journal of epidemiology. 54(4):dyaf136_. 2025.
 
 @. Dijk SW, Korf M, \textbf{Labrecque JA}, Pandya A, Ferket BS, Hallsson LR, Wong JB, Siebert U, Hunink MM. Directed acyclic graphs in decision-analytic modeling: bridging causal inference and effective model design in medical decision making. _Medical Decision Making. 45(3):223–231_. 2025.
 
@@ -209,17 +217,19 @@ Chang Wei & MSc & 2023 \\
 
 @. Enthoven CA, \textbf{Labrecque JA}, El Marroun H, Lucassen N, Gootjes DV, van Vliet E, Bijma HH, Jansen PW. [Reducing Inequalities in Timing of Antenatal Care Initiation: A Hypothetical Intervention in the Generation R Study](https://doi.org/10.1111/ppe.70020). _Paediatric and Perinatal Epidemiology. 39(6):502–511_. 2025.
 
-@. \textbf{Labrecque JA}, Poole C, Stang A. [The exposure potential restriction rule revisited](https://doi.org/10.1093/aje/kwaf204). _American Journal of Epidemiology. 194(12):3624–3629_. 2025.
-
-@. \textbf{Labrecque JA}. What would we learn from empirical evaluations of epidemiologic methods?. _International Journal of Epidemiology. 54(5):dyaf155_. 2025.
-
 @. Dijkzeul A, Tiemeier H, Muetzel RL, \textbf{Labrecque JA}. Attention-deficit hyperactivity disorder symptoms and brain morphology: Addressing potential selection bias with inverse probability weighting. _Human Brain Mapping. 45(5):e26562_. 2024.
+
+@. Dijk SW, Caulley LM, Hunink M, \textbf{Labrecque J}. From complexity to clarity: how directed acyclic graphs enhance the study design of systematic reviews and meta-analyses. _European journal of epidemiology. 39(1):27–33_. 2024.
+
+@. Wolters FJ, \textbf{Labrecque JA}. Potential impact of unblinding on observed treatment effects in Alzheimer's disease trials. _Alzheimer's \& Dementia. 20(4):3119–3125_. 2024.
+
+@. Dijkzeul A, \textbf{Labrecque JA}. RE:“Missing Outcome Data in Epidemiologic Studies”. _American journal of epidemiology. 193(3):561–561_. 2024.
+
+@. \textbf{Labrecque JA}, Swanson SA. [Using counterfactual worlds to triangulate evidence in the real world](https://doi.org/10.1007/s40471-023-00340-0). _Current Epidemiology Reports. 11(1):44–53_. 2024.
 
 @. Gravesteijn BY, Boderie NW, van den Akker T, Bertens LC, Bloemenkamp K, Ochoa LB, De Jonge A, Kazemier BM, Klein PPF, Kwint-Reijnders I, et al.. Effect of COVID-19 lockdown on maternity care and maternal outcome in the Netherlands: a national quasi-experimental study. _Public health. 235:15–25_. 2024.
 
 @. Suleri A, Gaiser C, Cecil CA, Dijkzeul A, Neumann A, \textbf{Labrecque JA}, White T, Bergink V, Muetzel RL. [Examining longitudinal associations between prenatal exposure to infections and child brain morphology](https://doi.org/10.1016/j.bbi.2024.05.014). _Brain, behavior, and immunity. 119:965–977_. 2024.
-
-@. Dijk SW, Caulley LM, Hunink M, \textbf{Labrecque J}. From complexity to clarity: how directed acyclic graphs enhance the study design of systematic reviews and meta-analyses. _European journal of epidemiology. 39(1):27–33_. 2024.
 
 @. Enthoven CA, Haarman AE, Swierkowska-Janc J, Tideman JWL, Polling JR, Raat H, Verhoeven VJ, \textbf{Labrecque J}, Klaver CC. Gender issues in myopia: a changing paradigm in generations. _European Journal of Epidemiology. 39(12):1315–1324_. 2024.
 
@@ -227,19 +237,13 @@ Chang Wei & MSc & 2023 \\
 
 @. Dijk SW, Krijkamp E, Kunst N, \textbf{Labrecque JA}, Gross CP, Pandit A, Lu CP, Visser LE, Wong JB, Hunink MM. Making Drug Approval Decisions in the Face of Uncertainty: Cumulative Evidence versus Value of Information. _Medical Decision Making. 44(5):512–528_. 2024.
 
-@. Wolters FJ, \textbf{Labrecque JA}. Potential impact of unblinding on observed treatment effects in Alzheimer's disease trials. _Alzheimer's \& Dementia. 20(4):3119–3125_. 2024.
-
-@. Dijkzeul A, \textbf{Labrecque JA}. RE:“Missing Outcome Data in Epidemiologic Studies”. _American journal of epidemiology. 193(3):561–561_. 2024.
-
 @. Enthoven CA, \textbf{Labrecque JA}, Koopman-Verhoeff ME, Lambregtse-van den Berg MP, Hillegers MH, El Marroun H, Jansen PW. Reducing behavior problems in children born after an unintended pregnancy: the generation R study. _Social Psychiatry and Psychiatric Epidemiology. 59(12):2247–2258_. 2024.
-
-@. \textbf{Labrecque JA}, Swanson SA. [Using counterfactual worlds to triangulate evidence in the real world](https://doi.org/10.1007/s40471-023-00340-0). _Current Epidemiology Reports. 11(1):44–53_. 2024.
 
 #### 2020--2023
 
-@. Smit JM, Krijthe JH, Kant WMR, \textbf{Labrecque JA}, Komorowski M, Gommers D, van Bommel J, Reinders MJ, van Genderen ME. Causal inference using observational intensive care unit data: a scoping review and recommendations for future practice. _npj Digital Medicine. 6(1):221_. 2023.
-
 @. Been JV, Simons SH, \textbf{Labrecque JA}. Dexamethasone for preterm infants at risk of bronchopulmonary dysplasia: is timing everything?. _European Respiratory Journal. 62(4)_. 2023.
+
+@. Smit JM, Krijthe JH, Kant WMR, \textbf{Labrecque JA}, Komorowski M, Gommers D, van Bommel J, Reinders MJ, van Genderen ME. Causal inference using observational intensive care unit data: a scoping review and recommendations for future practice. _npj Digital Medicine. 6(1):221_. 2023.
 
 @. Guo K, Diemer EW, \textbf{Labrecque JA}, Swanson SA. Falsification of the instrumental variable conditions in Mendelian randomization studies in the UK Biobank. _European Journal of Epidemiology. 38(9):921–927_. 2023.
 
@@ -259,11 +263,11 @@ Chang Wei & MSc & 2023 \\
 
 @. Haan E, Sallis HM, Zuccolo L, \textbf{Labrecque J}, Ystrom E, Reichborn-Kjennerud T, Andreassen O, Havdahl A, Munafò MR. Prenatal smoking, alcohol and caffeine exposure and maternal-reported attention deficit hyperactivity disorder symptoms in childhood: triangulation of evidence using negative control and polygenic risk score analyses. _Addiction. 117(5):1458–1471_. 2022.
 
-@. Mascarello KC, Matijasevich A, Barros AJDd, Barros FCLFd, Santos IdSd, \textbf{Labrecque JA}, Silveira MF. Analysis of early and late maternal complications associated with delivery using propensity score. _Revista Brasileira de Epidemiologia. 24:e210027_. 2021.
-
 @. Burgess S, Swanson SA, \textbf{Labrecque JA}. Are Mendelian randomization investigations immune from bias due to reverse causation? S. Burgess et al. _European Journal of Epidemiology. 36(3):253–257_. 2021.
 
 @. \textbf{Labrecque JA}, Hunink MM, Ikram MA, Ikram MK. Do case-control studies always estimate odds ratios?. _American journal of epidemiology. 190(2):318–321_. 2021.
+
+@. Mascarello KC, Matijasevich A, Barros AJDd, Barros FCLFd, Santos IdSd, \textbf{Labrecque JA}, Silveira MF. Analysis of early and late maternal complications associated with delivery using propensity score. _Revista Brasileira de Epidemiologia. 24:e210027_. 2021.
 
 @. Lamballais S, Jansen PR, \textbf{Labrecque JA}, Ikram MA, White T. Genetic scores for adult subcortical volumes associate with subcortical volumes during infancy and childhood. _Human brain mapping. 42(6):1583–1593_. 2021.
 
@@ -273,13 +277,13 @@ Chang Wei & MSc & 2023 \\
 
 @. Enthoven CA, Mölenberg FJ, Tideman JWL, Polling JR, \textbf{Labrecque JA}, Raat H, van Lenthe FJ, Klaver CC. Physical activity spaces not effective against socioeconomic inequalities in myopia incidence: the generation R study. _Optometry and vision science. 98(12):1371–1378_. 2021.
 
-@. Rodriguez-Ayllon M, Derks IP, van den Dries MA, Esteban-Cornejo I, \textbf{Labrecque JA}, Yang-Huang J, Raat H, Vernooij MW, White T, Ortega FB, et al.. Associations of physical activity and screen time with white matter microstructure in children from the general population. _Neuroimage. 205:116258_. 2020.
-
 @. \textbf{Labrecque JA}, Swanson SA. Commentary: Mendelian randomization with multiple exposures: the importance of thinking about time. _International journal of epidemiology. 49(4):1158–1162_. 2020.
 
-@. Lara M, \textbf{Labrecque JA}, van Lenthe FJ, Voortman T. Estimating reductions in ethnic inequalities in child adiposity from hypothetical diet, screen time, and sports participation interventions. _Epidemiology. 31(5):736–744_. 2020.
-
 @. \textbf{Labrecque JA}, Kaufman JS, Huang JY. Genetic instruments with too many strings: acknowledging pleiotropy and population structure in Mendelian randomization studies. _European Heart Journal. 41(7):892–893_. 2020.
+
+@. Rodriguez-Ayllon M, Derks IP, van den Dries MA, Esteban-Cornejo I, \textbf{Labrecque JA}, Yang-Huang J, Raat H, Vernooij MW, White T, Ortega FB, et al.. Associations of physical activity and screen time with white matter microstructure in children from the general population. _Neuroimage. 205:116258_. 2020.
+
+@. Lara M, \textbf{Labrecque JA}, van Lenthe FJ, Voortman T. Estimating reductions in ethnic inequalities in child adiposity from hypothetical diet, screen time, and sports participation interventions. _Epidemiology. 31(5):736–744_. 2020.
 
 @. van Der Willik KD, Rojas-Saunero LP, \textbf{Labrecque JA}, Ikram MA, Schagen SB, Stricker BH, Ruiter R. Pathology-confirmed versus non pathology-confirmed cancer diagnoses: incidence, participant characteristics, and survival: KD van der Willik et al. _European Journal of Epidemiology. 35(6):557–565_. 2020.
 
@@ -287,29 +291,29 @@ Chang Wei & MSc & 2023 \\
 
 #### 2015--2019
 
-@. Diemer EW, \textbf{Labrecque J}, Tiemeier H, Swanson SA. Application of the instrumental inequalities to a Mendelian randomization study with multiple proposed instruments. _Epidemiology (Cambridge, Mass.). 31(1):65_. 2019.
-
 @. Huang JY, \textbf{Labrecque JA}. From GWAS to PheWAS: the search for causality in big data. _The Lancet Digital Health. 1(3):e101–e103_. 2019.
 
 @. \textbf{Labrecque JA}, Kaufman JS. Health profile differences between recipients and non-recipients of the Brazilian Income Transfer Program in a low-income population. _Cadernos de Saúde Pública. 35:e00141218_. 2019.
 
 @. \textbf{Labrecque JA}, Swanson SA. Interpretation and potential biases of Mendelian randomization estimates with time-varying exposures. _American journal of epidemiology. 188(1):231–238_. 2019.
 
-@. Swanson SA, \textbf{Labrecque J}, Hernán MA. Causal null hypotheses of sustained treatment strategies: What can be tested with an instrumental variable?. _European journal of epidemiology. 33(8):723–728_. 2018.
+@. Diemer EW, \textbf{Labrecque J}, Tiemeier H, Swanson SA. Application of the instrumental inequalities to a Mendelian randomization study with multiple proposed instruments. _Epidemiology (Cambridge, Mass.). 31(1):65_. 2019.
 
 @. \textbf{Labrecque JA}, Kaufman JS, Balzer LB, Maclehose RF, Strumpf EC, Matijasevich A, Santos IS, Schmidt KH, Barros AJ. Effect of a conditional cash transfer program on length-for-age and weight-for-age in Brazilian infants at 24 months using doubly-robust, targeted estimation. _Social Science \& Medicine. 211:9–15_. 2018.
 
 @. Burgess S, \textbf{Labrecque JA}. Mendelian randomization with a binary exposure variable: interpretation and presentation of causal estimates. _European journal of epidemiology. 33(10):947–952_. 2018.
 
+@. \textbf{Labrecque J}, Swanson SA. Understanding the assumptions underlying instrumental variable analyses: a brief review of falsification strategies and related tools. _Current epidemiology reports. 5(3):214–220_. 2018.
+
+@. Swanson SA, \textbf{Labrecque J}, Hernán MA. Causal null hypotheses of sustained treatment strategies: What can be tested with an instrumental variable?. _European journal of epidemiology. 33(8):723–728_. 2018.
+
 @. Nandi A, Jahagirdar D, Dimitris MC, \textbf{Labrecque JA}, Strumpf EC, Kaufman JS, Vincent I, Atabay E, Harper S, Earle A, et al.. The impact of parental and medical leave policies on socioeconomic and health outcomes in OECD countries: a systematic review of the empirical literature. _The Milbank Quarterly. 96(3):434–471_. 2018.
 
-@. \textbf{Labrecque J}, Swanson SA. Understanding the assumptions underlying instrumental variable analyses: a brief review of falsification strategies and related tools. _Current epidemiology reports. 5(3):214–220_. 2018.
+@. \textbf{Labrecque JA}, Swanson SA. [Target trial emulation: teaching epidemiology and beyond](https://doi.org/10.1007/s10654-017-0293-4). _European journal of epidemiology. 32(6):473–475_. 2017.
 
 @. Schmidt KH, \textbf{Labrecque J}, Santos IS, Matijasevich A, Barros FC, Barros AJ. Focus and coverage of Bolsa Família Program in the Pelotas 2004 birth cohort. _Revista de Saúde Pública. 51:22_. 2017.
 
 @. Bernatsky S, Clarke AE, Zahedi Niaki O, \textbf{Labrecque J}, Schanberg LE, Silverman ED, Hayward K, Imundo L, Brunner HI, Haines KA, et al.. Malignancy in pediatric-onset systemic lupus erythematosus. _The Journal of rheumatology. 44(10):1484–1486_. 2017.
-
-@. \textbf{Labrecque JA}, Swanson SA. [Target trial emulation: teaching epidemiology and beyond](https://doi.org/10.1007/s10654-017-0293-4). _European journal of epidemiology. 32(6):473–475_. 2017.
 
 @. \textbf{Labrecque JA}, Kaufman JS. Commentary: can a quasi-experimental design be a better idea than an experimental one?. _Epidemiology. 27(4):500–502_. 2016.
 
