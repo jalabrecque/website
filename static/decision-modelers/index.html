@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal inference for decision modelers</title>
+<meta name="description" content="A 13-video course on causal inference for decision modelers: potential outcomes, SWIGs, identification and bias analysis for cost-effectiveness models. Slides free to download.">
+<style>
+/* Fonts are self-hosted (fonts/ folder next to this file), so the page makes no third-party requests. */
+@font-face{font-family:'Libertinus Serif';src:url('fonts/LibertinusSerif-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Libertinus Serif';src:url('fonts/LibertinusSerif-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Libertinus Serif';src:url('fonts/LibertinusSerif-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#FBFAF6,#16160F);--ink:light-dark(#1C1C1A,#EEEBE2);--soft:light-dark(#4B4B47,#BDB9AE);
+--muted:light-dark(#77746B,#8E8A80);--line:light-dark(#D8D5CC,#3A3933);
+--blue:light-dark(#1F5FAD,#7FAEEA);--orange:light-dark(#B85A14,#E89B5C)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Libertinus Serif',Georgia,'Times New Roman',serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(28px,4vw,60px) 0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:600;margin:0 0 14px;text-wrap:balance}
+h2{font-size:30px;line-height:1.15;font-weight:600;margin:0 0 22px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+h3{font-size:22px;font-weight:600;margin:0}
+p{margin:0 0 12px}
+.lab{font-style:italic;color:var(--soft)}
+.blue{color:var(--blue)}.orange{color:var(--orange)}
+sup,sub{font-size:.68em;line-height:0}
+
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center;padding-block:14px}
+nav b{font-weight:600;margin-inline-end:auto}
+nav a{text-decoration:none;color:var(--soft);padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lede{font-size:20px;color:var(--soft);max-width:34em}
+.big{font-size:clamp(26px,3.4vw,34px);line-height:1.25;margin:20px 0 18px}
+.facts{display:flex;gap:10px 28px;flex-wrap:wrap;color:var(--soft);font-style:italic;margin-top:18px}
+.plane{border:1px solid var(--line);padding:14px 14px 8px;background:light-dark(#fff,#1d1d16)}
+.plane svg{display:block;width:100%;height:auto}
+.plane svg text{font-family:'Libertinus Serif',Georgia,serif;fill:var(--ink)}
+.cap{font-size:14px;color:var(--muted);margin:8px 2px 4px}
+
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;list-style:none;padding:0;margin:0;counter-reset:g}
+.goals li{counter-increment:g;padding-inline-start:2.1em;position:relative}
+.goals li::before{content:counter(g) ".";position:absolute;inset-inline-start:0;font-style:italic;color:var(--muted)}
+
+table{border-collapse:collapse;width:100%;font-variant-numeric:lining-nums tabular-nums}
+th,td{padding:8px 12px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-weight:600;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}
+
+.dl-all{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:0 0 26px}
+.dl-all p{margin:0;color:var(--soft)}
+.part{margin-top:34px}
+.part:first-of-type{margin-top:0}
+.part h3{font-size:20px;font-style:italic;font-weight:400;color:var(--soft);margin-bottom:6px}
+.vids{list-style:none;margin:0;padding:0}
+.vids li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.vids li:last-child{border-bottom:1px solid var(--line)}
+.num{font-size:28px;font-weight:600;line-height:1;color:var(--muted)}
+.vt{font-size:21px;font-weight:600;line-height:1.25}
+.vd{color:var(--soft);margin:4px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);text-decoration:none;white-space:nowrap}
+.go:hover,.go:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.go.off{border-style:dashed;color:var(--muted);border-color:var(--muted);pointer-events:none}
+
+.read li{margin-bottom:10px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+
+@media(max-width:760px){.hero,.ex{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .vids li{grid-template-columns:2.6em minmax(0,1fr)}
+ .vids .acts{grid-column:2;margin-top:6px}
+ table{font-size:14px}th,td{padding:7px 6px}
+}
+</style>
+<script data-goatcounter="https://jeremylabrecque.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<nav><div class="wrap"><b><a href="/" style="text-decoration:none;color:inherit">Jeremy Labrecque</a></b><a href="#goals">Goals</a><a href="#example">Example</a><a href="#videos">Videos</a><a href="#reading">Reading</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+ <div>
+  <p class="lab">A 13-video course</p>
+  <h1>Causal inference for decision modelers</h1>
+  <p class="lede">A decision model estimates a causal parameter. This course shows what that means for every number in a cost-effectiveness model, and what to do when the data can’t deliver it.</p>
+  <p class="big"><i>ICER</i> = <span style="white-space:nowrap">(E[<i>C</i><sup><i>a</i>=1</sup>] − E[<i>C</i><sup><i>a</i>=0</sup>])</span> / <span style="white-space:nowrap">(E[<i>Q</i><sup><i>a</i>=1</sup>] − E[<i>Q</i><sup><i>a</i>=0</sup>])</span></p>
+  <p>Superscripts, not conditioning bars: the ICER compares one population in two worlds, not the treated with the untreated.</p>
+  <div class="facts"><span>13 short videos</span><span>5 parts</span><span>One running example</span><span>Follows Korf, Hunink, Post &amp; Labrecque</span></div>
+ </div>
+ <figure class="plane" style="margin:0">
+  <svg viewBox="0 0 460 340" role="img" aria-label="Cost-effectiveness plane: the true ICER of 8,333 dollars per QALY lies below the 25,000 dollar willingness-to-pay line; the ICER from the observed data, 100,000 dollars per QALY, lies above it.">
+   <g stroke="currentColor" style="color:var(--ink)">
+    <line x1="60" y1="290" x2="440" y2="290" stroke-width="1.5"/>
+    <line x1="60" y1="290" x2="60" y2="20" stroke-width="1.5"/>
+   </g>
+   <g style="color:var(--line)" stroke="currentColor" stroke-width="1">
+    <line x1="60" y1="222.5" x2="440" y2="222.5"/><line x1="60" y1="155" x2="440" y2="155"/><line x1="60" y1="87.5" x2="440" y2="87.5"/>
+   </g>
+   <line x1="60" y1="290" x2="440" y2="20" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 5"/>
+   <text x="270" y="163" font-size="15" font-style="italic" fill="var(--muted)" transform="rotate(-35.4 270 163)" style="fill:var(--muted)">WTP $25,000 per QALY</text>
+   <g font-size="13" style="fill:var(--muted)">
+    <text x="52" y="294" text-anchor="end">$0</text><text x="52" y="226" text-anchor="end">$250</text><text x="52" y="159" text-anchor="end">$500</text><text x="52" y="91" text-anchor="end">$750</text><text x="52" y="24" text-anchor="end">$1,000</text>
+    <text x="60" y="310" text-anchor="middle">0</text><text x="155" y="310" text-anchor="middle">0.01</text><text x="250" y="310" text-anchor="middle">0.02</text><text x="345" y="310" text-anchor="middle">0.03</text><text x="440" y="310" text-anchor="end">0.04</text>
+   </g>
+   <text x="250" y="332" text-anchor="middle" font-size="14" font-style="italic">QALYs gained per patient</text>
+   <line x1="60" y1="290" x2="345" y2="222.5" stroke="var(--blue)" stroke-width="2"/>
+   <circle cx="345" cy="222.5" r="7" fill="var(--blue)"/>
+   <text x="345" y="252" text-anchor="middle" font-size="15" style="fill:var(--blue)">Truth: $8,333 / QALY</text>
+   <text x="345" y="268" text-anchor="middle" font-size="13" font-style="italic" style="fill:var(--blue)">worth it</text>
+   <line x1="60" y1="290" x2="136" y2="74" stroke="var(--orange)" stroke-width="2"/>
+   <circle cx="136" cy="74" r="7" fill="var(--orange)"/>
+   <text x="148" y="60" font-size="15" style="fill:var(--orange)">Observed data: $100,000 / QALY</text>
+   <text x="148" y="76" font-size="13" font-style="italic" style="fill:var(--orange)">not worth it</text>
+  </svg>
+  <figcaption class="cap">Extra cost per patient against QALYs gained, in the course’s running example. Confounding by severity puts the estimate on the wrong side of the threshold.</figcaption>
+ </figure>
+</div></header>
+
+<section class="band" id="goals"><div class="wrap">
+ <h2>What you’ll be able to do</h2>
+ <ol class="goals">
+  <li>Write the ICER and every model parameter as a contrast of potential outcomes, and say why it is not a comparison of the treated and the untreated.</li>
+  <li>Draw one SWIG per world and read off which causal quantities a decision tree needs, including after an intermediate node such as response.</li>
+  <li>For each data source, draw a SWIG for identification and state what it must satisfy: exchangeability, positivity and SUTVA, for internal and external validity.</li>
+  <li>Judge when a parameter can be borrowed from a trial, a cohort or expert elicitation, and when it must be generalized to your population.</li>
+  <li>Run a causal bias analysis for confounding, selection and measurement bias, find tipping points, and carry the bias through to the ICER alongside the PSA.</li>
+  <li>Use a six-question checklist on your next model.</li>
+ </ol>
+</div></section>
+
+<section class="band" id="example"><div class="wrap ex">
+ <div>
+  <h2>One example, all the way through</h2>
+  <p>Every video uses the same 1,000 patients: 500 with severe and 500 with mild disease. Treatment lowers the risk of a bad outcome in both groups, but severe patients are more likely to be treated.</p>
+  <p>Compare the two worlds and treatment is worth it. Compare the treated with the untreated and it isn’t. The course is about closing that gap.</p>
+  <p class="lab">Numbers are made up for teaching. Willingness to pay is $25,000 per QALY.</p>
+ </div>
+ <div class="scroll">
+  <table>
+   <thead><tr><th></th><th class="blue">Two worlds</th><th class="orange">Observed data</th></tr></thead>
+   <tbody>
+    <tr><td>Risk if treated</td><td>17.5%</td><td>20%</td></tr>
+    <tr><td>Risk if untreated</td><td>25%</td><td>22%</td></tr>
+    <tr><td>Cost, treated vs. untreated</td><td>$2,750 vs. $2,500</td><td>$3,000 vs. $2,200</td></tr>
+    <tr><td>QALYs, treated vs. untreated</td><td>0.93 vs. 0.90</td><td>0.920 vs. 0.912</td></tr>
+    <tr><td>ICER</td><td class="blue">$8,333 / QALY</td><td class="orange">$100,000 / QALY</td></tr>
+   </tbody>
+  </table>
+ </div>
+</div></section>
+
+<section class="band" id="videos"><div class="wrap">
+ <h2>The videos</h2>
+ <div class="dl-all"><a class="go" id="all-zip" href="#">Download all slides (.zip)</a><p>PowerPoint files with speaker notes; the font is embedded.</p></div>
+ <div id="parts"></div>
+</div></section>
+
+<section class="band" id="reading"><div class="wrap">
+ <h2>Further reading</h2>
+ <ul class="read">
+  <li><span class="lab">This course:</span> Korf, Hunink, Post &amp; Labrecque, <i>Decision-analytical models as causal models</i>. <a href="https://arxiv.org/abs/2607.09397">arXiv 2607.09397</a></li>
+  <li><span class="lab">Causal inference:</span> Hernán &amp; Robins, <i>Causal Inference: What If</i>. Free online.</li>
+  <li><span class="lab">SWIGs:</span> Richardson &amp; Robins, <i>Single World Intervention Graphs: A Primer</i>.</li>
+  <li><span class="lab">Bias analysis:</span> Fox, MacLehose &amp; Lash, <i>Applying Quantitative Bias Analysis to Epidemiologic Data</i>.</li>
+ </ul>
+</div></section>
+
+<footer class="band"><div class="wrap">Causal inference for decision modelers · 13 videos in 5 parts · <a href="/">Jeremy Labrecque</a></div></footer>
+
+<script>
+{
+// ---- Download links (kDrive public share links). Paste each link between the quotes.
+// A video with no link shows a greyed-out "Slides soon" button.
+const ZIP_ALL = '';
+const SLIDES = {
+  1: '', 2: '', 3: '', 4: '', 5: '', 6: '', 7: '',
+  8: '', 9: '', 10: '', 11: '', 12: '', 13: ''
+};
+// ----
+
+const parts=[
+ ['Part 1 · Causal effects',[
+  [1,'Causal effects vs. associations','Why “what would happen if” is not the same as “what we see”: <i>P</i>(<i>Y</i><sup><i>a</i>=1</sup>=1) against <i>P</i>(<i>Y</i>=1 | <i>A</i>=1).']]],
+ ['Part 2 · Decisions are causal questions',[
+  [2,'Every decision is a causal parameter','Comparing strategies means comparing two worlds. The ICER in potential outcomes, and why the data give $100,000 per QALY when the truth is $8,333.'],
+  [3,'Breaking down the ICER','Every piece lives in one world: each probability in the tree is counterfactual, and costs and QALYs are values attached to each path.'],
+  [4,'SWIGs: one graph per world','Single world intervention graphs for the treated and the untreated world.'],
+  [5,'Every parameter in the tree is causal','Adding response as an intermediate node, and how the graph decides which parameters the tree needs.']]],
+ ['Part 3 · Filling the tree',[
+  [6,'No causal effect without causal assumptions','From data to the tree: exchangeability, positivity and SUTVA, and standardizing over severity.'],
+  [7,'SWIGs for identification','One graph per data source, showing what that source must satisfy.'],
+  [8,'Where the parameters come from','Trials, cohorts and expert elicitation, and generalizing a trial’s result to our population.'],
+  [9,'Borrowing the risk after response','When the risk after an intermediate node can be borrowed: complete mediation, no common cause, SUTVA.']]],
+ ['Part 4 · Bias analysis',[
+  [10,'Why decision models need bias analysis','When the assumptions might fail: random error spreads the estimate, bias moves it. Three kinds of target bias.'],
+  [11,'Bias analysis for tree parameters','Confounding, selection and measurement bias carried through to the ICER, with tipping points.'],
+  [12,'Worked example with bias analysis','One cohort from start to finish: bias ranges, tipping points and probabilistic bias analysis.']]],
+ ['Part 5 · Wrapping up',[
+  [13,'Recap, checklist and what’s next','One idea, six questions, and where to go from here, including Markov models and microsimulation.']]]
+];
+const btn=(url,label)=>url
+ ? `<a class="go" href="${url}" target="_blank" rel="noopener">${label}</a>`
+ : `<span class="go off" aria-disabled="true">Slides soon</span>`;
+document.getElementById('parts').innerHTML=parts.map(([name,vs])=>
+ `<div class="part"><h3>${name}</h3><ol class="vids">`+
+ vs.map(([n,t,d])=>`<li id="video-${n}"><span class="num">${n}</span><div><div class="vt">${t}</div><p class="vd">${d}</p></div><div class="acts">${btn(SLIDES[n],'Slides (.pptx)')}</div></li>`).join('')+
+ `</ol></div>`).join('');
+const z=document.getElementById('all-zip');
+if(ZIP_ALL){z.href=ZIP_ALL;z.target='_blank';z.rel='noopener';}else{z.closest('.dl-all').style.display='none';}
+}
+</script>
+</body>
+</html>

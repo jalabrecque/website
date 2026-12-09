@@ -1,0 +1,2 @@
+Libertinus Serif is free software under the SIL Open Font License, Version 1.1.
+Source and full licence text: https://github.com/alerque/libertinus
