@@ -106,9 +106,7 @@ h2{font-size:24px;line-height:1.15;margin:4px 0 10px;font-weight:600;text-wrap:b
 .stamp:nth-child(odd){transform:rotate(1.5deg)}
 .stamp.trap{border-color:var(--cr);color:var(--cr)}
 .stamp.empty{border-style:dashed;border-color:var(--line);color:var(--mute);font-weight:400;transform:none;min-width:38px;justify-content:center}
-.sendq .qex{display:block;font-style:italic}
-.sendq .qtag{display:block;color:var(--mute);font-size:13px;font-style:normal;margin-top:2px}
-.suform{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.suform{margin-top:6px}
 .suform label{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
 .suform small{font-weight:400;color:var(--mute)}
 .suform input,.suform textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;font-weight:400;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
@@ -267,21 +265,23 @@ function guess(s){
   const words=[...CAUS,...DISG,...ASSOC].sort((a,b)=>b.length-a.length); let at=-1;
   for(const w of words){const i=t.search(new RegExp('\\b'+w.replace(' ','\\s+')+'\\b'));if(i>=0&&(at<0||i<at)){at=i;o.link=w}}
   const orig=clean(s).replace(/^(?:we|this study|the aim of this study|our aim|the objective)\s+(?:aimed|aims|was|is|were)\s+/i,''); let m;
-  if(m=orig.match(/\bbetween\s+(.+?)\s+and\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
+  if(m=orig.match(/^(?:is|are|was|were|does|do|did)\s+(.+?)\s+(?:\w+ly\s+)?(?:associated|linked|related|correlated)\s+(?:with|to)\s+(.+?)\??$/i)){o.x=m[1];o.y=m[2]}
+  else if(m=orig.match(/^(?:does|do|did|can|could)\s+(.+?)\s+(?:affect|influence|cause|reduce|increase|prevent|lower|raise|change)\s+(.+?)\??$/i)){o.x=m[1];o.y=m[2];if(!o.link)o.link='effect'}
+  else if(m=orig.match(/\bbetween\s+(.+?)\s+and\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
   else if(m=orig.match(/\b(?:associations?|relationships?|relations?|links?|correlations?|connections?)\s+of\s+(.+?)\s+(?:with|to)\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
   else if(m=orig.match(/\b(?:associations?|relationships?|relations?|links?|correlations?|connections?)\s+of\s+(.+?)\s+and\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
   else if(m=orig.match(/\bwhether\s+(.+?)\s+(?:have|has|had|show|shows)\s+(?:a\s+)?(?:higher|lower|increased|reduced|greater)\s+(?:risk|odds|incidence|rates?|likelihood)\s+of\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
-  else if(m=orig.match(/\b(?:whether|if|how)\s+(.+?)\s+(?:is|are|was|were)\s+(?:\w+\s+)?(?:associated|linked|related|correlated)\s+(?:with|to)\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
+  else if(m=orig.match(/\b(?:whether|if|how)\s+(.+?)\s+(?:is|are|was|were)\s+(?:\w+ly\s+)?(?:associated|linked|related|correlated)\s+(?:with|to)\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
   else if(m=orig.match(/\b(?:determinants?|predictors?|drivers?)\s+of\s+(.+)$/i)){o.y=m[1]}
-  else if(m=orig.match(/\bof\s+(.+?)\s+(?:on|in|for|with)\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
+  else if(m=orig.match(/\bof\s+(.+?)\s+(?:on|in|for|with|to)\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
   else if(m=orig.match(/\b(?:risk factors?|causes?)\s+(?:for|of)\s+(.+)$/i)){o.y=m[1]}
   const MOD=/\s+(?:differs?|varies|vary|is modified|are modified|changes?)\s+(?:by|across|between|according to)\s+.+$/i;
-  o.x=o.x.replace(POP,'').replace(/[.\s]+$/,''); o.y=trimY(o.y.replace(MOD,'')); o.x=o.x.slice(0,80); o.y=o.y.slice(0,80); return o}
+  const METH=/\s+(?:using|via|through|based on|with data from|from data|in data from|with)\s+(?:a\s+|an\s+|the\s+)?(?:data|target trial|mendelian|instrumental|cohort|registry|registries|survey|trial|cross-sectional|case-control|longitudinal|propensity|regression|machine|g-|inverse|electronic|routinely|linked)\b.*$/i;
+  const tidy=v=>{v=v.replace(METH,'').replace(POP,'').replace(/[\s.,;:!?—–\-]+$/,'').trim();if(/^\d{4}$|^\d+$/.test(v))v='';if(v===v.toUpperCase()&&/^[A-Z][A-Z\s\-]{5,}$/.test(v))v=v.toLowerCase();return v.slice(0,80)};
+  o.x=tidy(o.x); o.y=tidy(trimY(o.y.replace(MOD,'')).replace(/^(?:lower|higher|increased|decreased|reduced|greater|better|worse|poorer)\s+/i,'')); return o}
 function sendHTML(){
   const v=k=>esc((STORED||{})[k]||'');
-  return `<div class="choices sendq"><button id="suEx" type="button"><span class="ck">A</span><span class="cl"><span class="qex">“${esc(EXAMPLE.q)}”</span><small class="qtag">Use our example</small></span></button>
-  <button id="suOwnBtn" type="button"><span class="ck">B</span><span class="cl">Use my own research question</span></button></div>
-  <form id="suForm" class="suform" ${STORED?'':'hidden'}>
+  return `<form id="suForm" class="suform">
     <label>Your objective sentence, as written in your paper
       <textarea id="suQ" rows="2" maxlength="400" placeholder="e.g. to examine the relationship between screen time and depression in adolescents">${v('q')}</textarea></label>
     <div class="sugrid">
@@ -291,7 +291,8 @@ function sendHTML(){
       <label>What you adjusted for <small>(optional)</small><input id="suC" maxlength="160" value="${v('cov')}" placeholder="e.g. age, sex and household income"></label>
     </div>
     <p class="sunote" id="suNote"></p>
-    <div class="choices"><button type="submit"><span class="ck">→</span><span class="cl">Send my question</span></button></div>
+    <div class="choices"><button type="submit"><span class="ck">→</span><span class="cl">Send my question</span></button>
+    <button type="button" id="suEx"><span class="ck">→</span><span class="cl">Use default example</span></button></div>
   </form>`;
 }
 function wireSetup(){
@@ -300,11 +301,13 @@ function wireSetup(){
   const note=()=>{const k=kindOf(g('suL').value);g('suNote').textContent=!g('suL').value.trim()?'':k==='assoc'?`“${clean(g('suL').value)}” is an associational word: you're who this game was made for.`:k==='disguised'?`“${clean(g('suL').value)}” sounds associational but implies an effect. The game will start by looking at that.`:`“${clean(g('suL').value)}” is a causal word. You may be one step ahead.`};
   g('suQ').addEventListener('input',()=>{const o=guess(g('suQ').value);if(!touched.has('suL')&&o.link)g('suL').value=o.link;if(!touched.has('suX'))g('suX').value=o.x;if(!touched.has('suY'))g('suY').value=o.y;note()});
   g('suL').addEventListener('input',note); note();
-  g('suEx').addEventListener('click',()=>{Q={...EXAMPLE};startGame()});
-  g('suOwnBtn').addEventListener('click',()=>{f.hidden=false;g('suQ').focus()});
+  g('suEx').addEventListener('click',()=>{g('suQ').value=EXAMPLE.q;g('suL').value=EXAMPLE.link;g('suX').value=EXAMPLE.x;g('suY').value=EXAMPLE.y;g('suC').value=EXAMPLE.cov;['suL','suX','suY'].forEach(id=>touched.add(id));note();g('suQ').focus()});
   f.addEventListener('submit',e=>{e.preventDefault();
     if(!g('suX').value.trim()||!g('suY').value.trim()){const miss=!g('suX').value.trim()?'suX':'suY';g('suNote').textContent=miss==='suX'?'Please name the exposure. If your paper looks at several, pick the one you care about most.':'Please name the outcome.';g(miss).focus();return}
     Q={own:true,q:g('suQ').value,link:g('suL').value||'association',x:g('suX').value,y:g('suY').value,cov:g('suC').value};
+    const same=k=>clean(Q[k]).replace(/[.\s]+$/,'')===clean(EXAMPLE[k]);
+    STORED={...Q}; try{localStorage.setItem('tesb-own',JSON.stringify(STORED))}catch(err){}
+    if(['q','link','x','y','cov'].every(same)){Q={...EXAMPLE};startGame();return}
     STORED=Q; try{localStorage.setItem('tesb-own',JSON.stringify(Q))}catch(err){} startGame()});
 }
 function startGame(){setupDone=true;build();if(!playCounted){playCounted=true;gcEvent('cyoa-play','CYOA: started playing')}
