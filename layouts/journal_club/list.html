@@ -1,7 +1,38 @@
-{{/* Journal club page: show the page's own content in the site template, without listing sub-pages. */}}
+{{/* Journal club page: the page's own content in the site template, with a
+     floating table of contents on the left (stacks above the text on small screens).
+     Sub-pages such as previous_sessions are not listed. */}}
 {{- define "main" -}}
-{{ partial "page_header.html" . }}
-<div class="universal-wrapper">
-  <div class="article-style" itemprop="articleBody">{{ .Content }}</div>
+<style>
+.jc-wrap{max-width:1200px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+.jc-toc{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;font-size:.9rem;border-left:2px solid rgba(0,0,0,.1);padding-left:14px;margin-top:2rem}
+.jc-toc .jc-toc-title{font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:.75rem;opacity:.7;margin-bottom:.5rem}
+.jc-toc ul{list-style:none;padding-left:0;margin:0}
+.jc-toc li{margin:.35rem 0}
+.jc-toc a{color:inherit}
+.jc-toc a.active{font-weight:600;color:#2962ff}
+@media(max-width:991px){.jc-wrap{grid-template-columns:minmax(0,1fr);gap:0}.jc-toc{position:static;max-height:none;margin-top:1rem}}
+</style>
+<div class="jc-wrap">
+  <nav class="jc-toc" aria-label="Contents">
+    <div class="jc-toc-title">Contents</div>
+    <ul id="jc-toc-list"></ul>
+  </nav>
+  <div>
+    {{ partial "page_header.html" . }}
+    <div class="article-style" itemprop="articleBody">{{ .Content }}</div>
+  </div>
 </div>
+<script>
+/* Builds the contents list from the page's ## headings, then highlights the section in view. */
+(function(){
+  var list=document.getElementById('jc-toc-list'); if(!list)return;
+  var hs=[].slice.call(document.querySelectorAll('.article-style h2'));
+  var slug=function(t){return t.toLowerCase().trim().replace(/[^\w\s-]/g,'').replace(/\s+/g,'-')};
+  var links=hs.map(function(h){if(!h.id)h.id=slug(h.textContent);var li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;li.appendChild(a);list.appendChild(li);return [h,a]});
+  if(!links.length){list.parentNode.style.display='none';return}
+  if(!('IntersectionObserver' in window))return;
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;links.forEach(function(x){x[1].classList.toggle('active',x[0]===e.target)})})},{rootMargin:'-80px 0px -70% 0px'});
+  links.forEach(function(x){obs.observe(x[0])});
+})();
+</script>
 {{- end -}}
