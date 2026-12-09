@@ -45,7 +45,7 @@ Ali’s work focuses on demonstrating how data-driven variable selection methods
 
 ## MSc students
 
-{{< member name="Emma Keizer" role="Research master student" thesis="Incorporating expert knowledge into causal discovery" >}}
+{{< member name="Emma Keizer" photo="emma.jpeg" role="Research master student" thesis="Incorporating expert knowledge into causal discovery" >}}
 TBD
 {{< /member >}}
 
