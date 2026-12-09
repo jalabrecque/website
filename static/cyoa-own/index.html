@@ -106,6 +106,8 @@ h2{font-size:24px;line-height:1.15;margin:4px 0 10px;font-weight:600;text-wrap:b
 .stamp:nth-child(odd){transform:rotate(1.5deg)}
 .stamp.trap{border-color:var(--cr);color:var(--cr)}
 .stamp.empty{border-style:dashed;border-color:var(--line);color:var(--mute);font-weight:400;transform:none;min-width:38px;justify-content:center}
+.sendq .qex{display:block;font-style:italic}
+.sendq .qtag{display:block;color:var(--mute);font-size:13px;font-style:normal;margin-top:2px}
 .suform{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 .suform label{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
 .suform small{font-weight:400;color:var(--mute)}
@@ -152,7 +154,7 @@ blockquote{margin:0 0 12px;padding:2px 0 2px 16px;border-left:3px solid var(--li
 <body>
 <header class="band">
 <h1>The Estimand Strikes Back</h1>
-<p class="lede">A choose-your-own-adventure for researchers who ask associational questions. The quest: keep the word “association” in your research question, legitimately. Most roads lead somewhere else.</p>
+<p class="lede">A choose-your-own-adventure for researchers who ask associational questions.</p>
 <div class="bar" id="bar">
 <div class="seg" role="group" aria-label="Mode"><button id="mMap" aria-pressed="true">Map</button><button id="mPlay" aria-pressed="false">Play</button></div>
 <div class="key"><span><i style="border-color:var(--ink)"></i>Start / crossroads</span><span><i style="border-color:var(--pr)"></i>Gate</span><span><i style="border-color:var(--mute);border-style:dashed"></i>Lesson (loops back)</span><span><i style="border-color:var(--cr);background:var(--crf)"></i>Trap ending</span><span><i style="border-color:var(--pr);background:var(--prf)"></i>Legitimate ending</span></div>
@@ -275,12 +277,10 @@ function guess(s){
   else if(m=orig.match(/\b(?:risk factors?|causes?)\s+(?:for|of)\s+(.+)$/i)){o.y=m[1]}
   const MOD=/\s+(?:differs?|varies|vary|is modified|are modified|changes?)\s+(?:by|across|between|according to)\s+.+$/i;
   o.x=o.x.replace(POP,'').replace(/[.\s]+$/,''); o.y=trimY(o.y.replace(MOD,'')); o.x=o.x.slice(0,80); o.y=o.y.slice(0,80); return o}
-function setupHTML(){
+function sendHTML(){
   const v=k=>esc((STORED||{})[k]||'');
-  return `<h2>Before you start</h2>
-  <div class="body"><p>You can play with our example, a study of vitamin B supplements and dementia, or bring your own research question. Your answers stay in your browser.</p></div>
-  <div class="choices"><button id="suEx"><span class="ck">A</span><span class="cl">Play with the example</span></button>
-  <button id="suOwnBtn"><span class="ck">B</span><span class="cl">Use my own research question</span></button></div>
+  return `<div class="choices sendq"><button id="suEx" type="button"><span class="ck">A</span><span class="cl"><span class="qex">“${esc(EXAMPLE.q)}”</span><small class="qtag">Use our example</small></span></button>
+  <button id="suOwnBtn" type="button"><span class="ck">B</span><span class="cl">Use my own research question</span></button></div>
   <form id="suForm" class="suform" ${STORED?'':'hidden'}>
     <label>Your objective sentence, as written in your paper
       <textarea id="suQ" rows="2" maxlength="400" placeholder="e.g. to examine the relationship between screen time and depression in adolescents">${v('q')}</textarea></label>
@@ -291,7 +291,7 @@ function setupHTML(){
       <label>What you adjusted for <small>(optional)</small><input id="suC" maxlength="160" value="${v('cov')}" placeholder="e.g. age, sex and household income"></label>
     </div>
     <p class="sunote" id="suNote"></p>
-    <div class="choices"><button type="submit"><span class="ck">→</span><span class="cl">Start with my question</span></button></div>
+    <div class="choices"><button type="submit"><span class="ck">→</span><span class="cl">Send my question</span></button></div>
   </form>`;
 }
 function wireSetup(){
@@ -307,7 +307,8 @@ function wireSetup(){
     Q={own:true,q:g('suQ').value,link:g('suL').value||'association',x:g('suX').value,y:g('suY').value,cov:g('suC').value};
     STORED=Q; try{localStorage.setItem('tesb-own',JSON.stringify(Q))}catch(err){} startGame()});
 }
-function startGame(){setupDone=true;build();hist=['start'];seen=new Set(['start']);renderPlay();card.scrollIntoView({block:'nearest'});focusScene()}
+function startGame(){setupDone=true;build();if(!playCounted){playCounted=true;gcEvent('cyoa-play','CYOA: started playing')}
+  const to=(byId.start.choices[0]||[])[1]||'purpose'; hist=['start',to]; seen.add(to); renderPlay(); card.scrollIntoView({block:'nearest'}); focusScene()}
 function focusScene(){const h=card.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
 /* Temporary: small scene numbers so feedback can refer to a scene. Set to false to hide them. */
 const SHOW_NUMBERS = true;
@@ -371,12 +372,12 @@ function mailHTML(raw){const L=raw.split('\n');const head=[];let i=0;
 function tableHTML(rows){if(!rows.length)return '';const [h,...b]=rows;const q=c=>c==='?'?' class="q"':'';
   return `<p class="tblhint">Scroll sideways to see all columns →</p><div class="tblwrap"><table class="tbl"><thead><tr>${h.map(c=>`<th${q(c)||(c==='Association'?' class="q"':'')}>${fmt(c)}</th>`).join('')}</tr></thead><tbody>${b.map(r=>`<tr>${r.map((c,i)=>i===0?`<th scope="row">${fmt(c)}</th>`:`<td${q(c)}>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 const typeName={mid:'Crossroads',gate:'Gate',lesson:'Lesson',trap:'Trap ending',end:'Legitimate ending'};
-function nodeHTML(n,interactive){
+function nodeHTML(n,interactive,chOverride){
   const ch = n.choices.map(([l,t],i)=>`<button data-to="${t}"${byId[t]?'':' disabled'}><span class="ck">${'ABCDEFGH'[i]||''}</span><span class="cl">${fmt(l)}${REVIEW?`<small>→ ${byId[t]?esc(byId[t].title):'(missing scene)'}</small>`:''}</span></button>`).join('');
   const isEnd=n.type==='end'||n.type==='trap';
   return `${REVIEW?`<div class="tag"><b>${typeName[n.type]}</b> · node <code>${n.id}</code></div>`:''}<h2>${esc(n.title)}</h2>
   <div class="body${isEnd?' ending'+(n.type==='trap'?' trap':''):''}">${n.text.map(p=>typeof p==='string'?`<p>${fmt(p)}</p>`:p.quote?`<blockquote>${p.quote.map(q=>`<p>${fmt(q)}</p>`).join('')}</blockquote>`:p.table?tableHTML(p.table):p.img?figHTML(p):/^\s*To:/i.test(p.pre)?mailHTML(p.pre):`<div class="mono block">${fence(p.pre)}</div>`).join('')}</div>
-  <div class="choices">${ch}</div>${SHOW_NUMBERS?`<div class="scnum" title="Scene number, for feedback" aria-label="Scene ${n.num}">${n.num}</div>`:''}${n.src?`<div class="src">Source: ${fmt(n.src)}</div>`:''}${REVIEW&&n.wsrc?`<div class="src wsrc">Working source: ${fmt(n.wsrc)}</div>`:''}`;
+  ${chOverride!=null?chOverride:`<div class="choices">${ch}</div>`}${SHOW_NUMBERS?`<div class="scnum" title="Scene number, for feedback" aria-label="Scene ${n.num}">${n.num}</div>`:''}${n.src?`<div class="src">Source: ${fmt(n.src)}</div>`:''}${REVIEW&&n.wsrc?`<div class="src wsrc">Working source: ${fmt(n.wsrc)}</div>`:''}`;
 }
 function showDetail(){
   const n=byId[sel];
@@ -388,20 +389,21 @@ function showDetail(){
 
 const card=document.getElementById('card'), trail=document.getElementById('trail');
 function renderPlay(){
-  if(!setupDone){card.innerHTML=setupHTML();card.dataset.type='mid';document.getElementById('road').innerHTML='';document.getElementById('trail').textContent='';wireSetup();return}
   const n=byId[hist[hist.length-1]];
-  card.innerHTML=nodeHTML(n); card.dataset.type=n.type;
+  const atStart=n.id==='start';
+  card.innerHTML=atStart?nodeHTML(n,false,sendHTML()):nodeHTML(n); card.dataset.type=n.type;
+  if(atStart) wireSetup();
   { const ends=N.filter(x=>x.type==='end'||x.type==='trap'); const got=ends.filter(e=>found.has(e.id)).length;
     document.getElementById('stamps').innerHTML=`<span class="lab">Endings found: ${got} of ${ends.length}</span>`+ends.map(e=>found.has(e.id)?`<span class="stamp${e.type==='trap'?' trap':''}" title="${esc(e.title)}">${esc(e.title.replace(/^Ending: /,''))}</span>`:'<span class="stamp empty" title="Not found yet">?</span>').join('')+(got?'<button class="linkbtn resetf" id="resetF">Reset endings</button>':'');
     const rf=document.getElementById('resetF'); if(rf) rf.addEventListener('click',()=>{found=new Set(); try{localStorage.removeItem(FKEY)}catch(e){} renderPlay()}); }
   document.getElementById('road').innerHTML=hist.map((h,i)=>(i?'<b></b>':'')+`<i class="t-${byId[h].type}${i===hist.length-1?' now':''}" title="${esc(byId[h].title)}"></i>`).join('');
-  card.querySelectorAll('.choices button').forEach(b=>b.addEventListener('click',()=>{if(!playCounted){playCounted=true;gcEvent('cyoa-play','CYOA: started playing')}{const to=b.dataset.to,k=hist.indexOf(to);if(k>=0)hist=hist.slice(0,k+1);else hist.push(to)}seen.add(b.dataset.to);const e=byId[b.dataset.to];if(e&&(e.type==='end'||e.type==='trap')){found.add(e.id);try{localStorage.setItem(FKEY,JSON.stringify([...found]))}catch(err){}}if(e&&(e.type==='end'||e.type==='trap'))gcEvent('cyoa-ending-'+e.id,'CYOA '+e.title);renderPlay();card.scrollIntoView({block:'nearest'});focusScene()}));
+  card.querySelectorAll('.choices button[data-to]').forEach(b=>b.addEventListener('click',()=>{if(!playCounted){playCounted=true;gcEvent('cyoa-play','CYOA: started playing')}{const to=b.dataset.to,k=hist.indexOf(to);if(k>=0)hist=hist.slice(0,k+1);else hist.push(to)}seen.add(b.dataset.to);const e=byId[b.dataset.to];if(e&&(e.type==='end'||e.type==='trap')){found.add(e.id);try{localStorage.setItem(FKEY,JSON.stringify([...found]))}catch(err){}}if(e&&(e.type==='end'||e.type==='trap'))gcEvent('cyoa-ending-'+e.id,'CYOA '+e.title);renderPlay();card.scrollIntoView({block:'nearest'});focusScene()}));
   const ends=N.filter(x=>x.type==='end'||x.type==='trap');
   trail.textContent=`Path: ${hist.map(h=>byId[h].title.replace(/^Ending: /,'')).join(' → ')}`;
 }
 document.getElementById('bBack').addEventListener('click',()=>{if(hist.length>1){hist.pop();renderPlay()}});
 document.getElementById('bRestart').addEventListener('click',()=>{hist=['start'];renderPlay()});
-document.getElementById('bChange').addEventListener('click',()=>{setupDone=false;renderPlay()});
+document.getElementById('bChange').addEventListener('click',()=>{hist=['start'];renderPlay();focusScene()});
 document.getElementById('bShow').addEventListener('click',()=>{sel=hist[hist.length-1];setMode('map')});
 
 const mMap=document.getElementById('mMap'), mPlay=document.getElementById('mPlay');

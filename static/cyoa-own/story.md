@@ -21,17 +21,11 @@ How this file works (everything above the first `## ` line is ignored by the pag
 ## start | mid | 0,3
 ### The manuscript
 
-You have just written a paper which you are really excited about and would like to submit it to a high impact journal. The only thing you are worried about is that your research question is “[[to estimate the association between taking vitamin B supplements and dementia risk||{Q}]].” After spending an entire career carefully avoiding causal language and using associational language instead, you've been hearing some people saying that it's associational language that is wrong! You are determined to show that it's perfectly fine to use associational language in your research question!
+You have just written a paper which you are really excited about and would like to submit. The only thing you are worried about is whether your research question is appropriate. There is renewed interest and discussion in epidemiology surrounding what is and is not a good research question. You decide to ask someone you know who keeps up with these things. You send them your research question:
 
-Your quest, if you choose to accept it, is to find a way to keep the word “{LINK}” in your research question and have it mean something you can defend.
-
-Your challenge begins with an insubordinate coauthor (don't they want an extra publication for their CV?).
-
-*Warning: if you undertake this adventure and fail, you will be forced to look at your own papers with associational research questions, and at all the papers you have read with associational research questions. It will fill you with great doubt and possibly grief.*
-
-- [Read the email from your coauthor](purpose) ?assoc
-- [Read the email from your coauthor](disguise) ?disguised
-- [Read the email from your coauthor](already) ?causal
+- [Read their reply](purpose) ?assoc
+- [Read their reply](disguise) ?disguised
+- [Read their reply](already) ?causal
 
 > Source: [Labrecque & Kezios, BMJ 2026;392:e085749](https://doi.org/10.1136/bmj-2025-085749), Box 1
 > Reviewed
@@ -41,12 +35,12 @@ Your challenge begins with an insubordinate coauthor (don't they want an extra p
 
 ```
 To: you@university.org
-From: <Annoying co-author> <middle.author@university.org>
+From: A colleague <colleague@university.org>
 Date: 
 
 
 
-Dear first author,
+Dear colleague,
 
 Clearly a lot of work has gone into this paper. But it's not clear to me what the goal of your paper is. In your objective sentence you say it's “[[to estimate the association between taking vitamin B supplements and dementia risk||{Q}]].” Is this {LINK} meant to be something [descriptive, predictive or causal](https://www.tandfonline.com/doi/full/10.1080/09332480.2019.1579578)? Or do you really just want to know {aLINK}? 
 
@@ -58,13 +52,12 @@ So how would you describe what should be done next given the results you've foun
 
 Best,
 
-Middle author
-Institute for Better Research Questions
+Your colleague
 
 ```
 
 
-- [[[Tracking how dementia risk differs between users and non-users||Describing how {Y} differs by {X}]]](desc1)
+- [[[Tracking how dementia risk differs between users and non-users||Describing how {Y} varies with {X}]]](desc1)
 - [[[Deciding who should be screened for dementia||Predicting {Y} for individual people]]](pred1)
 - [[[Deciding whether people should take vitamin B||Deciding whether intervening on {X} would change {Y}]]](admit)
 - [I just want the {LINK}.](which)
@@ -77,11 +70,11 @@ Institute for Better Research Questions
 
 ```
 To: you@university.org
-From: <Annoying co-author> <middle.author@university.org>
+From: A colleague <colleague@university.org>
 Date: 
 
 
-Dear first author,
+Dear colleague,
 
 Could you be more specific about what you mean by the {LINK}? There are many, many [[associations||versions of the {LINK}]] that could be estimated between [[vitamin supplements and dementia||{X} and {Y}]]:
 
@@ -98,8 +91,7 @@ Could you be more specific about what you mean by the {LINK}? There are many, ma
 
 Best,
 
-Middle author
-Institute for Better Research Questions
+Your colleague
 
 ```
 
@@ -126,7 +118,7 @@ Institute for Better Research Questions
 ## crude | gate | 2,4
 ### The crude comparison
 
-A crude comparison of [[dementia risk in users and non-users||{Y} by {X}]] is a perfectly good thing to want to know. It answers a valid and useful descriptive question. 
+A crude [[comparison of dementia risk in users and non-users||description of how {Y} varies with {X}]] is a perfectly good thing to want to know. It answers a valid and useful descriptive question. 
 
 But your methods section says you [[used a causal graph which suggested adjusting for age, sex, baseline cognition, APOE and education||adjusted for {COV}]]. Why did you choose to adjust for these variables?
 
@@ -176,7 +168,7 @@ If you say you're not interested in a causal question but in an associational qu
 
 A research question is supposed to work the other way around. You choose your destination and you use covariates to help you get there.
 
-- [Back to my co-author's email](nobias)
+- [Back to the email](nobias)
 
 > Source: [Labrecque, “Epidemiologic research questions are too often a ticket to nowhere”, AJE 2026](https://pubmed.ncbi.nlm.nih.gov/42841216/)
 > Reviewed
@@ -186,12 +178,12 @@ A research question is supposed to work the other way around. You choose your de
 
 ```
 To: you@university.org
-From: <Annoying co-author> <middle.author@university.org>
+From: A colleague <colleague@university.org>
 Date: 
 
 
 
-Dear first author,
+Dear colleague,
 
 Thanks for the new version. [[I see the research question is now "to estimate the association between vitamin B supplements and dementia risk, adjusted for age, sex, baseline cognition, APOE and education."||I see the research question is now "{Q}, adjusted for {COV}."]]
 
@@ -201,8 +193,7 @@ So your options are either to remove the mention of unmeasured confounding from 
 
 Best,
 
-Middle author
-Institute for Better Research Questions
+Your colleague
 
 ```
 
@@ -419,7 +410,7 @@ So far, at least, association doesn't seem to be a fourth kind of research quest
 ## desc1 | gate | 2,0
 ### A descriptive question
 
-If your question is descriptive, would it be more accurate to describe the research question as [[“to describe the difference in five-year dementia risk between people who do and do not take vitamin B?”||“to describe how {Y} differs by {X}”?]] 
+If your question is descriptive, would it be more accurate to describe the research question as [[“to describe the difference in five-year dementia risk between people who do and do not take vitamin B?”||“to describe how {Y} varies with {X}”?]] 
 
 [[In your methods section you mention that you used a DAG to choose your covariates and settled on age, sex, baseline cognition, APOE and education level.||In your methods section you mention that you adjusted for {COV}.]] If this is your research question, what is the purpose of adjustment?
 
@@ -432,10 +423,10 @@ If your question is descriptive, would it be more accurate to describe the resea
 ## desc2 | gate | 3,0
 ### The discussion test
 
-In your discussion, [[if you find the risk of dementia is lower in people taking the supplements, would you suggest mechanisms, say the difference is “explained by” something, or recommend people take supplements?||if you find {Y} differs by {X}, would you suggest mechanisms, say the difference is “explained by” something, or recommend intervening on {X}?]]
+In your discussion, [[if you find the risk of dementia is lower in people taking the supplements, would you suggest mechanisms, say the difference is “explained by” something, or recommend people take supplements?||if you find {Y} varies with {X}, would you suggest mechanisms, say the difference is “explained by” something, or recommend intervening on {X}?]]
 
 - [[[Yes, I could say that supplements may be protective||Yes, I could say that {X} may affect {Y}]]](stolen)
-- [No, I'm just describing the difference between these groups](endDesc)
+- [[[No, I'm just describing the difference between these groups||No, I'm just describing how {Y} varies with {X}]]](endDesc)
 
 > Working source: Stolen causal inference (draft)
 > Reviewed
@@ -495,23 +486,22 @@ In a prediction model, variables are chosen because they help predict, not becau
 
 ```
 To: you@university.org
-From: <Annoying co-author> <middle.author@university.org>
+From: A colleague <colleague@university.org>
 Date: 
 
 
 
-Dear first author,
+Dear colleague,
 
 Great! I'm glad we're on the same page.
 
-Let's start by writing down what you actually want to know: [[the five-year risk of dementia if everyone took vitamin B supplements, compared with the five-year risk if nobody did.||what would happen to {Y} if we set {X} to one value for everyone, compared with if we set it to another.]] In potential outcomes notation, E[Yᵃ⁼¹] − E[Yᵃ⁼⁰].
+Let's start by writing down what you actually want to know: [[the five-year risk of dementia if everyone took vitamin B supplements, compared with the five-year risk if nobody did.||what would happen to {Y} if we set {X} to one value for everyone, compared with if we set it to another.]] In potential outcomes notation, [[E[Yᵃ⁼¹] − E[Yᵃ⁼⁰].||E[Yᵃ] − E[Yᵃ′], where a and a′ are the two values of {X} you want to compare.]]
 
 [[But what does it mean to "take vitamin B"? Which B vitamins? How much, starting when and for how long?||But what exactly would it mean to intervene on {X}? From what, to what, how, starting when and for how long?]]
 
 Best,
 
-Middle author
-Institute for Better Research Questions
+Your colleague
 
 ```
 
@@ -656,7 +646,7 @@ Asking a causal question doesn't necessarily make your answer causal. How strong
 ## endCausal | end | 10,5
 ### Ending: honest toil
 
-You set out to keep the word {LINK} in your research question and discovered that your question was causal all along.
+Your research question used the word {LINK}, and it turned out that the question behind it was causal all along.
 
 Admitting that didn't cost you anything. Your answer can still be uncertain. It can even be "we don't know." But now you know where you were trying to go, what you had to assume to get there and why you think those assumptions hold. Causal inference tells you which assumptions you need. Inferring causation means showing that they hold.
 
