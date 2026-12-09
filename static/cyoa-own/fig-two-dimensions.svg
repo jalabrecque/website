@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" role="img" aria-label="Left: association and causation drawn on the same scale as uncertain and certain, crossed out. Right: two separate axes, what you ask and how sure you are, with a causal question that has an uncertain answer.">
+<defs><marker id="td-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<g font-family="inherit" font-size="14" fill="var(--ink)">
+<text x="20" y="24" font-weight="600">One scale</text>
+<path d="M60 52L210 158M210 52L60 158" stroke="var(--cr)" stroke-width="2" opacity=".45"/>
+<text x="30" y="84" font-size="13">Association</text><text x="250" y="84" font-size="13" text-anchor="end">Causation</text>
+<line x1="30" y1="98" x2="250" y2="98" stroke="var(--mute)" marker-end="url(#td-a)"/>
+<text x="30" y="122" font-size="13" fill="var(--mute)">Uncertain</text><text x="250" y="122" font-size="13" text-anchor="end" fill="var(--mute)">Certain</text>
+<text x="140" y="200" font-size="12" text-anchor="middle" fill="var(--cr)">the same scale?</text>
+<line x1="290" y1="20" x2="290" y2="250" stroke="var(--line)"/>
+<text x="330" y="24" font-weight="600">Two dimensions</text>
+<line x1="360" y1="220" x2="620" y2="220" stroke="var(--ink)" marker-end="url(#td-a)"/>
+<line x1="360" y1="220" x2="360" y2="50" stroke="var(--ink)" marker-end="url(#td-a)"/>
+<text x="490" y="258" text-anchor="middle" font-size="13">What you ask</text>
+<text x="0" y="0" font-size="13" transform="translate(342 135) rotate(-90)" text-anchor="middle">How sure you are</text>
+<g font-size="12" fill="var(--mute)" text-anchor="middle"><text x="410" y="238">Descriptive</text><text x="490" y="238">Predictive</text><text x="570" y="238">Causal</text></g>
+<g stroke="var(--line)" stroke-dasharray="3 4"><line x1="410" y1="60" x2="410" y2="220"/><line x1="490" y1="60" x2="490" y2="220"/><line x1="570" y1="60" x2="570" y2="220"/></g>
+<circle cx="570" cy="185" r="7" fill="var(--pr)"/>
+<text x="560" y="168" font-size="12" text-anchor="end" fill="var(--pr)">causal question,</text>
+<text x="560" y="183" font-size="12" text-anchor="end" fill="var(--pr)">uncertain answer</text>
+<circle cx="570" cy="75" r="7" fill="none" stroke="var(--pr)" stroke-width="1.5"/>
+<text x="560" y="79" font-size="12" text-anchor="end" fill="var(--mute)">causal, more certain</text>
+</g></svg>

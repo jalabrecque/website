@@ -1,0 +1,7 @@
+{{/* Journal club page: show the page's own content in the site template, without listing sub-pages. */}}
+{{- define "main" -}}
+{{ partial "page_header.html" . }}
+<div class="universal-wrapper">
+  <div class="article-style" itemprop="articleBody">{{ .Content }}</div>
+</div>
+{{- end -}}

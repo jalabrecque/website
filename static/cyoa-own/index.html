@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Estimand Strikes Back</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet, exact methods plate; wry only where Jeremy's own talks are wry
+   IDEA: a surveyor's map of the territory between "association" and "causation"
+   PICTURE: the full branching map as one large plate; play mode is the same map walked
+   COLOUR and TYPE: white ground, ink, prussian for the road and legitimate endings, carmine for traps; Literata
+   LAYOUT: title, mode switch, map plate with detail panel at right (stacked under 900px) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#5b6170,#9aa1b0);--line:light-dark(#d5d8de,#2a303b);--pr:light-dark(#0b4f8a,#6fa8dc);--prf:light-dark(#e8f0f8,#152435);--cr:light-dark(#c1121f,#ef6b73);--crf:light-dark(#fbeaeb,#2c1619);--card:light-dark(#fafbfc,#151920)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+header.band{padding-bottom:0}
+.hrule{border-top:1px solid var(--line);margin-top:clamp(20px,3vh,28px);max-width:760px}
+body.mode-map .hrule{max-width:none}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:600;margin:0 0 8px;text-wrap:balance}
+.lede{max-width:70ch;color:var(--mute);margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:0 18px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pr);color:var(--bg)}
+button:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.plate{border:1px solid var(--line);border-radius:10px;overflow:auto;background:var(--card);max-height:78vh}
+.plate svg{display:block}
+.node rect{rx:6;stroke-width:1.2}
+.node text{font:13px Literata,Georgia,serif;fill:var(--ink);pointer-events:none}
+.node{cursor:pointer}
+.node:focus{outline:none}.node:focus rect{stroke-width:3}
+.t-gate rect{fill:var(--bg);stroke:var(--pr)}
+.t-lesson rect{fill:var(--bg);stroke:var(--mute);stroke-dasharray:3 3}
+.t-trap rect{fill:var(--crf);stroke:var(--cr)}
+.t-end rect{fill:var(--prf);stroke:var(--pr);stroke-width:2.2}
+.t-mid rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+.node.sel rect{stroke-width:3.2}
+.node.seen rect{fill:var(--prf)}
+.rv{font:600 13px Literata,Georgia,serif;pointer-events:none}.rv-ok{fill:var(--pr)}.rv-inc{fill:var(--cr)}.rv-todo{fill:none;stroke:var(--mute);stroke-width:1.2}
+.wsrc{border-top:1px dashed var(--line);margin-top:6px;font-style:italic}
+.mapnote{margin:20px 0 0;font-size:12px}
+.mapnote .linkbtn{min-height:44px}.linkbtn{font:inherit;background:none;border:0;padding:4px 0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.linkbtn:hover{color:var(--pr)}
+.ainote{max-width:760px}
+.ainote a{display:inline-block;padding:12px 0;font-size:12px;color:var(--mute);text-underline-offset:3px}
+.ainote a:hover{color:var(--pr)}
+.revbar{font-size:13px;color:var(--mute)}.revbar b{color:var(--ink);font-weight:600}.st-inc{color:var(--cr)}
+.tblhint{display:none;font-size:13px;color:var(--mute);margin:0 0 6px}
+@media(max-width:820px){.tblhint{display:block}}
+.tblwrap{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.tbl{border-collapse:collapse;font-size:13px;line-height:1.4;min-width:760px;width:100%}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line)}
+.tbl thead th{font-weight:600;border-bottom:2px solid var(--ink)}
+.tbl tbody th{font-weight:400;font-style:italic;color:var(--mute);width:15%}
+.tbl tr:last-child>*{border-bottom:0}
+.tbl td.q{color:var(--mute);text-align:center;background:var(--card);border-left:1px dashed var(--line)}
+.tbl thead th.q{border-left:1px dashed var(--line)}
+.edge{fill:none;stroke:var(--mute);stroke-width:1.1;opacity:.45}
+.edge.hot{opacity:1}
+.edge.back{stroke-dasharray:4 4}
+.edge.hot{stroke:var(--pr);stroke-width:2.2}
+.lane{font:600 12px Literata,Georgia,serif;fill:var(--mute)}
+.lanebg{fill:var(--bg);opacity:.55}
+aside{border-left:1px solid var(--line);padding-left:22px}
+@media(max-width:900px){aside{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}}
+.tag{font-size:13px;color:var(--mute)}
+.tag b{font-weight:600}
+h2{font-size:24px;line-height:1.15;margin:4px 0 10px;font-weight:600;text-wrap:balance}
+.body p{margin:0 0 10px}
+.src{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
+.choices{display:grid;gap:8px;margin-top:14px}
+.choices button{font:inherit;font-size:15px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--pr);border-radius:8px;padding:10px 14px 10px 10px;min-height:44px;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center}
+.choices button:hover{background:var(--prf)}
+.ck{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--pr);color:var(--pr);font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;text-box:trim-both cap alphabetic;padding:0}
+.choices button:hover .ck{background:var(--pr);color:var(--bg)}
+@media(prefers-reduced-motion:no-preference){.choices button{transition:background .15s}.ck{transition:background .15s,color .15s}}
+.choices button small{display:block;color:var(--mute);font-size:13px}
+.play{max-width:760px}
+.play .card{border:1px solid var(--line);border-radius:14px;padding:clamp(22px,5vw,52px) clamp(20px,5vw,56px);background:var(--card);box-shadow:0 1px 2px rgba(16,19,26,.04),0 12px 32px -12px rgba(16,19,26,.18)}
+.play .card{border-top:4px solid var(--pr);position:relative}
+.scnum{font:11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--mute);opacity:.8;text-align:right;margin-top:8px}
+.play .card .scnum{position:absolute;right:16px;bottom:12px;margin:0}
+.play .card[data-type=lesson]{border-top-color:var(--mute)}
+.play .card[data-type=trap]{border-top-color:var(--cr)}
+.play .card[data-type=end]{border-top-color:var(--pr);background:linear-gradient(var(--prf),var(--card) 140px)}
+@media(prefers-reduced-motion:no-preference){.fig{margin:6px 0 16px;padding:14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.fig svg{display:block;width:100%;height:auto;max-height:280px}
+.mail{margin:6px 0 24px;border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
+.mailhead{padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line);font:13px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--mute)}
+.mailhead b{display:inline-block;min-width:48px;font-weight:600;color:var(--ink)}
+.mailhead .who{color:var(--ink)}
+.mailbody{padding:26px 28px 14px;font-size:16px;line-height:1.7}
+.mailbody p{margin:0 0 18px}.mailbody blockquote{font-size:15px;margin:4px 0 22px}
+.stamps{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.stamps .resetf{font-size:12px;margin-left:6px}
+.stamps .lab{font-size:13px;color:var(--mute);margin-right:4px}
+.stamp{display:inline-flex;align-items:center;min-height:30px;padding:3px 10px;border:1.5px solid var(--pr);border-radius:6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--pr);transform:rotate(-2deg)}
+.stamp:nth-child(odd){transform:rotate(1.5deg)}
+.stamp.trap{border-color:var(--cr);color:var(--cr)}
+.stamp.empty{border-style:dashed;border-color:var(--line);color:var(--mute);font-weight:400;transform:none;min-width:38px;justify-content:center}
+.suform{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.suform label{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
+.suform small{font-weight:400;color:var(--mute)}
+.suform input,.suform textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;font-weight:400;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.suform textarea{resize:vertical;min-height:64px}
+.suform input:focus,.suform textarea:focus{outline:2px solid var(--pr);outline-offset:1px;border-color:var(--pr)}
+.sugrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:600px){.sugrid{grid-template-columns:1fr}}
+.sunote{font-size:14px;color:var(--pr);min-height:1.4em;margin:0 0 6px}
+.road{display:flex;align-items:center;gap:0;margin:0 0 14px;min-height:12px;flex-wrap:wrap}
+.road i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--pr);background:var(--bg)}
+.road i.t-lesson{border-color:var(--mute)}
+.road i.t-trap{border-color:var(--cr)}
+.road i.now{width:12px;height:12px;background:var(--pr)}
+.road i.t-lesson.now{background:var(--mute)}
+.road i.t-trap.now{background:var(--cr)}
+.road b{width:18px;height:0;border-top:1.5px dotted var(--mute)}
+.play .card h2:focus{outline:none}
+.play .card h2{font-size:clamp(24px,3vw,30px);margin-bottom:18px}
+.play .card .body{font-size:17px;line-height:1.65}
+.play .card .choices{margin-top:26px;gap:10px}
+.play .card .src{margin-top:22px}
+.trail{font-size:13px;color:var(--mute);margin-top:10px}
+.ctrl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.play>.ctrl{gap:4px 28px;margin-top:clamp(36px,6vh,56px);padding-top:14px;border-top:1px solid var(--line)}
+.play>.ctrl button{border:0;background:none;padding:0 2px;min-height:40px;color:var(--mute);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.play>.ctrl button:hover{color:var(--pr);text-decoration-color:currentColor}
+.ctrl button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.ending{border-left:4px solid var(--pr);padding-left:12px}
+.ending.trap{border-color:var(--cr)}
+code{font-size:14px;overflow-wrap:anywhere}
+.block p{margin:0 0 12px}.block p:last-child,.block blockquote:last-child{margin-bottom:0}.block a{color:var(--pr)}
+.block{overflow-wrap:anywhere;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:15px;line-height:1.5}
+.body a,.src a{color:var(--pr);text-underline-offset:2px}
+blockquote{margin:0 0 12px;padding:2px 0 2px 16px;border-left:3px solid var(--line);color:var(--mute)}blockquote p{margin:0 0 8px}blockquote p:last-child{margin:0}
+.mono{font-family:"Courier New",Courier,"Courier Prime",monospace;font-size:.95em}
+.math{font-style:italic;white-space:nowrap}
+.warn{border:1px solid var(--cr);background:var(--crf);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:15px}.warn ul{margin:6px 0 0;padding-left:20px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.edge.hot{transition:stroke .2s}}
+</style>
+<script data-goatcounter="https://jeremylabrecque.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="band">
+<h1>The Estimand Strikes Back</h1>
+<p class="lede">A choose-your-own-adventure for researchers who ask associational questions. The quest: keep the word “association” in your research question, legitimately. Most roads lead somewhere else.</p>
+<div class="bar" id="bar">
+<div class="seg" role="group" aria-label="Mode"><button id="mMap" aria-pressed="true">Map</button><button id="mPlay" aria-pressed="false">Play</button></div>
+<div class="key"><span><i style="border-color:var(--ink)"></i>Start / crossroads</span><span><i style="border-color:var(--pr)"></i>Gate</span><span><i style="border-color:var(--mute);border-style:dashed"></i>Lesson (loops back)</span><span><i style="border-color:var(--cr);background:var(--crf)"></i>Trap ending</span><span><i style="border-color:var(--pr);background:var(--prf)"></i>Legitimate ending</span></div>
+</div>
+<div class="hrule"></div>
+</header>
+
+<main class="band" style="padding-top:clamp(24px,4vh,40px)">
+<div id="warn" class="warn" hidden></div>
+<p id="revbar" class="revbar" hidden></p>
+<section id="mapView" class="wrap">
+<div class="plate" id="plate"></div>
+<aside id="detail"></aside>
+</section>
+<section id="playView" class="play" hidden>
+<div class="road" id="road" aria-hidden="true"></div>
+<div class="card" id="card"></div>
+<div class="ctrl"><button id="bBack">Back one step</button><button id="bRestart">Start over</button><button id="bChange">Change my question</button><button id="bShow">Show my path on the map</button></div>
+<div class="trail" id="trail"></div>
+<div class="stamps" id="stamps"></div>
+<p class="mapnote"><button id="toMap" class="linkbtn">See the map of every road</button></p>
+</section>
+</main>
+<footer class="band ainote"><a href="ai-note.html">A note on AI use</a></footer>
+
+
+<script>
+{
+/* GoatCounter events: play starts and endings reached. Page views are counted by the script in <head>. */
+const gcEvent=(path,title)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path,title,event:true})}catch(e){}};
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+/* Story text lives in story.md next to this file. */
+function parseStory(md){
+  const N=[], errs=[];
+  const blocks = md.replace(/\r/g,'').split(/^## /m).slice(1);
+  for(const blk of blocks){
+    const lines = blk.split('\n');
+    const head = lines.shift().split('|').map(x=>x.trim());
+    const [id,type,cr] = head; const [col,row] = (cr||'').split(',').map(Number);
+    const n = {id,type,col,row,title:'',text:[],src:'',choices:[],status:'',statusNote:'',wsrc:'',q:''};
+    if(!['mid','gate','lesson','trap','end'].includes(type)) errs.push(`Scene “${id}”: unknown type “${type}”`);
+    if(isNaN(col)||isNaN(row)) errs.push(`Scene “${id}”: position should look like 3,2`);
+    let para=[], fence=null, quote=null, tbl=null;
+    const flushQ=()=>{if(quote){if(quote.cur.length)quote.ps.push(quote.cur.join(' '));if(quote.ps.length)n.text.push({quote:quote.ps});quote=null}};
+    const flush=()=>{flushQ();if(para.length){n.text.push(para.join(' '));para=[]}};
+    for(const raw of lines){
+      const l = raw.trim(); let m;
+      if(fence!==null){ if(l.startsWith('```')){n.text.push({pre:fence.join('\n')});fence=null} else fence.push(raw.replace(/\s+$/,'')); continue; }
+      if(l.startsWith('```')){flush();fence=[];tbl=null;continue}
+      if(l.startsWith('|')){flush();if(!tbl){tbl=[];n.text.push({table:tbl})}const cells=l.replace(/^\|/,'').replace(/\|\s*$/,'').split(/(?<!\\)\|/).map(c=>c.replace(/\\\|/g,'|').trim());if(!cells.every(c=>/^:?-{2,}:?$/.test(c)))tbl.push(cells);continue}
+      tbl=null;
+      if(l.startsWith('### ')){n.title=l.slice(4).trim()}
+      else if(m=l.match(/^[-*] \[(.+)\]\(([^)\s:/]+)\)(?:\s+\?([\w,]+))?$/)){flush();if(!m[3]||m[3].split(',').some(c=>CONDS().has(c)))n.choices.push([m[1],m[2]])}
+      else if(m=l.match(/^>\s*Source:\s*(.*)$/i)){flush();n.src=m[1]}
+      else if(m=l.match(/^>\s*Working source:\s*(.*)$/i)){flush();n.wsrc=m[1]}
+      else if(m=l.match(/^>\s*Question:\s*(.*)$/i)){flush();n.q=m[1]}
+      else if(m=l.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/)){flush();n.text.push({img:m[2],alt:m[1]})}
+      else if(m=l.match(/^>\s*Reviewed\s*$/i)){flush();n.status='reviewed'}
+      else if(m=l.match(/^>\s*Incomplete\s*:?\s*(.*)$/i)){flush();n.status='incomplete';n.statusNote=m[1]}
+      else if(l.startsWith('>')){ if(para.length){n.text.push(para.join(' '));para=[]} if(!quote)quote={ps:[],cur:[]}; const q=l.replace(/^>\s?/,'').trim(); if(q)quote.cur.push(q); else if(quote.cur.length){quote.ps.push(quote.cur.join(' '));quote.cur=[]} }
+      else if(!l){flush()}
+      else para.push(l);
+    }
+    flush(); N.push(n);
+  }
+  N.forEach((n,i)=>n.num=i+1);
+  const ids=new Set(N.map(n=>n.id)), pos=new Set();
+  if(!ids.has('start')) errs.push('There must be a scene with id “start”');
+  for(const n of N){
+    for(const [,t] of n.choices) if(!ids.has(t)) errs.push(`Scene “${n.id}”: a choice points to “${t}”, which does not exist`);
+    const k=n.col+','+n.row; if(pos.has(k)) errs.push(`Scene “${n.id}”: position ${k} is already taken`); pos.add(k);
+  }
+  return {N, errs};
+}
+const fence = t => t.split(/\n\s*\n/).map(par=>{const L=par.split('\n').filter(x=>x.trim());if(!L.length)return '';
+  if(L.every(x=>x.trim().startsWith('>')))return `<blockquote>${fmt(L.map(x=>x.trim().replace(/^>\s?/,'')).join(' '))}</blockquote>`;
+  return `<p>${L.map(x=>fmt(x.trim())).join('<br>')}</p>`}).join('');
+const fmt = s => esc(s).split(/(`[^`]+`)/).map(part=>part.length>1&&part[0]==='`'&&part.endsWith('`')?'<code class="mono">'+part.slice(1,-1)+'</code>':part.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|mailto:[^)\s]+|\/[^)\s]*)\)/g,(m,t,u)=>`<a href="${u.replace(/"/g,'%22')}" target="_blank" rel="noopener">${t}</a>`).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>')).join('');
+let N=[], byId={};
+/* ---- Own-question mode ----
+   In story.md, [[example text||own-question text]] shows the first part with the vitamin B example
+   and the second part when a player uses their own research question. Inside either part,
+   {X} exposure, {Y} outcome, {Q} their objective sentence, {LINK} their linking word,
+   {aLINK} the linking word with a/an, {COV} what they adjusted for, {COVP} " (what they adjusted for)" or nothing.
+   A choice can end with ?assoc, ?disguised, ?causal, ?own or ?example to show only in that case. */
+const EXAMPLE={own:false,q:'to estimate the association between taking vitamin B supplements and dementia risk',link:'association',x:'taking vitamin B supplements',y:'dementia',cov:'age, sex, baseline cognition, APOE and education'};
+let Q={...EXAMPLE}; let setupDone=false; let RAW=''; let STORED=null;
+const ASSOC=['association','associations','relationship','relationships','relation','relations','link','links','correlation','correlations','connection','connections','correlate','correlates','associated','related','linked'];
+const DISG=['impact','impacts','influence','influences','role','roles','contribution','contributions','risk factor','risk factors','determinant','determinants','consequence','consequences','benefit','benefits','harm','harms','implication','implications','importance','predictor','predictors','driver','drivers'];
+const CAUS=['effect','effects','causal effect','causal effects','cause','causes','causal','consequence of intervening'];
+function kindOf(w){w=(w||'').trim().toLowerCase();if(CAUS.includes(w))return 'causal';if(DISG.includes(w))return 'disguised';if(/effect|caus/.test(w))return 'causal';if(/impact|influen|role|contribut|determin|risk factor|benefit|harm/.test(w))return 'disguised';return 'assoc'}
+function CONDS(){return new Set([Q.own?'own':'example',kindOf(Q.link)])}
+const clean=s=>String(s||'').replace(/[\r\n]+/g,' ').replace(/[\[\]{}|*`<>]/g,'').replace(/\s+/g,' ').trim();
+const NOUN={associated:'association',association:'association',associations:'association',related:'relationship',relationships:'relationship',relations:'relation',linked:'link',links:'link',correlated:'correlation',correlates:'correlation',correlate:'correlation',correlations:'correlation',connections:'connection',impacts:'impact',influences:'influence',roles:'role',contributions:'contribution','risk factors':'risk factor',determinants:'determinant',consequences:'consequence',benefits:'benefit',harms:'harm',predictors:'predictor',drivers:'driver',effects:'effect','causal effects':'causal effect',causes:'cause'};
+const nounOf=w=>{w=clean(w).toLowerCase();return NOUN[w]||w};
+function aOf(w){return (/^[aeiou]/i.test(w)?'an ':'a ')+w}
+function applyMode(md){
+  md=md.replace(/\[\[(?!\[)([\s\S]*?)\|\|([\s\S]*?)\]\]/g,(m,a,b)=>Q.own?b:a);
+  const x=Q.own?(clean(Q.x)||'the exposure'):EXAMPLE.x, y=Q.own?(clean(Q.y)||'the outcome'):EXAMPLE.y;
+  const link=nounOf(Q.link)||'association', cov=Q.own?clean(Q.cov):EXAMPLE.cov, q=(Q.own?clean(Q.q):EXAMPLE.q).replace(/[.\s]+$/,'');
+  const V={X:x,Y:y,Q:q||'to estimate the '+link+' between '+x+' and '+y,LINK:link,aLINK:aOf(link),COV:cov||'the variables you chose',COVP:cov?' ('+cov+')':''};
+  V.Xc=V.X.charAt(0).toUpperCase()+V.X.slice(1); V.lvlX=/\blevels?\b/i.test(V.X)?V.X:'levels of '+V.X; V.Yc=V.Y.charAt(0).toUpperCase()+V.Y.slice(1);
+  return md.replace(/\{(X|Y|Xc|Yc|lvlX|Q|LINK|aLINK|COV|COVP)\}/g,(m,k)=>V[k]);
+}
+function build(){const r=parseStory(applyMode(RAW)); N=r.N; byId=Object.fromEntries(N.map(n=>[n.id,n])); return r}
+const POP=/\s+(?:in|among|amongst|within|using|across|over|during|from|of the)\s+(?:the\s+)?(?:[A-Z]|older|young|adult|children|women|men|people|patients|participants|adolescents|pregnant|residents|individuals|infants|elderly|a\s|an\s|\d).*$/;
+const trimY=y=>y.replace(POP,'').replace(/^(?:the\s+)?(?:lower|higher|increased|decreased|reduced|greater)?\s*(?:risk|odds|incidence|rates?|likelihood)\s+of\s+/i,'').replace(/[.\s]+$/,'');
+function guess(s){
+  const o={link:'',x:'',y:''}; const t=' '+clean(s).toLowerCase()+' ';
+  const words=[...CAUS,...DISG,...ASSOC].sort((a,b)=>b.length-a.length); let at=-1;
+  for(const w of words){const i=t.search(new RegExp('\\b'+w.replace(' ','\\s+')+'\\b'));if(i>=0&&(at<0||i<at)){at=i;o.link=w}}
+  const orig=clean(s).replace(/^(?:we|this study|the aim of this study|our aim|the objective)\s+(?:aimed|aims|was|is|were)\s+/i,''); let m;
+  if(m=orig.match(/\bbetween\s+(.+?)\s+and\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
+  else if(m=orig.match(/\b(?:associations?|relationships?|relations?|links?|correlations?|connections?)\s+of\s+(.+?)\s+(?:with|to)\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
+  else if(m=orig.match(/\b(?:associations?|relationships?|relations?|links?|correlations?|connections?)\s+of\s+(.+?)\s+and\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
+  else if(m=orig.match(/\bwhether\s+(.+?)\s+(?:have|has|had|show|shows)\s+(?:a\s+)?(?:higher|lower|increased|reduced|greater)\s+(?:risk|odds|incidence|rates?|likelihood)\s+of\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
+  else if(m=orig.match(/\b(?:whether|if|how)\s+(.+?)\s+(?:is|are|was|were)\s+(?:\w+\s+)?(?:associated|linked|related|correlated)\s+(?:with|to)\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
+  else if(m=orig.match(/\b(?:determinants?|predictors?|drivers?)\s+of\s+(.+)$/i)){o.y=m[1]}
+  else if(m=orig.match(/\bof\s+(.+?)\s+(?:on|in|for|with)\s+(.+)$/i)){o.x=m[1];o.y=m[2]}
+  else if(m=orig.match(/\b(?:risk factors?|causes?)\s+(?:for|of)\s+(.+)$/i)){o.y=m[1]}
+  const MOD=/\s+(?:differs?|varies|vary|is modified|are modified|changes?)\s+(?:by|across|between|according to)\s+.+$/i;
+  o.x=o.x.replace(POP,'').replace(/[.\s]+$/,''); o.y=trimY(o.y.replace(MOD,'')); o.x=o.x.slice(0,80); o.y=o.y.slice(0,80); return o}
+function setupHTML(){
+  const v=k=>esc((STORED||{})[k]||'');
+  return `<h2>Before you start</h2>
+  <div class="body"><p>You can play with our example, a study of vitamin B supplements and dementia, or bring your own research question. Your answers stay in your browser.</p></div>
+  <div class="choices"><button id="suEx"><span class="ck">A</span><span class="cl">Play with the example</span></button>
+  <button id="suOwnBtn"><span class="ck">B</span><span class="cl">Use my own research question</span></button></div>
+  <form id="suForm" class="suform" ${STORED?'':'hidden'}>
+    <label>Your objective sentence, as written in your paper
+      <textarea id="suQ" rows="2" maxlength="400" placeholder="e.g. to examine the relationship between screen time and depression in adolescents">${v('q')}</textarea></label>
+    <div class="sugrid">
+      <label>The linking word <small>(e.g. relationship, impact)</small><input id="suL" maxlength="40" value="${v('link')}"></label>
+      <label>The exposure<input id="suX" maxlength="80" value="${v('x')}" placeholder="e.g. screen time"></label>
+      <label>The outcome<input id="suY" maxlength="80" value="${v('y')}" placeholder="e.g. depression"></label>
+      <label>What you adjusted for <small>(optional)</small><input id="suC" maxlength="160" value="${v('cov')}" placeholder="e.g. age, sex and household income"></label>
+    </div>
+    <p class="sunote" id="suNote"></p>
+    <div class="choices"><button type="submit"><span class="ck">→</span><span class="cl">Start with my question</span></button></div>
+  </form>`;
+}
+function wireSetup(){
+  const f=document.getElementById('suForm'), g=id=>document.getElementById(id);
+  const touched=new Set(); ['suL','suX','suY'].forEach(id=>g(id).addEventListener('input',()=>touched.add(id)));
+  const note=()=>{const k=kindOf(g('suL').value);g('suNote').textContent=!g('suL').value.trim()?'':k==='assoc'?`“${clean(g('suL').value)}” is an associational word: you're who this game was made for.`:k==='disguised'?`“${clean(g('suL').value)}” sounds associational but implies an effect. The game will start by looking at that.`:`“${clean(g('suL').value)}” is a causal word. You may be one step ahead.`};
+  g('suQ').addEventListener('input',()=>{const o=guess(g('suQ').value);if(!touched.has('suL')&&o.link)g('suL').value=o.link;if(!touched.has('suX'))g('suX').value=o.x;if(!touched.has('suY'))g('suY').value=o.y;note()});
+  g('suL').addEventListener('input',note); note();
+  g('suEx').addEventListener('click',()=>{Q={...EXAMPLE};startGame()});
+  g('suOwnBtn').addEventListener('click',()=>{f.hidden=false;g('suQ').focus()});
+  f.addEventListener('submit',e=>{e.preventDefault();
+    if(!g('suX').value.trim()||!g('suY').value.trim()){const miss=!g('suX').value.trim()?'suX':'suY';g('suNote').textContent=miss==='suX'?'Please name the exposure. If your paper looks at several, pick the one you care about most.':'Please name the outcome.';g(miss).focus();return}
+    Q={own:true,q:g('suQ').value,link:g('suL').value||'association',x:g('suX').value,y:g('suY').value,cov:g('suC').value};
+    STORED=Q; try{localStorage.setItem('tesb-own',JSON.stringify(Q))}catch(err){} startGame()});
+}
+function startGame(){setupDone=true;build();hist=['start'];seen=new Set(['start']);renderPlay();card.scrollIntoView({block:'nearest'});focusScene()}
+function focusScene(){const h=card.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+/* Temporary: small scene numbers so feedback can refer to a scene. Set to false to hide them. */
+const SHOW_NUMBERS = true;
+/* Working version (?work or ?review in the address): hints under choices, working sources and review marks. Without it, the production version hides all three. */
+const REVIEW = !/[?&]public\b/.test(location.search) && /[?&](review|work)\b/.test(location.search);
+const LANES = [[0,'Description and prediction'],[2,'The association road'],[5,'Objections and the causal road']];
+const CW=158, RH=82, BW=136, BH=50, PX=24, PY=34;
+const pos = n => ({x:PX+n.col*CW, y:PY+n.row*RH});
+
+
+function wrapLabel(t){const w=t.split(' ');const L=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>19&&cur){L.push(cur);cur=x}else cur=(cur+' '+x).trim()}L.push(cur);return L.slice(0,3)}
+
+const plate = document.getElementById('plate'), detail = document.getElementById('detail');
+let sel='start', seen=new Set(), hist=['start'];
+const FKEY='tesb-endings-found'; let found=new Set(); try{if(/[?&]reset\b/.test(location.search))localStorage.removeItem(FKEY);found=new Set(JSON.parse(localStorage.getItem(FKEY)||'[]'))}catch(e){}
+
+function drawMap(){
+  const mc=Math.max(...N.map(n=>n.col)), mr=Math.max(...N.map(n=>n.row));
+  const W = PX*2+mc*CW+BW, H = PY*2+mr*RH+BH;
+  let s = `<svg width="${Math.round(W*0.92)}" height="${Math.round(H*0.92)}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the adventure">`;
+  s += `<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--mute)"/></marker><marker id="ahh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--pr)"/></marker></defs>`;
+  for(const [a,name] of LANES){const y=PY+a*RH-12;s+=`<text class="lane" x="${PX}" y="${y}">${name}</text>`}
+  const pathHot = new Set(); for(let i=1;i<hist.length;i++) pathHot.add(hist[i-1]+'>'+hist[i]);
+  const edges=[];
+  for(const n of N){const seenT=new Set();for(const [,t] of n.choices){if(seenT.has(t)||!byId[t])continue;seenT.add(t);edges.push([n,byId[t]])}}
+  for(const [a,b] of edges){
+    const p=pos(a),q=pos(b); const back = b.col<a.col || (b.col===a.col && b.row<a.row && b.type!=='lesson' && a.type==='lesson');
+    let x1,y1,x2,y2,d;
+    if(b.col>a.col){x1=p.x+BW;y1=p.y+BH/2;x2=q.x;y2=q.y+BH/2;const m=(x1+x2)/2;d=`M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2-2} ${y2}`}
+    else if(b.col===a.col){x1=p.x+BW/2+(back?12:-12);y1=b.row>a.row?p.y+BH:p.y;x2=q.x+BW/2+(back?12:-12);y2=b.row>a.row?q.y:q.y+BH;d=`M${x1} ${y1}L${x2} ${y2+(b.row>a.row?-2:2)}`}
+    else{x1=p.x;y1=p.y+BH/2;x2=q.x+BW;y2=q.y+BH/2;const dy=Math.abs(y2-y1)<4?40:0;d=`M${x1} ${y1}C${x1-40} ${y1+dy} ${x2+40} ${y2+dy} ${x2+2} ${y2}`}
+    const hot = pathHot.has(a.id+'>'+b.id) || (sel===a.id);
+    if((back||b.col<a.col) && !hot) continue;
+    s+=`<path class="edge${back||b.col<a.col?' back':''}${hot?' hot':''}" d="${d}" marker-end="url(#${hot?'ahh':'ah'})"/>`;
+  }
+  for(const n of N){const p=pos(n);const t0=n.title.replace(/^Ending: /,'');const L=wrapLabel(t0[0].toUpperCase()+t0.slice(1));
+    const cls=`node t-${n.type}${n.id===sel?' sel':''}${seen.has(n.id)&&n.type!=='end'&&n.type!=='trap'?' seen':''}`;
+    s+=`<g class="${cls}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.title)}"><rect x="${p.x}" y="${p.y}" width="${BW}" height="${BH}"/>`;
+    const y0=p.y+BH/2-(L.length-1)*8+4; L.forEach((l,i)=>{s+=`<text x="${p.x+10}" y="${y0+i*16}">${esc(l)}</text>`});
+    if(REVIEW){const cx=p.x+BW-10, cy=p.y+11;
+      if(n.status==='reviewed') s+=`<text class="rv rv-ok" x="${cx-5}" y="${cy+5}">✓</text>`;
+      else if(n.status==='incomplete') s+=`<text class="rv rv-inc" x="${cx-3}" y="${cy+5}">!</text>`;
+      else s+=`<circle class="rv rv-todo" cx="${cx}" cy="${cy}" r="4"/>`;}
+    s+=`</g>`}
+  plate.innerHTML = s+'</svg>';
+  plate.querySelectorAll('.node').forEach(g=>{const go=()=>{sel=g.dataset.id;drawMap();showDetail()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+}
+
+const SVG={}; let svgN=0;
+const dagFill=s=>{if(!s)return s;const cut=(v,n)=>{v=clean(v);return v.length>n?v.slice(0,n-1)+'…':v};const cap=v=>v.charAt(0).toUpperCase()+v.slice(1);
+  const X=Q.own?cap(cut(Q.x||'Exposure',22)):'Vitamin B', Y=Q.own?cap(cut(Q.y||'Outcome',22)):'Dementia', C=Q.own?cut(Q.cov||'the variables you adjusted for',58):'age, sex, baseline cognition, APOE, education';
+  const ea=v=>esc(v).replace(/"/g,'&quot;');
+  return s.replace(/\{DX\}/g,ea(X)).replace(/\{DY\}/g,ea(Y)).replace(/\{DCOV\}/g,ea(C))};
+const uniq=s=>{if(!s)return s;const k='_'+(++svgN);return s.replace(/id="([^"]+)"/g,(m,i)=>`id="${i}${k}"`).replace(/url\(#([^)]+)\)/g,(m,i)=>`url(#${i}${k})`)};
+function figHTML(p){const k=p.img;if(SVG[k]===undefined){SVG[k]=null;fetch(k,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(s=>{SVG[k]=s.includes('<svg')?s.slice(s.indexOf('<svg')):'';document.querySelectorAll(`.fig[data-src="${k}"]`).forEach(f=>{f.innerHTML=uniq(dagFill(SVG[k]))||esc(p.alt)})}).catch(()=>{SVG[k]=''})}
+  return `<figure class="fig" data-src="${esc(k)}">${uniq(dagFill(SVG[k]))||''}</figure>`}
+function mailHTML(raw){const L=raw.split('\n');const head=[];let i=0;
+  for(;i<L.length;i++){const m=L[i].match(/^\s*(To|From|Date|Subject|Cc):\s*(.*)$/i);if(!m)break;if(m[2].trim())head.push([m[1][0].toUpperCase()+m[1].slice(1).toLowerCase(),m[2].trim()])}
+  const ord=['From','To','Cc','Subject','Date'];head.sort((a,b)=>ord.indexOf(a[0])-ord.indexOf(b[0]));
+  return `<div class="mail"><div class="mailhead">${head.map(([k,v])=>`<div><b>${k}</b> <span class="who">${esc(v)}</span></div>`).join('')}</div><div class="mailbody">${fence(L.slice(i).join('\n').replace(/^\s*\n/,''))}</div></div>`}
+function tableHTML(rows){if(!rows.length)return '';const [h,...b]=rows;const q=c=>c==='?'?' class="q"':'';
+  return `<p class="tblhint">Scroll sideways to see all columns →</p><div class="tblwrap"><table class="tbl"><thead><tr>${h.map(c=>`<th${q(c)||(c==='Association'?' class="q"':'')}>${fmt(c)}</th>`).join('')}</tr></thead><tbody>${b.map(r=>`<tr>${r.map((c,i)=>i===0?`<th scope="row">${fmt(c)}</th>`:`<td${q(c)}>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+const typeName={mid:'Crossroads',gate:'Gate',lesson:'Lesson',trap:'Trap ending',end:'Legitimate ending'};
+function nodeHTML(n,interactive){
+  const ch = n.choices.map(([l,t],i)=>`<button data-to="${t}"${byId[t]?'':' disabled'}><span class="ck">${'ABCDEFGH'[i]||''}</span><span class="cl">${fmt(l)}${REVIEW?`<small>→ ${byId[t]?esc(byId[t].title):'(missing scene)'}</small>`:''}</span></button>`).join('');
+  const isEnd=n.type==='end'||n.type==='trap';
+  return `${REVIEW?`<div class="tag"><b>${typeName[n.type]}</b> · node <code>${n.id}</code></div>`:''}<h2>${esc(n.title)}</h2>
+  <div class="body${isEnd?' ending'+(n.type==='trap'?' trap':''):''}">${n.text.map(p=>typeof p==='string'?`<p>${fmt(p)}</p>`:p.quote?`<blockquote>${p.quote.map(q=>`<p>${fmt(q)}</p>`).join('')}</blockquote>`:p.table?tableHTML(p.table):p.img?figHTML(p):/^\s*To:/i.test(p.pre)?mailHTML(p.pre):`<div class="mono block">${fence(p.pre)}</div>`).join('')}</div>
+  <div class="choices">${ch}</div>${SHOW_NUMBERS?`<div class="scnum" title="Scene number, for feedback" aria-label="Scene ${n.num}">${n.num}</div>`:''}${n.src?`<div class="src">Source: ${fmt(n.src)}</div>`:''}${REVIEW&&n.wsrc?`<div class="src wsrc">Working source: ${fmt(n.wsrc)}</div>`:''}`;
+}
+function showDetail(){
+  const n=byId[sel];
+  const st = !REVIEW?'':n.status==='reviewed'?'<p class="revbar">✓ Reviewed</p>':n.status==='incomplete'?`<p class="revbar st-inc">! Incomplete${n.statusNote?': '+fmt(n.statusNote):''}</p>`:'<p class="revbar">○ Not reviewed yet</p>';
+  detail.innerHTML = st+nodeHTML(n)+`<div class="ctrl"><button id="pf">Play from here</button></div>`;
+  detail.querySelectorAll('.choices button').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.to;drawMap();showDetail()}));
+  document.getElementById('pf').addEventListener('click',()=>{hist=[sel];seen=new Set([sel]);setMode('play')});
+}
+
+const card=document.getElementById('card'), trail=document.getElementById('trail');
+function renderPlay(){
+  if(!setupDone){card.innerHTML=setupHTML();card.dataset.type='mid';document.getElementById('road').innerHTML='';document.getElementById('trail').textContent='';wireSetup();return}
+  const n=byId[hist[hist.length-1]];
+  card.innerHTML=nodeHTML(n); card.dataset.type=n.type;
+  { const ends=N.filter(x=>x.type==='end'||x.type==='trap'); const got=ends.filter(e=>found.has(e.id)).length;
+    document.getElementById('stamps').innerHTML=`<span class="lab">Endings found: ${got} of ${ends.length}</span>`+ends.map(e=>found.has(e.id)?`<span class="stamp${e.type==='trap'?' trap':''}" title="${esc(e.title)}">${esc(e.title.replace(/^Ending: /,''))}</span>`:'<span class="stamp empty" title="Not found yet">?</span>').join('')+(got?'<button class="linkbtn resetf" id="resetF">Reset endings</button>':'');
+    const rf=document.getElementById('resetF'); if(rf) rf.addEventListener('click',()=>{found=new Set(); try{localStorage.removeItem(FKEY)}catch(e){} renderPlay()}); }
+  document.getElementById('road').innerHTML=hist.map((h,i)=>(i?'<b></b>':'')+`<i class="t-${byId[h].type}${i===hist.length-1?' now':''}" title="${esc(byId[h].title)}"></i>`).join('');
+  card.querySelectorAll('.choices button').forEach(b=>b.addEventListener('click',()=>{if(!playCounted){playCounted=true;gcEvent('cyoa-play','CYOA: started playing')}{const to=b.dataset.to,k=hist.indexOf(to);if(k>=0)hist=hist.slice(0,k+1);else hist.push(to)}seen.add(b.dataset.to);const e=byId[b.dataset.to];if(e&&(e.type==='end'||e.type==='trap')){found.add(e.id);try{localStorage.setItem(FKEY,JSON.stringify([...found]))}catch(err){}}if(e&&(e.type==='end'||e.type==='trap'))gcEvent('cyoa-ending-'+e.id,'CYOA '+e.title);renderPlay();card.scrollIntoView({block:'nearest'});focusScene()}));
+  const ends=N.filter(x=>x.type==='end'||x.type==='trap');
+  trail.textContent=`Path: ${hist.map(h=>byId[h].title.replace(/^Ending: /,'')).join(' → ')}`;
+}
+document.getElementById('bBack').addEventListener('click',()=>{if(hist.length>1){hist.pop();renderPlay()}});
+document.getElementById('bRestart').addEventListener('click',()=>{hist=['start'];renderPlay()});
+document.getElementById('bChange').addEventListener('click',()=>{setupDone=false;renderPlay()});
+document.getElementById('bShow').addEventListener('click',()=>{sel=hist[hist.length-1];setMode('map')});
+
+const mMap=document.getElementById('mMap'), mPlay=document.getElementById('mPlay');
+let playCounted=false;
+function setMode(m){
+  const map=m==='map';
+  document.body.classList.toggle('mode-map',map);
+  document.getElementById('mapView').hidden=!map; document.getElementById('playView').hidden=map;
+  mMap.setAttribute('aria-pressed',map); mPlay.setAttribute('aria-pressed',!map);
+  document.getElementById('bar').hidden = !REVIEW && !map;
+  if(map){drawMap();showDetail()}else{seen.add(hist[hist.length-1]);renderPlay()}
+}
+mMap.addEventListener('click',()=>setMode('map'));
+mPlay.addEventListener('click',()=>setMode('play'));
+document.getElementById('toMap').addEventListener('click',()=>{sel=hist[hist.length-1];setMode('map')});
+fetch('story.md',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(md=>{
+  RAW=md; try{STORED=JSON.parse(localStorage.getItem('tesb-own')||'null')}catch(e){}
+  const r=build(); if(REVIEW)setupDone=true;
+  if(r.errs.length){const w=document.getElementById('warn');w.hidden=false;w.innerHTML='<b>Problems in story.md</b><ul>'+r.errs.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>'}
+  if(REVIEW){const rb=document.getElementById('revbar');const ok=N.filter(n=>n.status==='reviewed').length, inc=N.filter(n=>n.status==='incomplete').length;rb.hidden=false;rb.innerHTML=`Working version: <b>${ok}</b> of ${N.length} scenes reviewed · <b>${inc}</b> incomplete · <b>${N.length-ok-inc}</b> not reviewed yet. ✓ reviewed, ! incomplete, ○ not yet.`}
+  if(!REVIEW){document.getElementById('bShow').hidden=true;document.getElementById('toMap').textContent='See the map of every road (spoilers)'}
+  seen.add('start'); setMode(REVIEW?'map':'play');
+}).catch(e=>{const w=document.getElementById('warn');w.hidden=false;w.innerHTML='<b>Could not load story.md.</b> It must sit in the same folder as this page, and the page must be served by a web server (for example <code>hugo server</code>), not opened as a file. ('+esc(e.message)+')'});
+}
+</script>
+</body>
+</html>

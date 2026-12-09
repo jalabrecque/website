@@ -1,13 +1,6 @@
 ---
 title: "Epidemiology & Health Sciences Journal Club"
 summary: Journal club
-output:
-  html_document:
-    keep_md: false
-    toc: true
-    toc_float: true
-    css: style_3.css
-
 ---
 
 <br>
