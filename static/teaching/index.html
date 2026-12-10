@@ -154,6 +154,19 @@ const bounds=`<svg viewBox="0 0 240 170" role="img" aria-label="Partial identifi
  <text x="120" y="160" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">effect of A on Y</text>
 </svg>`;
 
+const conf=`<svg viewBox="0 0 240 170" role="img" aria-label="Confounding diagram: L affects both treatment A and outcome Y; the effect of interest is A on Y.">
+ <defs><marker id="ah-conf-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker>
+ <marker id="ah-conf-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--orange)"/></marker></defs>
+ <text x="120" y="46" font-size="17" font-style="italic" text-anchor="middle" fill="var(--orange)">L</text>
+ <text x="40" y="125" font-size="17" font-style="italic" text-anchor="middle" fill="var(--ink)">A</text>
+ <text x="200" y="125" font-size="17" font-style="italic" text-anchor="middle" fill="var(--ink)">Y</text>
+ <line x1="112" y1="52" x2="48" y2="106" stroke="var(--orange)" stroke-width="1.4" marker-end="url(#ah-conf-o)"/>
+ <line x1="128" y1="52" x2="192" y2="106" stroke="var(--orange)" stroke-width="1.4" marker-end="url(#ah-conf-o)"/>
+ <line x1="54" y1="119" x2="186" y2="119" stroke="var(--blue)" stroke-width="2" marker-end="url(#ah-conf-b)"/>
+ <text x="120" y="146" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--blue)">effect of interest</text>
+ <text x="120" y="24" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">confounder</text>
+</svg>`;
+
 const online=[
  {title:'Causal inference for decision modelers', kind:'Video course',
   desc:'A decision model estimates a causal parameter. This course shows what that means for every number in a cost-effectiveness model, and what to do when the data can’t deliver it: potential outcomes, SWIGs, identification and bias analysis, all on one running example.',
@@ -161,19 +174,23 @@ const online=[
   links:[['Open course','/decision-modelers/']], fig:plane}
 ];
 const erasmus=[
- {title:'Study Design', kind:'NIHES course', fig:arms,
+ {title:'Study Design (CK010)', kind:'NIHES course', fig:arms,
   desc:'How to ask a clear research question, draw what you know about how your data came to be, and recognize, prevent and correct bias. Schedule, lecture slides, exercises and the group assignment, plus a reading list.',
   facts:['Schedule and slides','Literature','Course pack'],
   links:[['Open course','/ck010/'],['Literature','/ck010/literature/'],['Course pack','/course-pack/']]},
- {title:'Causal Thinking', kind:'Erasmus MC and NIHES course', fig:argument,
-  desc:'The reasoning behind causal inference, building on Study Design and complementing ESP48: from asking a causal question to inferring causation, with interactive exercises.',
+ {title:'Causal Inference (ESP48)', kind:'Erasmus Summer Programme course', fig:conf,
+  desc:'How to think about causal effects, how to estimate them from observational data with standardization, IP weighting and the clone-censor-weight approach, and what to do when the assumptions may not hold. Slides, exercises and data for every day.',
+  facts:['5 days','Slides and exercises','R labs','Readings'],
+  links:[['Open course','/esp48/'],['Reference list','/esp48/materials/readings/ESP48-references.pdf']]},
+ {title:'Causal Thinking (EL036)', kind:'Erasmus MC and NIHES course', fig:argument,
+  desc:'The reasoning behind causal inference, building on Study Design (CK010) and complementing ESP48: from asking a causal question to inferring causation, with interactive exercises.',
   facts:['Lectures','Interactive exercises','Syllabus'],
   links:[['Open course','/causal_thinking/'],['Syllabus','/causal_thinking/syllabus.html']]},
  {title:'Essentials of Epidemiology (Causal Inference)', kind:'Course', fig:tasks,
   desc:'Recognising unclear research questions and the causal assumptions behind an analysis, with slides and readings for each session.',
   facts:['Slides','Readings'],
   links:[['Open course','/essentials/']]},
- {title:'Mendelian Randomization', kind:'NIHES course', fig:iv,
+ {title:'Mendelian Randomization (EL018)', kind:'NIHES course', fig:iv,
   desc:'Questions before answers, causal inference and the assumptions behind instrumental variable and Mendelian randomization analyses.',
   facts:['Reading list'],
   links:[['Open course','/el018/']]}

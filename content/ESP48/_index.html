@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal Inference (ESP48) · Jeremy Labrecque</title>
+<meta name="description" content="ESP48: Causal Inference (Erasmus Summer Programme, Erasmus MC): day-by-day lecture slides, exercises, data for the R labs, software setup and readings.">
+<link rel="stylesheet" href="/course-style/course.css">
+<script data-goatcounter="https://jeremylabrecque.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+/* Page-specific additions to /course-style/course.css: hero diagram, course parts,
+   day-by-day lecture and exercise lists, and the R setup block. */
+html{scroll-padding-top:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.dagfig{margin:0;border:1px solid var(--line);padding:14px 14px 8px;background:var(--card)}
+.dagfig svg{display:block;width:100%;height:auto}
+.dagfig text{font-family:'Libertinus Serif',Georgia,serif}
+.cap{font-size:14px;color:var(--muted);margin:8px 2px 4px}
+
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px 40px;margin-bottom:30px}
+.parts div{border-top:2px solid var(--orange);padding-top:12px}
+.parts h4,.day h4{font-size:21px;font-weight:600;margin:0;line-height:1.25}
+.parts p{color:var(--soft);margin-top:6px}
+.parts a,.prose a{color:var(--blue)}
+
+.day{margin-top:44px}.day:first-of-type{margin-top:0}
+.day h3{margin:0 0 4px}
+.day .kd{font-size:14px;letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--muted);margin:18px 0 0}
+.vids .num.ex{color:var(--orange)}
+.vd .lab{color:var(--muted)}
+.go.ex{border-color:var(--orange);color:var(--orange)}
+.go.ex:hover,.go.ex:focus-visible{background:var(--orange);color:var(--bg)}
+.go small{margin-inline-start:6px;color:var(--muted);font-size:14px}
+.go:hover small,.go:focus-visible small{color:inherit}
+
+pre{background:var(--card);border:1px solid var(--line);padding:12px 16px;overflow-x:auto;font-size:14.5px;margin:8px 0 14px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+.refs .by a{color:var(--blue)}
+
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="home" href="/">Jeremy Labrecque</a><a href="#about">About</a><a href="#schedule">Schedule and materials</a><a href="#software">Software</a><a href="#readings">Readings</a><a href="/teaching/">All courses</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+ <div>
+  <p class="lab">Erasmus Summer Programme · Erasmus MC, Rotterdam</p>
+  <h1>Causal Inference (ESP48)</h1>
+  <p class="lede">How to think about causal effects, how to estimate them from observational data, and what to do when the assumptions behind those estimates may not hold.</p>
+  <ul class="facts"><li>5 days</li><li>Lectures</li><li>Pen-and-paper and R exercises</li></ul>
+  <p class="lab" style="margin-top:18px">Lecturer: Jeremy A. Labrecque</p>
+  <div class="links"><a class="go" href="#schedule">Slides and exercises</a><a class="go" href="/esp48/materials/readings/ESP48-references.pdf">Reference list (PDF)</a></div>
+ </div>
+ <figure class="dagfig">
+  <svg viewBox="0 0 460 260" role="img" aria-label="Causal diagram: treatment A causes outcome Y. L causes both A and Y (confounding).">
+   <defs>
+    <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker>
+    <marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--orange)"/></marker>
+   </defs>
+   <path d="M118 190 L322 190" stroke="var(--blue)" stroke-width="3" marker-end="url(#mb)"/>
+   <path d="M216 78 L116 170" stroke="var(--orange)" stroke-width="2.2" marker-end="url(#mo)"/>
+   <path d="M244 78 L334 170" stroke="var(--orange)" stroke-width="2.2" marker-end="url(#mo)"/>
+   <g font-size="30" font-style="italic" fill="var(--ink)" text-anchor="middle">
+    <text x="230" y="70">L</text><text x="100" y="200">A</text><text x="345" y="200">Y</text>
+   </g>
+   <g font-size="15" fill="var(--muted)" font-style="italic">
+    <text x="262" y="52">confounding</text><text x="160" y="226" fill="var(--blue)">effect of interest</text>
+   </g>
+  </svg>
+  <figcaption class="cap">The question behind every day of the course: what is the effect of <i>A</i> on <i>Y</i>, and what would we need to assume about <i>L</i> to estimate it?</figcaption>
+ </figure>
+</div></header>
+
+<section class="band" id="about"><div class="wrap">
+ <h2>About the course</h2>
+ <p class="prose">Designed as a complement to the standard biostatistics curriculum: the focus is on the causal questions and assumptions that statistical methods alone cannot answer.</p>
+ <div class="parts" style="margin-top:22px">
+  <div><h4>How to think about causal effects</h4><p class="lab">Part I</p><p>Counterfactuals, individual and average causal effects, randomized experiments, and the identifiability conditions of exchangeability, positivity and consistency.</p></div>
+  <div><h4>How to estimate causal effects</h4><p class="lab">Part II</p><p>Causal diagrams, standardization (the parametric g-formula), inverse probability weighting, time-varying treatments, survival outcomes and the clone-censor-weight approach.</p></div>
+  <div><h4>What to do when assumptions are violated</h4><p class="lab">Part III</p><p>Instrumental variables, negative controls and other falsification strategies, bias analysis, and triangulation.</p></div>
+ </div>
+ <h3>Who is this course for?</h3>
+ <p class="prose">Epidemiologists, clinicians and other researchers who use observational data to answer causal questions. Familiarity with basic epidemiology and regression models is assumed. Some experience with R helps for the computer exercises.</p>
+ <h3>Textbook</h3>
+ <p class="prose">The course follows Hernán MA, Robins JM. <i>Causal Inference: What If</i>. Boca Raton: Chapman &amp; Hall/CRC. The book, data and code are free from the <a href="https://miguelhernan.org/whatifbook">book’s website</a>.</p>
+ <blockquote class="prose">The lecture slides are adapted from lectures by Miguel Hernán and Sonja Swanson. The instrumental variables and checking-assumptions lectures were prepared by Sonja Swanson.</blockquote>
+</div></section>
+
+<section class="band" id="schedule"><div class="wrap">
+ <h2>Schedule and materials</h2>
+ <p class="lab" style="margin-top:-8px">Slides and exercises for each day are PDFs. Data for the R exercises are CSV files; the Day 4 files are large (29 MB and 50 MB), so download them before class.</p>
+
+ <div class="day" id="day-1">
+  <h3>Day 1 · Causal effects, randomized experiments and observational studies</h3>
+  <p class="kd">Lectures</p>
+  <ol class="vids">
+   <li><span class="num">1.0</span><div><div class="vt">Introduction</div><p class="vd">Why causal claims are everywhere, associations as a means to an end, and the outline of the course.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/1.0-introduction.pdf">Slides</a></div></li>
+   <li><span class="num">1.1</span><div><div class="vt">The definition of a causal effect</div><p class="vd">Counterfactuals and potential outcomes, individual and average causal effects, effect measures versus association measures.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/1.1-definition-of-a-causal-effect.pdf">Slides</a></div></li>
+   <li><span class="num">1.2</span><div><div class="vt">Randomized experiments</div><p class="vd">How randomization allows causal inference, marginal and conditional exchangeability, and standardization.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/1.2-randomized-experiments.pdf">Slides</a></div></li>
+   <li><span class="num">1.3</span><div><div class="vt">Causal inference with observational data</div><p class="vd">Identifiability: exchangeability, positivity and well-defined interventions. Observational studies as imperfect randomized experiments.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/1.3-observational-data.pdf">Slides</a></div></li>
+  </ol>
+  <p class="kd">Exercises</p>
+  <ol class="vids">
+   <li><span class="num ex">1a</span><div><div class="vt">Can you invent two causal assumptions?</div><p class="vd"><span class="lab">Pen and paper.</span></p></div><div class="acts"><a class="go ex" href="/esp48/materials/exercises/day1a-causal-assumptions.pdf">Exercise</a></div></li>
+   <li><span class="num ex">1b</span><div><div class="vt">Standardization</div><p class="vd"><span class="lab">Pen and paper.</span></p></div><div class="acts"><a class="go ex" href="/esp48/materials/exercises/day1b-standardization.pdf">Exercise</a></div></li>
+   <li><span class="num ex">1c</span><div><div class="vt">IP weighting</div><p class="vd"><span class="lab">Pen and paper.</span></p></div><div class="acts"><a class="go ex" href="/esp48/materials/exercises/day1c-ip-weighting.pdf">Exercise</a></div></li>
+  </ol>
+ </div>
+
+ <div class="day" id="day-2">
+  <h3>Day 2 · Causal diagrams, standardization and IP weighting</h3>
+  <p class="kd">Lectures</p>
+  <ol class="vids">
+   <li><span class="num">2.1</span><div><div class="vt">Causal diagrams</div><p class="vd">Directed acyclic graphs, paths, colliders and d-separation, confounding and selection bias.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/2.1-causal-diagrams.pdf">Slides</a></div></li>
+   <li><span class="num">2.2</span><div><div class="vt">Standardization</div><p class="vd">Estimating the effect of quitting smoking on weight gain in the NHEFS data with nonparametric and parametric standardization.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/2.2-standardization.pdf">Slides</a></div></li>
+   <li><span class="num">2.3</span><div><div class="vt">Inverse probability weighting</div><p class="vd">Nonparametric and parametric IP weighting, marginal structural models, and structural versus random non-positivity.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/2.3-ip-weighting.pdf">Slides</a></div></li>
+  </ol>
+  <p class="kd">Exercises</p>
+  <ol class="vids">
+   <li><span class="num ex">2</span><div><div class="vt">Causal diagrams</div><p class="vd"><span class="lab">Paper discussion.</span> Based on Hernán et al. (2001), cigarette smoking and Parkinson’s disease, <i>Annals of Neurology</i> 50(6):780–6.</p></div><div class="acts"><a class="go ex" href="/esp48/materials/exercises/day2-causal-diagrams.pdf">Exercise</a></div></li>
+  </ol>
+ </div>
+
+ <div class="day" id="day-3">
+  <h3>Day 3 · Time-varying treatments and survival outcomes</h3>
+  <p class="kd">Lectures</p>
+  <ol class="vids">
+   <li><span class="num">3.1</span><div><div class="vt">Sustained treatment strategies</div><p class="vd">Point versus sustained treatments, static and dynamic strategies, and causal contrasts over time.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/3.1-sustained-treatment-strategies.pdf">Slides</a></div></li>
+   <li><span class="num">3.2</span><div><div class="vt">Time-dependent confounding</div><p class="vd">Treatment-confounder feedback, why stratification-based methods fail, and the intuition behind g-methods.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/3.2-time-dependent-confounding.pdf">Slides</a></div></li>
+   <li><span class="num">3.3</span><div><div class="vt">IP weighted survival analysis</div><p class="vd">The hazards of hazard ratios, IP weighted survival curves, and marginal structural Cox models.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/3.3-ip-weighted-survival.pdf">Slides</a></div></li>
+   <li><span class="num">3.4</span><div><div class="vt">Target trials</div><p class="vd"><span class="lab">Supplementary.</span> Specifying the ideal randomized trial you would like to emulate with observational data.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/3.4-target-trials.pdf">Slides</a></div></li>
+   <li><span class="num">3.5</span><div><div class="vt">Loss to follow-up</div><p class="vd"><span class="lab">Supplementary.</span> Selection bias from censoring, and handling it with IP weighting and standardization.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/3.5-loss-to-follow-up.pdf">Slides</a></div></li>
+  </ol>
+  <p class="kd">Exercises</p>
+  <ol class="vids">
+   <li><span class="num ex">3</span><div><div class="vt">IP weighting and standardization</div><p class="vd"><span class="lab">R.</span> Effect of smoking cessation on weight gain in the NHEFS.</p></div><div class="acts"><a class="go ex" href="/esp48/materials/exercises/day3-ip-weighting-and-standardization.pdf">Exercise</a><a class="go" href="/esp48/materials/data/lab_day3.csv" download>Data<small>0.4 MB</small></a></div></li>
+  </ol>
+ </div>
+
+ <div class="day" id="day-4">
+  <h3>Day 4 · Dynamic treatment strategies</h3>
+  <p class="kd">Lectures</p>
+  <ol class="vids">
+   <li><span class="num">4.1</span><div><div class="vt">The clone-censor-weight approach</div><p class="vd">Why dynamic strategies matter, and cloning, censoring and IP weighting to compare durations of treatment and when to start treatment.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/4.1-clone-censor-weight.pdf">Slides</a></div></li>
+  </ol>
+  <p class="kd">Exercises</p>
+  <ol class="vids">
+   <li><span class="num ex">4a</span><div><div class="vt">IP weighting with a survival outcome</div><p class="vd"><span class="lab">R.</span> Effect of antiretroviral therapy on survival in a cohort of patients with HIV.</p></div><div class="acts"><a class="go ex" href="/esp48/materials/exercises/day4a-ip-weighting-survival.pdf">Exercise</a><a class="go" href="/esp48/materials/data/lab_day4a.csv" download>Data<small>29 MB</small></a></div></li>
+   <li><span class="num ex">4b</span><div><div class="vt">Dynamic treatment strategies</div><p class="vd"><span class="lab">R.</span> When to start ART: comparing CD4-based initiation strategies on AIDS-free survival.</p></div><div class="acts"><a class="go ex" href="/esp48/materials/exercises/day4b-dynamic-treatment-strategies.pdf">Exercise</a><a class="go" href="/esp48/materials/data/lab_day4b.csv" download>Data<small>50 MB</small></a></div></li>
+  </ol>
+ </div>
+
+ <div class="day" id="day-5">
+  <h3>Day 5 · When the assumptions may not hold</h3>
+  <p class="kd">Lectures</p>
+  <ol class="vids">
+   <li><span class="num">5.1</span><div><div class="vt">Instrumental variables</div><p class="vd">The three instrumental conditions, “fourth” assumptions, IV estimation and reporting guidelines.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/5.1-instrumental-variables.pdf">Slides</a></div></li>
+   <li><span class="num">5.2</span><div><div class="vt">“Checking” our assumptions</div><p class="vd">Negative control outcomes, exposures and populations, and other falsification strategies.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/5.2-checking-assumptions.pdf">Slides</a></div></li>
+   <li><span class="num">5.3</span><div><div class="vt">What to do when you have unmeasured confounding</div><p class="vd">Sensitivity analysis versus bias analysis, partial identification, and triangulation.</p></div><div class="acts"><a class="go" href="/esp48/materials/slides/5.3-unmeasured-confounding.pdf">Slides</a></div></li>
+  </ol>
+  <p class="kd">Exercises</p>
+  <ol class="vids">
+   <li><span class="num ex">5a</span><div><div class="vt">What to do when you have unmeasured confounding</div><p class="vd"><span class="lab">Pen and paper.</span> Can you invent bias analysis? Smoking, lung cancer and Fisher’s confounding argument.</p></div><div class="acts"><a class="go ex" href="/esp48/materials/exercises/day5a-unmeasured-confounding.pdf">Exercise</a></div></li>
+   <li><span class="num ex">5b</span><div><div class="vt">Thinking through triangulation</div><p class="vd"><span class="lab">Paper discussion.</span> Prenatal trans fatty acids and fetal head growth: confounder adjustment versus instrumental variables.</p></div><div class="acts"><a class="go ex" href="/esp48/materials/exercises/day5b-triangulation.pdf">Exercise</a></div></li>
+  </ol>
+ </div>
+</div></section>
+
+<section class="band" id="software"><div class="wrap">
+ <h2>Software</h2>
+ <p class="prose">The computer exercises on Days 3 and 4 use R. Please install it before the course.</p>
+ <h3>1. Install R and RStudio</h3>
+ <p class="prose">Download R from <a href="https://cran.r-project.org/">CRAN</a> and RStudio Desktop from <a href="https://posit.co/download/rstudio-desktop/">Posit</a>. Any recent version will do.</p>
+ <h3>2. Install the package</h3>
+ <p class="prose">The exercises use the <code>survey</code> package. Run this once in the R console:</p>
+ <pre><code>install.packages("survey")</code></pre>
+ <p class="prose">Want more practice? The <a href="https://miguelhernan.org/whatifbook">What If book website</a> has the full NHEFS data and code for every chapter in R, SAS, Stata, Python and Julia.</p>
+</div></section>
+
+<section class="band" id="readings"><div class="wrap">
+ <h2>Readings</h2>
+ <p class="lab" style="margin-top:-8px">References cited in the lectures. A printable list is available as a <a href="/esp48/materials/readings/ESP48-references.pdf">PDF</a>.</p>
+
+ <h3>Thinking about causal effects</h3>
+ <ul class="refs">
+  <li><a class="t" href="https://doi.org/10.2105/AJPH.2018.304337">The C-word: scientific euphemisms do not improve causal inference from observational data</a><span class="by">Hernán 2018, Am J Public Health</span></li>
+  <li><a class="t" href="https://doi.org/10.1136/bmj-2025-085749">How and when to use causal and associational language</a><span class="by">Labrecque and Kezios 2026, BMJ</span></li>
+  <li><a class="t" href="https://doi.org/10.1080/09332480.2019.1579578">A second chance to get causal inference right: a classification of data science tasks</a><span class="by">Hernán, Hsu and Healy 2019, CHANCE</span></li>
+  <li><a class="t" href="https://doi.org/10.1038/ijo.2008.82">Does obesity shorten life? The importance of well-defined interventions to answer causal questions</a><span class="by">Hernán and Taubman 2008, Int J Obes</span></li>
+  <li><a class="t" href="https://doi.org/10.1093/ije/31.2.422">Estimating causal effects</a><span class="by">Maldonado and Greenland 2002, Int J Epidemiol</span></li>
+  <li><span class="t">Does water kill? A call for less casual causal inferences</span><span class="by">Hernán 2016, Ann Epidemiol</span></li>
+  <li><span class="t">There is no virtue in vagueness</span><span class="by">Kaufman 2016, Ann Epidemiol</span></li>
+  <li><span class="t">Identifiability, exchangeability, and epidemiological confounding</span><span class="by">Greenland and Robins 1986, Int J Epidemiol</span></li>
+  <li><a class="t" href="https://doi.org/10.1007/s10654-015-0086-6">Communicating causality</a><span class="by">Swanson 2015, Eur J Epidemiol</span></li>
+ </ul>
+
+ <h3>Causal diagrams and confounding</h3>
+ <ul class="refs">
+  <li><span class="t">Causal diagrams for epidemiologic research</span><span class="by">Greenland, Pearl and Robins 1999, Epidemiology</span></li>
+  <li><a class="t" href="https://doi.org/10.1093/aje/155.2.176">Causal knowledge as a prerequisite for confounding evaluation: an application to birth defects epidemiology</a><span class="by">Hernán et al. 2002, Am J Epidemiol</span></li>
+  <li><a class="t" href="https://doi.org/10.1093/aje/kwj047">Results of multivariable logistic regression, propensity matching, propensity adjustment, and propensity-based weighting under conditions of nonuniform effect</a><span class="by">Kurth et al. 2006, Am J Epidemiol</span></li>
+  <li><a class="t" href="https://github.com/mauricekorf/CarefullyCausal">CarefullyCausal (R function)</a><span class="by">Korf</span></li>
+ </ul>
+
+ <h3>Time-varying treatments and survival</h3>
+ <ul class="refs">
+  <li><a class="t" href="https://doi.org/10.1016/0270-0255(86)90088-6">A new approach to causal inference in mortality studies with a sustained exposure period: application to control of the healthy worker survivor effect</a><span class="by">Robins 1986, Mathematical Modelling</span></li>
+  <li><a class="t" href="https://doi.org/10.1097/EDE.0b013e3181c1ea43">The hazards of hazard ratios</a><span class="by">Hernán 2010, Epidemiology</span></li>
+  <li><a class="t" href="https://doi.org/10.2202/1557-4679.1117">Causal inference from longitudinal studies with baseline randomization</a><span class="by">Toh and Hernán 2008, Int J Biostat</span></li>
+  <li><a class="t" href="https://doi.org/10.1097/QAD.0b013e3283324283">The effect of combined antiretroviral therapy on the overall mortality of HIV-infected individuals</a><span class="by">HIV-CAUSAL Collaboration 2010, AIDS</span></li>
+  <li><a class="t" href="https://doi.org/10.2202/1557-4679.1212">When to start treatment? A systematic approach to the comparison of dynamic regimes using observational data</a><span class="by">Cain et al. 2010, Int J Biostat</span></li>
+  <li><a class="t" href="https://doi.org/10.7326/0003-4819-154-8-201104190-00001">When to initiate combined antiretroviral therapy to reduce mortality and AIDS-defining illness in HIV-infected persons in developed countries</a><span class="by">Cain et al. 2011, Ann Intern Med</span></li>
+  <li><a class="t" href="https://doi.org/10.1002/sim.3301">Estimation and extrapolation of optimal treatment and testing strategies</a><span class="by">Robins, Orellana and Rotnitzky 2008, Stat Med</span></li>
+  <li><a class="t" href="https://doi.org/10.1007/s10654-020-00694-5">Hypothetical blood-pressure-lowering interventions and risk of stroke and dementia</a><span class="by">Rojas-Saunero et al. 2021, Eur J Epidemiol</span></li>
+ </ul>
+
+ <h3>Instrumental variables, falsification and bias analysis</h3>
+ <ul class="refs">
+  <li><a class="t" href="https://doi.org/10.1097/EDE.0b013e31828d0590">Commentary: how to report instrumental variable analyses (suggestions welcome)</a><span class="by">Swanson and Hernán 2013, Epidemiology</span></li>
+  <li><a class="t" href="https://doi.org/10.1097/EDE.0000000000000287">Toward a clearer portrayal of confounding bias in instrumental variable applications</a><span class="by">Jackson and Swanson 2015, Epidemiology</span></li>
+  <li><a class="t" href="https://doi.org/10.1007/s40471-018-0152-1">Understanding the assumptions underlying instrumental variable analyses: a brief review of falsification strategies and related tools</a><span class="by">Labrecque and Swanson 2018, Curr Epidemiol Rep</span></li>
+  <li><a class="t" href="https://doi.org/10.1093/epirev/mxv011">Are we missing something pertinent? A bias analysis of unmeasured confounding in the firearm-suicide literature</a><span class="by">Miller, Swanson and Azrael 2016, Epidemiol Rev</span></li>
+  <li><a class="t" href="https://doi.org/10.1097/EDE.0b013e3181f74493">Bias formulas for sensitivity analysis of unmeasured confounding for general outcomes, treatments, and confounders</a><span class="by">VanderWeele and Arah 2011, Epidemiology</span></li>
+ </ul>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+ <h2>Contact</h2>
+ <p class="prose">Questions about the course, or a reference that is missing from the list? Email <a href="mailto:j.labrecque@erasmusmc.nl">j.labrecque@erasmusmc.nl</a> (Department of Epidemiology, Erasmus MC).</p>
+</div></section>
+
+<footer class="band"><div class="wrap">Causal Inference (ESP48) · Erasmus Summer Programme, Erasmus MC · Slides adapted from lectures by Miguel Hernán and Sonja Swanson · <a href="/esp48/materials/readings/ESP48-references.pdf">References</a> · <a href="/teaching/">All courses</a> · <a href="/">Jeremy Labrecque</a></div></footer>
+</body>
+</html>
