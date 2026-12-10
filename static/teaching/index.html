@@ -29,8 +29,8 @@ p{margin:0 0 12px}
 .lede{font-size:20px;color:var(--soft);max-width:34em}
 header.band{padding-bottom:clamp(12px,2vw,24px)}
 .list{list-style:none;margin:0 0 clamp(28px,4vw,48px);padding:0}
-.course{display:grid;grid-template-columns:3.2em minmax(160px,250px) minmax(0,1fr);gap:16px clamp(18px,3vw,36px);align-items:start;padding:clamp(20px,3vw,32px) 0;border-bottom:1px solid var(--line)}
-.course.nofig{grid-template-columns:3.2em minmax(0,1fr)}
+.course{display:grid;grid-template-columns:minmax(160px,250px) minmax(0,1fr);gap:16px clamp(18px,3vw,36px);align-items:start;padding:clamp(20px,3vw,32px) 0;border-bottom:1px solid var(--line)}
+.course.nofig{grid-template-columns:minmax(0,1fr)}
 .num{font-size:34px;font-weight:600;line-height:1;color:var(--muted);padding-top:4px}
 .fig{margin:0;border:1px solid var(--line);background:var(--card);padding:10px}
 .fig svg{display:block;width:100%;height:auto}
@@ -46,10 +46,8 @@ h3 a:hover,h3 a:focus-visible{text-decoration:underline}
 .go:hover,.go:focus-visible{background:var(--ink);color:var(--bg);outline:none}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 @media(max-width:760px){
- .course,.course.nofig{grid-template-columns:2.4em minmax(0,1fr)}
- .fig{grid-column:2;max-width:340px}
- .course>div{grid-column:2}
- .num{font-size:28px}
+ .course{grid-template-columns:minmax(0,1fr)}
+ .fig{max-width:340px}
 }
 </style>
 <script data-goatcounter="https://jeremylabrecque.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -68,6 +66,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
  <ol class="list" id="online"></ol>
  <h2>Erasmus MC and NIHES courses</h2>
  <ol class="list" id="erasmus"></ol>
+ <h2>Workshops</h2>
+ <ol class="list" id="workshops"></ol>
 </div></main>
 
 <footer class="band"><div class="wrap"><a href="/">Jeremy Labrecque</a> · Teaching</div></footer>
@@ -92,6 +92,68 @@ const plane=`<svg viewBox="0 0 240 170" role="img" aria-label="Cost-effectivenes
  <text x="14" y="80" font-size="10.5" font-style="italic" fill="var(--muted)" text-anchor="middle" transform="rotate(-90 14 80)">extra cost</text>
 </svg>`;
 
+const ah=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>`;
+const arms=`<svg viewBox="0 0 240 170" role="img" aria-label="Study design: one population split into a treated and an untreated group, each followed up to the outcome.">${ah('ah-arms')}
+ <rect x="8" y="66" width="72" height="38" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+ <text x="44" y="89" font-size="12.5" text-anchor="middle" fill="var(--ink)">population</text>
+ <line x1="80" y1="85" x2="112" y2="47" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ah-arms)"/>
+ <line x1="80" y1="85" x2="112" y2="123" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ah-arms)"/>
+ <rect x="114" y="28" width="72" height="34" fill="none" stroke="var(--blue)" stroke-width="2"/>
+ <text x="150" y="49" font-size="12.5" text-anchor="middle" fill="var(--blue)">treated</text>
+ <rect x="114" y="108" width="72" height="34" fill="none" stroke="var(--orange)" stroke-width="2"/>
+ <text x="150" y="129" font-size="12.5" text-anchor="middle" fill="var(--orange)">untreated</text>
+ <line x1="186" y1="45" x2="216" y2="78" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ah-arms)"/>
+ <line x1="186" y1="125" x2="216" y2="92" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ah-arms)"/>
+ <text x="226" y="90" font-size="15" font-style="italic" text-anchor="middle" fill="var(--ink)">Y</text>
+ <text x="120" y="164" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">time →</text>
+</svg>`;
+const argument=`<svg viewBox="0 0 240 170" role="img" aria-label="A causal argument: two premises above a line, and the conclusion below it.">
+ <text x="34" y="44" font-size="13" fill="var(--muted)" font-style="italic">1.</text>
+ <text x="52" y="44" font-size="14" fill="var(--ink)">The assumptions hold</text>
+ <text x="34" y="74" font-size="13" fill="var(--muted)" font-style="italic">2.</text>
+ <text x="52" y="74" font-size="14" fill="var(--ink)">The data show <tspan font-style="italic">X</tspan></text>
+ <line x1="30" y1="92" x2="214" y2="92" stroke="var(--ink)" stroke-width="1.4"/>
+ <text x="34" y="120" font-size="15" fill="var(--blue)">∴</text>
+ <text x="52" y="120" font-size="14" fill="var(--blue)"><tspan font-style="italic">X</tspan> is a causal effect</text>
+ <text x="34" y="152" font-size="11" font-style="italic" fill="var(--muted)">valid if the form is right; sound if 1 is true</text>
+</svg>`;
+const tasks=`<svg viewBox="0 0 240 170" role="img" aria-label="Three research tasks: description, prediction and causal inference, with causal inference highlighted.">
+ <rect x="30" y="16" width="180" height="36" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+ <text x="120" y="39" font-size="14" text-anchor="middle" fill="var(--soft)">Description</text>
+ <rect x="30" y="66" width="180" height="36" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+ <text x="120" y="89" font-size="14" text-anchor="middle" fill="var(--soft)">Prediction</text>
+ <rect x="30" y="116" width="180" height="36" fill="none" stroke="var(--blue)" stroke-width="2"/>
+ <text x="120" y="139" font-size="14" text-anchor="middle" fill="var(--blue)">Causal inference</text>
+ <text x="22" y="140" font-size="15" text-anchor="end" fill="var(--blue)">→</text>
+</svg>`;
+const iv=`<svg viewBox="0 0 240 170" role="img" aria-label="Mendelian randomization diagram: a genetic variant G affects the exposure A, which affects the outcome Y; an unmeasured confounder U affects both A and Y but not G.">${ah('ah-iv')}
+ <defs><marker id="ah-iv-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--orange)"/></marker></defs>
+ <text x="28" y="125" font-size="17" font-style="italic" text-anchor="middle" fill="var(--blue)">G</text>
+ <text x="118" y="125" font-size="17" font-style="italic" text-anchor="middle" fill="var(--ink)">A</text>
+ <text x="208" y="125" font-size="17" font-style="italic" text-anchor="middle" fill="var(--ink)">Y</text>
+ <text x="163" y="46" font-size="17" font-style="italic" text-anchor="middle" fill="var(--orange)">U</text>
+ <line x1="40" y1="119" x2="104" y2="119" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah-iv)"/>
+ <line x1="130" y1="119" x2="194" y2="119" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah-iv)"/>
+ <line x1="155" y1="52" x2="125" y2="104" stroke="var(--orange)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ah-iv-o)"/>
+ <line x1="171" y1="52" x2="201" y2="104" stroke="var(--orange)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ah-iv-o)"/>
+ <text x="28" y="146" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">gene</text>
+ <text x="118" y="146" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">exposure</text>
+ <text x="208" y="146" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">outcome</text>
+ <text x="163" y="28" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">unmeasured</text>
+</svg>`;
+const bounds=`<svg viewBox="0 0 240 170" role="img" aria-label="Partial identification: a wide interval of possible effects around the point estimate, crossing the line of no effect.">
+ <line x1="16" y1="112" x2="224" y2="112" stroke="var(--ink)" stroke-width="1.4"/>
+ <line x1="96" y1="30" x2="96" y2="118" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3"/>
+ <text x="96" y="134" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">no effect</text>
+ <line x1="56" y1="70" x2="206" y2="70" stroke="var(--blue)" stroke-width="2"/>
+ <line x1="56" y1="62" x2="56" y2="78" stroke="var(--blue)" stroke-width="2"/>
+ <line x1="206" y1="62" x2="206" y2="78" stroke="var(--blue)" stroke-width="2"/>
+ <text x="131" y="54" font-size="12.5" text-anchor="middle" fill="var(--blue)">bounds</text>
+ <circle cx="160" cy="112" r="5.5" fill="var(--orange)"/>
+ <text x="160" y="134" font-size="12.5" text-anchor="middle" fill="var(--orange)">estimate</text>
+ <text x="120" y="160" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">effect of A on Y</text>
+</svg>`;
+
 const online=[
  {title:'Causal inference for decision modelers', kind:'Video course',
   desc:'A decision model estimates a causal parameter. This course shows what that means for every number in a cost-effectiveness model, and what to do when the data can’t deliver it: potential outcomes, SWIGs, identification and bias analysis, all on one running example.',
@@ -99,37 +161,39 @@ const online=[
   links:[['Open course','/decision-modelers/']], fig:plane}
 ];
 const erasmus=[
- {title:'CK010: Study Design', kind:'NIHES course',
-  desc:'Readings for the study design course: asking clear questions, causal inference, confounding, uncertainty and why statistical significance is not the point.',
-  facts:['Reading list','Course pack'],
-  links:[['Open course','/ck010/'],['Course pack','/course-pack/']]},
- {title:'Causal Thinking', kind:'Erasmus MC and NIHES course',
-  desc:'The reasoning behind causal inference, building on CK010 and complementing ESP48: from asking a causal question to inferring causation, with interactive exercises.',
+ {title:'Study Design', kind:'NIHES course', fig:arms,
+  desc:'How to ask a clear research question, draw what you know about how your data came to be, and recognize, prevent and correct bias. Schedule, lecture slides, exercises and the group assignment, plus a reading list.',
+  facts:['Schedule and slides','Literature','Course pack'],
+  links:[['Open course','/ck010/'],['Literature','/ck010/literature/'],['Course pack','/course-pack/']]},
+ {title:'Causal Thinking', kind:'Erasmus MC and NIHES course', fig:argument,
+  desc:'The reasoning behind causal inference, building on Study Design and complementing ESP48: from asking a causal question to inferring causation, with interactive exercises.',
   facts:['Lectures','Interactive exercises','Syllabus'],
   links:[['Open course','/causal_thinking/'],['Syllabus','/causal_thinking/syllabus.html']]},
- {title:'Essentials of Epidemiology (Causal Inference)', kind:'Course',
+ {title:'Essentials of Epidemiology (Causal Inference)', kind:'Course', fig:tasks,
   desc:'Recognising unclear research questions and the causal assumptions behind an analysis, with slides and readings for each session.',
   facts:['Slides','Readings'],
   links:[['Open course','/essentials/']]},
- {title:'EL018: Mendelian Randomization', kind:'NIHES course',
+ {title:'Mendelian Randomization', kind:'NIHES course', fig:iv,
   desc:'Questions before answers, causal inference and the assumptions behind instrumental variable and Mendelian randomization analyses.',
   facts:['Reading list'],
-  links:[['Open course','/el018/']]},
+  links:[['Open course','/el018/']]}
+];
+const workshops=[
  {title:'What to do when you have unmeasured confounding (which is always)', kind:'Workshop',
   desc:'Partial identification, triangulation and bias analysis: methods for when unmeasured confounding might explain your results.',
   facts:['Half-day workshop','Exercises'],
-  links:[['Open workshop','/bias_analysis_workshop/']]}
+  links:[['Open workshop','/bias_analysis_workshop/']], fig:bounds}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const render=(id,list)=>document.getElementById(id).innerHTML=list.map((c,i)=>
- `<li class="course${c.fig?'':' nofig'}"><span class="num">${i+1}</span>`+
+ `<li class="course${c.fig?'':' nofig'}">`+
  (c.fig?`<figure class="fig">${c.fig}</figure>`:'')+
  `<div><p class="kind">${esc(c.kind)}</p><h3><a href="${esc(c.links[0][1])}">${esc(c.title)}</a></h3><p class="desc">${esc(c.desc)}</p>`+
  `<ul class="facts">${c.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`+
  `<div class="links">${c.links.map(([l,u])=>`<a class="go" href="${esc(u)}">${esc(l)}</a>`).join('')}</div>`+
  `</div></li>`).join('');
-render('online',online);render('erasmus',erasmus);
+render('online',online);render('erasmus',erasmus);render('workshops',workshops);
 }
 </script>
 </body>

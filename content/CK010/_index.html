@@ -3,119 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CK010: Study Design · Jeremy Labrecque</title>
-<meta name="description" content="Reading list for CK010: Study Design (NIHES): questions before answers, causal inference, causal assumptions, confounding, selection bias, consistency, measurement error and causal diagrams.">
+<title>Study Design · Jeremy Labrecque</title>
+<meta name="description" content="CK010: Study Design (NIHES, Erasmus MC), 8 to 25 September 2026: day-by-day schedule, the causal inference lectures with slides, exercises, the group assignment and the literature list.">
 <link rel="stylesheet" href="/course-style/course.css">
 <script data-goatcounter="https://jeremylabrecque.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+/* Page-specific additions to /course-style/course.css: hero diagram, lecture list with times,
+   day-by-day schedule cards, exercises and the assignment checklist. */
+html{scroll-padding-top:20px}
+.blue{color:var(--blue)}.orange{color:var(--orange)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.dagfig{margin:0;border:1px solid var(--line);padding:14px 14px 8px;background:var(--card)}
+.dagfig svg{display:block;width:100%;height:auto}
+.dagfig text{font-family:'Libertinus Serif',Georgia,serif}
+.cap{font-size:14px;color:var(--muted);margin:8px 2px 4px}
+
+.part{margin-top:34px}.part:first-of-type{margin-top:0}
+.part h3.d{margin:0 0 6px}
+.lects{list-style:none;margin:0;padding:0}
+.lects li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.lects li:last-child{border-bottom:1px solid var(--line)}
+.lects .tm{font-size:17px;color:var(--muted);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.lects h4,.day h4,.exs h4{font-size:21px;font-weight:600;margin:0;line-height:1.25}
+.go.ex{border-color:var(--orange);color:var(--orange)}
+
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.day{background:light-dark(#F3F0E8,#1F1E18);padding:18px 20px}
+.day h4{font-size:19px}
+.day .dt{font-style:italic;color:var(--muted);margin:0 0 10px;font-size:15px}
+.day ol{list-style:none;margin:0;padding:0}
+.day li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:0 10px;padding:5px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.4}
+.day li .tm{color:var(--muted);font-variant-numeric:tabular-nums}
+.day li .who{display:block;color:var(--muted);font-style:italic;font-size:14px}
+.day li a{color:var(--blue)}
+.day.jl{outline:2px solid var(--blue);outline-offset:-2px}
+.wk{grid-column:1/-1;font-style:italic;color:var(--soft);margin:12px 0 -4px}
+.wk:first-child{margin-top:0}
+
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px}
+.exs div{border-top:2px solid var(--orange);padding-top:12px}
+.exs p{color:var(--soft);margin-top:6px}
+.exs a{color:var(--blue)}
+.asg{columns:2 320px;column-gap:40px;padding-inline-start:1.2em;margin:0}
+.asg li{margin-bottom:8px;break-inside:avoid}
+
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .lects li{grid-template-columns:minmax(0,1fr)}
+ .lects .go{justify-self:start;margin-top:6px}
+}
+</style>
 </head>
 <body>
-<nav><div class="wrap"><a class="home" href="/">Jeremy Labrecque</a><a href="#scientific-errors-and-or-fraud">Errors and fraud</a><a href="#questions-before-answers">Questions</a><a href="#causal-inference">Causal inference</a><a href="#causal-assumptions">Assumptions</a><a href="#causal-diagrams">Diagrams</a><a href="#science">Science</a><a href="/teaching/">All courses</a></div></nav>
+<nav><div class="wrap"><a class="home" href="/">Jeremy Labrecque</a><a href="#lectures">Lectures</a><a href="#schedule">Schedule</a><a href="#exercises">Exercises</a><a href="#assignment">Group assignment</a><a href="/ck010/literature/">Literature</a><a href="/teaching/">All courses</a></div></nav>
 
-<header class="band"><div class="wrap">
- <p class="lab">NIHES course</p>
- <h1>CK010: Study Design</h1>
- <p class="lede">Readings for the study design course, grouped by topic.</p>
- 
- <ul class="facts"><li>48 readings</li><li>6 topics</li></ul>
- <div class="links"><a class="go" href="/course-pack/">Course pack</a></div>
+<header class="band"><div class="wrap hero">
+ <div>
+  <p class="lab">NIHES · Erasmus MC · 8–25 September 2026</p>
+  <h1>Study Design</h1>
+  <p class="lede">How to ask a clear research question, draw what you know about how your data came to be, and recognize, prevent and correct the biases that stand between your data and the answer.</p>
+  <ul class="facts"><li>13 days</li><li>Cohort, case-control and cross-sectional designs</li><li>Causal inference and bias</li><li>Group presentations</li></ul>
+  <p class="lab" style="margin-top:18px">Lecturers: Kamran Ikram, Maryam Kavousi and Jeremy A. Labrecque</p>
+  <div class="links"><a class="go" href="/ck010/literature/">Literature</a><a class="go" href="/course-pack/">Course pack</a></div>
+ </div>
+ <figure class="dagfig">
+  <svg viewBox="0 0 460 300" role="img" aria-label="Causal diagram: treatment A causes outcome Y. L causes both A and Y (confounding). A and Y both cause selection S, which is conditioned on (selection bias). A is measured as A star, which also depends on measurement error U (information bias).">
+   <defs>
+    <marker id="mi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker>
+    <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker>
+    <marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--orange)"/></marker>
+   </defs>
+   <path d="M118 150 L322 150" stroke="var(--blue)" stroke-width="3" marker-end="url(#mb)"/>
+   <path d="M218 62 L118 132" stroke="var(--orange)" stroke-width="2.2" marker-end="url(#mo)"/>
+   <path d="M242 62 L332 132" stroke="var(--orange)" stroke-width="2.2" marker-end="url(#mo)"/>
+   <path d="M112 166 L208 236" stroke="var(--orange)" stroke-width="2.2" marker-end="url(#mo)"/>
+   <path d="M338 166 L248 236" stroke="var(--orange)" stroke-width="2.2" marker-end="url(#mo)"/>
+   <path d="M90 168 L56 234" stroke="var(--orange)" stroke-width="2.2" marker-end="url(#mo)"/>
+   <path d="M38 74 L38 234" stroke="var(--orange)" stroke-width="2.2" marker-end="url(#mo)"/>
+   <rect x="210" y="234" width="40" height="40" fill="none" stroke="var(--ink)" stroke-width="2"/>
+   <g font-size="30" font-style="italic" fill="var(--ink)" text-anchor="middle">
+    <text x="230" y="58">L</text><text x="100" y="160">A</text><text x="345" y="160">Y</text><text x="230" y="264">S</text><text x="46" y="266">A*</text><text x="38" y="64">U</text>
+   </g>
+   <g font-size="15" fill="var(--muted)" font-style="italic">
+    <text x="262" y="40">confounding</text><text x="268" y="262">selection bias</text><text x="20" y="292">information bias</text><text x="190" y="142" fill="var(--blue)">effect of interest</text>
+   </g>
+  </svg>
+  <figcaption class="cap">The three biases of Day 6 in one diagram: a shared cause, a collider we select on, and a mismeasured treatment.</figcaption>
+ </figure>
 </div></header>
 
-<section class="band" id="scientific-errors-and-or-fraud"><div class="wrap">
-<h2>Scientific errors and/or fraud</h2>
-<ul class="refs">
-<li><a class="t" href="https://www.vox.com/future-perfect/368350/scientific-research-fraud-crime-jail-time">The staggering death toll of scientific lies</a></li>
-<li><a class="t" href="https://www.bmj.com/content/308/6924/283">The scandal of poor medical research</a><span class="by">Altman 1994</span></li>
-<li><a class="t" href="https://www.sciencedirect.com/science/article/pii/S0895435621001700">Methodology over metrics: current scientific standards are a disservice to patients and society</a><span class="by">Van Calster et al 2021</span></li>
-</ul>
+<section class="band" id="lectures"><div class="wrap">
+ <h2>Causal inference lectures and slides</h2>
+ <p class="lab" style="margin-top:-8px">Jeremy A. Labrecque’s sessions. The other lecturers share their slides separately.</p>
+ <div id="lect"></div>
 </div></section>
 
-<section class="band" id="questions-before-answers"><div class="wrap">
-<h2>Questions before answers</h2>
-<ul class="refs">
-<li><a class="t" href="https://www.tandfonline.com/doi/full/10.1080/09332480.2019.1579578">A Second Chance to Get Causal Inference Right: A Classification of Data Science Tasks</a><span class="by">Hernán, Hsu &amp; Healy 2019</span></li>
-<li><a class="t" href="https://ajph.aphapublications.org/doi/full/10.2105/AJPH.2018.304392">The C-Word: The More We Discuss It, the Less Dirty It Sounds</a><span class="by">Hernan 2018</span></li>
-<li><a class="t" href="https://journals.lww.com/epidem/Fulltext/2012/11000/Commentary___Epidemiologic_Methods_Are_UselessThey.3.aspx">Epidemiologic Methods Are Useless They Can Only Give You Answers</a><span class="by">Kaufman and Hernan 2012</span></li>
-<li><a class="t" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5846748/">From ideas to studies: how to get ideas and sharpen them into research questions</a><span class="by">Vandenbroucke &amp; Pearce 2018</span></li>
-<li><a class="t" href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1902-1">What is the question?</a><span class="by">Yanai and Lercher 2019</span></li>
-<li><a class="t" href="https://pubmed.ncbi.nlm.nih.gov/32501813/">Conceiving of Questions Before Delivering Analyses</a><span class="by">Snowden, Reavis and Odden 2020</span></li>
-<li><a class="t" href="https://pubmed.ncbi.nlm.nih.gov/26994063/">Using Big Data to Emulate a Target Trial When a Randomized Trial Is Not Available</a><span class="by">Hernan and Robins 2016</span></li>
-<li><a class="t" href="https://www.jeremylabrecque.org/post/questions_before_answers">Questions before answers (blog post)</a></li>
-</ul>
+<section class="band" id="schedule"><div class="wrap">
+ <h2>Schedule</h2>
+ <p class="lab" style="margin-top:-8px">Every day runs 10:00–17:00, with breaks at 11:15 and 15:15 and lunch at 13:00. Outlined days are the causal inference days.</p>
+ <div class="days" id="days"></div>
 </div></section>
 
-<section class="band" id="causal-inference"><div class="wrap">
-<h2>Causal inference</h2>
-<ul class="refs">
-<li><a class="t" href="https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/01/hernanrobins_WhatIf_2jan24.pdf">Causal Inference: What If?</a><span class="by">Hernan and Robins 2020</span></li>
-<li><a class="t" href="https://pubmed.ncbi.nlm.nih.gov/11338312/">Data, Design, and Bakground Knowledge in Etiologic Inference</a><span class="by">Robins 2001</span></li>
-<li><a class="t" href="https://academic.oup.com/ije/article/31/2/422/2951425">Estimating Causal Effects</a><span class="by">Maldonado and Greenland 2002</span></li>
-<li><a class="t" href="https://ajph.aphapublications.org/doi/full/10.2105/AJPH.2004.059204">Causation and Causal Inference in Epidemiology</a><span class="by">Rothman and Greenland 2005</span></li>
-<li><a class="t" href="https://academic.oup.com/ije/article/45/6/1776/2617148">Causality and causal inference in epidemiology: the need for a pluralistic approach</a><span class="by">Vandenbroucke et al 2016</span></li>
-<li><a class="t" href="https://pubmed.ncbi.nlm.nih.gov/3771081/">Identifiability, exchangeability, and epidemiological confounding</a><span class="by">Greenland &amp; Robins 1986</span></li>
-<li><a class="t" href="https://epi-perspectives.biomedcentral.com/articles/10.1186/1742-5573-6-4">Identifiability, exchangeability and confounding revisited</a><span class="by">Greenland &amp; Robins 2009</span></li>
-</ul>
+<section class="band" id="exercises"><div class="wrap">
+ <h2>Exercises</h2>
+ <div class="exs">
+  <div><h4>Asking research questions</h4><p class="lab">Day 2, 15:45</p><p>Turn vague aims into clear descriptive, predictive or causal questions, with the causal contrast written out. Handout in class; answers afterwards.</p></div>
+  <div><h4>DAG exercise</h4><p class="lab">Day 5, 15:45</p><p>Draw causal diagrams for worked scenarios and use them to decide what to adjust for. Handout in class; answer key afterwards.</p></div>
+  <div><h4>Classify the information bias</h4><p class="lab">Day 6, end of the information bias lecture</p><p>Four paracetamol studies: is the error differential or non-differential, independent or dependent? Draw a DAG for each. <a href="https://claude.ai/artifact/7PAgFhkn5NSipp7oHMshFn#slide-26">Slides 26–30</a></p></div>
+  <div><h4>Descriptive questions</h4><p class="lab">Day 7, 15:45</p><p>In groups, fill in the form at <a href="https://forms.gle/J2NCxT3gTrAJs97x8">forms.gle/J2NCxT3gTrAJs97x8</a>; answers are sampled at random and discussed.</p></div>
+ </div>
 </div></section>
 
-<section class="band" id="causal-assumptions"><div class="wrap">
-<h2>Causal assumptions</h2>
-<ul class="refs">
-<li><a class="t" href="https://pubmed.ncbi.nlm.nih.gov/30148040/">Understanding the Assumptions Underlying Instrumental Variable Analyses: a Brief Review of Falsification Strategies and Related Tools</a><span class="by">Labrecque and Swanson 2018</span></li>
-<li><a class="t" href="files/whirlwind.pdf">A Whirlwind Tour of Causal Assumptions</a><span class="by">Labrecque 2024</span></li>
-<li><a class="t" href="https://pubmed.ncbi.nlm.nih.gov/31890846/">Alternative causal inference methods in population health research: Evaluating tradeoffs and triangulating evidence</a><span class="by">Matthay et al 2020</span></li>
-<li><a class="t" href="https://journals.lww.com/epidem/fulltext/2007/01000/heuristic_thinking_and_inference_from.13.aspx">Heuristic Thinking and Inference From Observational Epidemiology</a><span class="by">Lash 2007</span></li>
-</ul>
-<h3 id="confounding">Confounding</h3>
-<ul class="refs">
-<li><a class="t" href="https://jech.bmj.com/content/65/4/297">History of the modern epidemiological concept of confounding</a><span class="by">Morabia 2010</span></li>
-<li><a class="t" href="https://academic.oup.com/aje/article/155/2/176/108106">Causal Knowledge as a Prerequisite for Confounding Evaluation: An Application to Birth Defects Epidemiology</a><span class="by">Hernan et al 2002</span></li>
-</ul>
-<h3 id="collider-bias-selection-bias">Collider bias/selection bias</h3>
-<ul class="refs">
-<li><a class="t" href="https://journals.lww.com/epidem/fulltext/2004/09000/a_structural_approach_to_selection_bias.20.aspx">A Structural Approach to Selection Bias</a><span class="by">Hernan et al 2004</span></li>
-<li><a class="t" href="https://www.nature.com/articles/s41467-020-19478-2">Collider bias undermines our understanding of COVID-19 disease risk and severity</a><span class="by">Griffith et al 2020</span></li>
-<li><a class="t" href="https://journals.lww.com/epidem/fulltext/2012/01000/accounting_for_bias_due_to_selective_attrition_.18.aspx">Accounting for Bias Due to Selective Attrition The Example of Smoking and Cognitive Decline</a><span class="by">Weuve et al 2012</span></li>
-<li><a class="t" href="https://www.sciencedirect.com/science/article/pii/S0002929715005145">A Robust Example of Collider Bias in a Genetic Association Study</a><span class="by">Day et al 2016</span></li>
-<li><a class="t" href="https://academic.oup.com/ije/article/39/2/417/680407">Illustrating bias due to conditioning on a collider</a><span class="by">Cole et al 2010</span></li>
-<li><a class="t" href="https://www.sciencedirect.com/science/article/pii/S0091743514000681?via%3Dihub">The obesity paradox: Understanding the effect of obesity on mortality among individuals with cardiovascular disease</a><span class="by">Banack &amp; Kaufman</span></li>
-</ul>
-<h3 id="consistency">Consistency</h3>
-<ul class="refs">
-<li><a class="t" href="https://journals.lww.com/epidem/fulltext/2009/01000/The_Consistency_Statement_in_Causal_Inference__A.3.aspx">The Consistency Statement in Causal Inference--A Definition or an Assumption?</a><span class="by">Cole and Frangakis 2009</span></li>
-<li><a class="t" href="https://journals.lww.com/epidem/fulltext/2009/11000/concerning_the_consistency_assumption_in_causal.18.aspx">Concerning the Consistency Assumption in Causal Inference</a><span class="by">VanderWeele 2009</span></li>
-<li><a class="t" href="https://www.sciencedirect.com/science/article/pii/S1047279716302800">Does water kill? A call for less casual causal inferences</a><span class="by">Hernan 2016</span></li>
-<li><a class="t" href="https://journals.lww.com/epidem/fulltext/2011/05000/compound_treatments_and_transportability_of_causal.18.aspx">Compound Treatments and Transportability of Causal Inference</a><span class="by">Hernan and VanderWeele 2011</span></li>
-<li><a class="t" href="https://www.sciencedirect.com/science/article/pii/S0277953615301933">Is the “well-defined intervention assumption” politically conservative?</a><span class="by">Schwartz et al 2016</span></li>
-<li><a class="t" href="https://pubmed.ncbi.nlm.nih.gov/27237595/">Causal identification: a charge of epidemiology in danger of marginalization</a><span class="by">Schrwartz et al 2016</span></li>
-<li><a class="t" href="https://www.sciencedirect.com/science/article/pii/S1047279716302824">There is no virtue in vagueness</a><span class="by">Kaufman 2016</span></li>
-<li><a class="t" href="https://www.nature.com/articles/ijo200882">Does obesity shorten life? The importance of well-defined interventions to answer causal questions</a><span class="by">Hernan &amp; Taubman 2008</span></li>
-</ul>
-<h3 id="measurement-error">Measurement error</h3>
-<ul class="refs">
-<li><a class="t" href="https://academic.oup.com/ije/article/44/4/1452/667247">All your data are always missing: incorporating bias due to measurement error into the potential outcomes framework</a><span class="by">Edwards et al 2015</span></li>
-<li><a class="t" href="https://academic.oup.com/ije/article/34/3/680/682302">Proper interpretation of non-differential misclassification effects: expectations vs observations</a><span class="by">Jurek et al 2005</span></li>
-<li><a class="t" href="https://link.springer.com/article/10.1007/s10654-006-9083-0">Exposure-measurement error is frequently ignored when interpreting epidemiologic study results</a><span class="by">Jurek et al 2006</span></li>
-<li><a class="t" href="https://academic.oup.com/ije/article/49/1/338/5671729">Reflection on modern methods: five myths about measurement error in epidemiological research</a><span class="by">van Smeden et al 2019</span></li>
-</ul>
+<section class="band" id="assignment"><div class="wrap">
+ <h2>Group assignment</h2>
+ <p class="prose">Each group proposes an observational study (no randomized trials) for its assigned question, using an existing data set (not the Rotterdam Study or Generation R; cohort profiles in the <i>International Journal of Epidemiology</i> are a good place to look). Groups prepare on Days 7, 9 and 10 and present on Days 11–13.</p>
+ <p class="lab">The presentation covers:</p>
+ <ol class="asg">
+  <li>Title and group number on the first slide; all contributors on the last</li>
+  <li>Background, and why the question matters</li>
+  <li>A clearly stated research question</li>
+  <li>Whether effect measure modification or interaction is of interest, and on which scale</li>
+  <li>The ideal trial that would answer the question</li>
+  <li>The data set and study design</li>
+  <li>The target trial, how you will emulate it, and how it differs from the ideal trial</li>
+  <li>A DAG with the important confounders, selection and measurement issues; two or three confounders explained</li>
+  <li>How the consistency assumption could be violated</li>
+  <li>The two most important threats to validity, and why people should or shouldn’t believe the results</li>
+  <li>Analysis plan and up to two dummy results tables</li>
+  <li>Working plan and timeline</li>
+ </ol>
 </div></section>
 
-<section class="band" id="causal-diagrams"><div class="wrap">
-<h2>Causal diagrams</h2>
-<ul class="refs">
-<li><a class="t" href="https://journals.lww.com/epidem/Abstract/1999/01000/Causal_Diagrams_for_Epidemiologic_Research.8.aspx">Causal Diagrams for Epidemiologic Research</a><span class="by">Greenland, Pearl &amp; Robins 1999</span></li>
-<li><a class="t" href="https://bmcmedresmethodol.biomedcentral.com/articles/10.1186/1471-2288-8-70">Reducing bias through directed acyclic graphs</a><span class="by">Shrier &amp; Platt 2008</span></li>
-<li><a class="t" href="https://academic.oup.com/aje/article/170/8/959/145135">Invited Commentary: Causal Diagrams and Measurement Bias</a><span class="by">Hernan &amp; Cole</span></li>
-</ul>
+<section class="band" id="literature"><div class="wrap">
+ <h2>Literature</h2>
+ <p class="prose">Readings for the course, grouped by topic: scientific errors and fraud, questions before answers, causal inference, causal assumptions (confounding, selection bias, consistency, measurement error), causal diagrams and science more broadly.</p>
+ <div class="links"><a class="go" href="/ck010/literature/">Open the literature list</a><a class="go" href="/course-pack/">Course pack</a></div>
 </div></section>
 
-<section class="band" id="science"><div class="wrap">
-<h2>Science</h2>
-<ul class="refs">
-<li><a class="t" href="https://aeon.co/essays/science-and-history-cannot-afford-to-be-indifferent-to-each-other">The missing conversation--To the detriment of the public, scientists and historians don’t engage with one another</a></li>
-<li><a class="t" href="https://www.psychologicalscience.org/publications/observer/rewarding-cooperation.html">How Science Can Reward Cooperation, Not Just Individual Achievement</a></li>
-<li><a class="t" href="https://www.nature.com/articles/d41586-024-00476-z">How to find meaning in your science career--six expert tips</a></li>
-</ul>
-</div></section>
+<footer class="band"><div class="wrap">Study Design · NIHES, Erasmus MC · September 2026 · <a href="/ck010/literature/">Literature</a> · <a href="/teaching/">All courses</a> · <a href="/">Jeremy Labrecque</a></div></footer>
 
-<footer class="band"><div class="wrap">CK010: Study Design · <a href="/teaching/">All courses</a> · <a href="/">Jeremy Labrecque</a></div></footer>
+<script>
+{
+const A='https://claude.ai/artifact/';
+const lects=[
+ ['Day 2 · Wednesday 9 September',[
+  ['10:00','How to think about research','Why so much medical research is poor, and why you are responsible for the quality of yours. What good epidemiology looks like.','DW4byTemFPHvryCJjSPGPh'],
+  ['11:45','Asking research questions','Descriptive, predictive and causal questions; potential outcomes notation; writing the causal contrast and the assumptions that link it to data.','RKemM8nXtEjLtUJ65hgMUR'],
+  ['14:00','Effect measure modification and interaction','Additive and multiplicative scales, effect modification versus interaction, and when each answers your question.','TFKTBQoZts1kCqSsXJtGWy']]],
+ ['Day 5 · Tuesday 15 September',[
+  ['11:45','Thinking with causal graphs','DAGs as your best guess at how the data were created: time-varying treatment, mediation, and two cases where a graph settles the argument. Videos before, lecture after.','2WtwgdhSXnkgFjzi6dsBu6']]],
+ ['Day 6 · Wednesday 16 September',[
+  ['10:00','Exchangeability and confounding','Why traditional definitions of confounding fail, the backdoor criterion, how to adjust, and residual confounding. Sessions 1 and 2.','R6i2eZXN2uVM1bMzNLDkVC'],
+  ['14:00','Selection bias','Conditioning on a collider: loss to follow-up, volunteers and case-control sampling; selection bias versus external validity, and what to do about it.','DDvQ7pFyJBBx1eubmxvYiT'],
+  ['15:45','Information bias','Measurement error on a DAG, the four types of information bias, null preservation, and how to reduce or quantify it. Ends with an activity.','7PAgFhkn5NSipp7oHMshFn']]],
+ ['Day 7 · Thursday 17 September',[
+  ['10:00','What to do about bias','Designs that don’t need confounder control (IV, regression discontinuity, difference in differences), bias analysis, and negative controls.','DdC5K7RigpMyss4Gb4dnJp'],
+  ['14:00','Descriptive research','What a descriptive question is, its parts, its biases, what adjustment means in one, and questions that are both descriptive and causal.','7kG8MUJcXu6khK9AN87xjs']]]
+];
+document.getElementById('lect').innerHTML=lects.map(([d,ls])=>
+ `<div class="part"><h3 class="d">${d}</h3><ol class="lects">`+
+ ls.map(([t,ti,de,s])=>`<li><span class="tm">${t}</span><div><h4>${ti}</h4><p class="vd">${de}</p></div><a class="go" href="${A+s}">Slides</a></li>`).join('')+
+ `</ol></div>`).join('');
+
+const KI='Kamran Ikram',MK='Maryam Kavousi',JL='Jeremy Labrecque',P='Participants',ALL='Kavousi, Ikram, Labrecque';
+const L=(id)=>A+id;
+const days=[
+ ['Week 1'],
+ [1,'Tuesday 8 September',[['10:00','Introduction to the course and a brief history of causal inference',KI],['11:45','From experiments to ideal trials to observational studies',KI],['14:00','Comparing measures in observational studies',KI],['15:45','Measures of effect, association and impact',KI]]],
+ [2,'Wednesday 9 September',[['10:00','Introduction to causal thinking',JL,'DW4byTemFPHvryCJjSPGPh'],['11:45','Asking research questions (estimands)',JL,'RKemM8nXtEjLtUJ65hgMUR'],['14:00','Effect modification and interaction',JL,'TFKTBQoZts1kCqSsXJtGWy'],['15:45','Exercise: asking research questions',JL],['17:00','Self study (optional): causal inference podcast',P]],1],
+ [3,'Thursday 10 September',[['10:00','Cohort studies: introduction',MK],['11:45','Cohort studies: exposure and follow-up',MK],['14:00','Cohort studies: open and closed populations',MK],['15:45','Cohort studies: practical examples',MK]]],
+ [4,'Friday 11 September',[['10:00','Case-control studies: from open cohorts',KI],['11:45','Case-control studies: from closed cohorts',KI],['14:00','Case-control studies: practical examples',KI],['15:45','Case-control studies: cases, controls and index date',KI]]],
+ ['Week 2'],
+ [5,'Tuesday 15 September',[['10:00','Reliability, validity, error',MK],['11:45','DAGs (1): videos',JL,'2WtwgdhSXnkgFjzi6dsBu6'],['14:00','DAGs (2)',JL,'2WtwgdhSXnkgFjzi6dsBu6'],['15:45','DAGs: exercise',JL]],1],
+ [6,'Wednesday 16 September',[['10:00','Confounding (1)',JL,'R6i2eZXN2uVM1bMzNLDkVC'],['11:45','Confounding (2)',JL,'R6i2eZXN2uVM1bMzNLDkVC'],['14:00','Selection bias',JL,'DDvQ7pFyJBBx1eubmxvYiT'],['15:45','Information bias',JL,'7PAgFhkn5NSipp7oHMshFn']],1],
+ [7,'Thursday 17 September',[['10:00','What to do when you think you have bias (which is always)',JL,'DdC5K7RigpMyss4Gb4dnJp'],['11:45','Exercise',JL],['14:00','Descriptive questions',JL,'7kG8MUJcXu6khK9AN87xjs'],['15:45','Exercise or group presentation preparation',JL]],1],
+ [8,'Friday 18 September',[['10:00','Case-control studies: bias',KI],['11:45','Case-control studies: prospective versus retrospective',KI],['14:00','Case-control studies: case-only, case-crossover',KI],['15:45','Case-control studies: matching',KI]]],
+ ['Week 3'],
+ [9,'Monday 21 September',[['10:00','Cross-sectional studies: descriptive and analytical',MK],['11:45','Bias: application to cohort studies',MK],['14:00','Bias: application to cohort studies',MK],['15:45','Group presentation preparation',P]]],
+ [10,'Tuesday 22 September',[['10:00','Group exercise: cohort',MK],['11:45','Group exercise: case-control',KI],['14:00','Group presentation preparation',P],['15:45','Group presentation preparation',P]]],
+ [11,'Wednesday 23 September',[['10:00','Group presentations (3), until 13:00',ALL],['14:00','Group presentations (3), until 17:00',ALL]]],
+ [12,'Thursday 24 September',[['10:00','Group presentations (3), until 13:00',ALL],['14:00','Group presentations (3), until 17:00',ALL]]],
+ [13,'Friday 25 September',[['10:00','Group presentations (3), until 13:00',ALL],['14:00','Group presentation (1), until 15:00',ALL]]]
+];
+document.getElementById('days').innerHTML=days.map(d=>d.length===1?`<p class="wk">${d[0]}</p>`:
+ `<div class="day${d[3]?' jl':''}" id="day-${d[0]}"><h4>Day ${d[0]}</h4><p class="dt">${d[1]}</p><ol>`+
+ d[2].map(([t,ti,w,s])=>`<li><span class="tm">${t}</span><span>${s?`<a href="${L(s)}">${ti}</a>`:ti}<span class="who">${w}</span></span></li>`).join('')+
+ `</ol></div>`).join('');
+}
+</script>
 </body>
 </html>
