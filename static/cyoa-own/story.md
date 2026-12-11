@@ -150,14 +150,14 @@ If you say you are adjusting for these variables because you want to control all
 ## spec | gate | 3,3
 ### Can I just be more specific?
 
-If you aren't trying to estimate an effect, then an adjusted {LINK} is a description: it describes how [[dementia risk differs between people who do and don't take vitamin B||{Y} varies with {X}]] among people who are alike on the variables you adjusted for.
+So the question you're interested in is "[[to estimate the association between taking vitamin B supplements and dementia risk, adjusted for age, sex, baseline cognition, APOE and education||{Q}, adjusted for {COV}]]". But how and why did you choose these covariates?
 
-[[If your question is, in fact, descriptive and you want to adjust for age, sex, baseline cognition, APOE and education, then you are saying you want to know what difference in dementia risk would be observed if everyone was the same age, sex, baseline cognition, APOE variant and education level. Why do you want to know this specific difference adjusted for these specific covariates? In the real world, people are of different ages, sex, baseline cognition, APOE variant and education, so adjusting for these things describes a world that is very different from our own. It is possible to have covariates in research questions but this is driven by a specific question, not by controlling for confounding. ||If your question is, in fact, descriptive and you want to adjust for {COV}, then you are saying you want to know what difference in {Y} would be observed if everyone had the same values of these variables. Why do you want to know this specific difference adjusted for these specific covariates? In the real world, people differ on these variables, so adjusting for them describes a world that is very different from our own. It is possible to have covariates in research questions but this is driven by a specific question, not by controlling for confounding.]]
+The answer really matters. The reason you adjust for something tells you what you're trying to learn. If you adjusted to remove confounding, you're trying to estimate a causal effect. If you adjusted because you want to remove some differences between the groups you're comparing but not all, you're answering a descriptive question. And if you can't say why you chose those variables, are you sure you really understand your research question?
 
-Do you still think your question is associational or do you think what you want to know is descriptive?
-
-- [[[I still think my question is the association adjusted for these five variables||I still think my question is the {LINK} adjusted for these variables]]](nobias)
-- [I'm interested in a useful descriptive comparison so I'll adjust for fewer (maybe just age and sex) or no variables](desc2)
+- [I chose them with a DAG, to control confounding](admit)
+- [I wanted to remove some differences between the groups I'm comparing, like age and sex, but not all](descadj)
+- [They're the standard set in my field, or what I had in my data](nobias)
+- [It doesn't matter why. My question is the {LINK} adjusted for these variables](nobias)
 
 > Source: [Labrecque & Kezios, BMJ 2026](https://doi.org/10.1136/bmj-2025-085749), Issue 1: research questions should come before the methods
 > Reviewed
@@ -696,5 +696,17 @@ If you find yourself choosing variables because of their causal role, to remove 
 
 - [So my question is causal](admit)
 - [Back to choosing variables for my prediction model](pred1)
+
+> Source: [Labrecque & Kezios, BMJ 2026](https://doi.org/10.1136/bmj-2025-085749)
+
+## descadj | gate | 4,4
+### A descriptive question with covariates
+
+[[If your question is, in fact, descriptive and you want to adjust for age, sex, baseline cognition, APOE and education, then you are saying you want to know what difference in dementia risk would be observed if everyone was the same age, sex, baseline cognition, APOE variant and education level. Why do you want to know this specific difference adjusted for these specific covariates? In the real world, people are of different ages, sex, baseline cognition, APOE variant and education, so adjusting for these things describes a world that is very different from our own. It is possible to have covariates in research questions but this is driven by a specific question, not by controlling for confounding. ||If your question is, in fact, descriptive and you want to adjust for {COV}, then you are saying you want to know what difference in {Y} would be observed if everyone had the same values of these variables. Why do you want to know this specific difference adjusted for these specific covariates? In the real world, people differ on these variables, so adjusting for them describes a world that is very different from our own. It is possible to have covariates in research questions but this is driven by a specific question, not by controlling for confounding.]]
+
+Which differences between the groups do you actually want to remove?
+
+- [Only the ones that define the comparison I care about, like age and sex](desc2)
+- [All the differences that could explain the {LINK}](admit)
 
 > Source: [Labrecque & Kezios, BMJ 2026](https://doi.org/10.1136/bmj-2025-085749)
