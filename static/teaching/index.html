@@ -66,6 +66,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
  <ol class="list" id="online"></ol>
  <h2>Erasmus MC and NIHES courses</h2>
  <ol class="list" id="erasmus"></ol>
+ <h2>Reading courses</h2>
+ <ol class="list" id="reading"></ol>
  <h2>Workshops</h2>
  <ol class="list" id="workshops"></ol>
 </div></main>
@@ -178,6 +180,20 @@ const erasmus=[
   facts:['Reading list'],
   links:[['Open course','/el018/']]}
 ];
+const read=`<svg viewBox="0 0 240 170" role="img" aria-label="Ten sessions as dots on a timeline from January to May.">
+ <line x1="20" y1="96" x2="220" y2="96" stroke="var(--ink)" stroke-width="1.4"/>
+ ${Array.from({length:10},(_,i)=>`<circle cx="${20+i*200/9}" cy="96" r="6" fill="${i?'var(--card)':'var(--blue)'}" stroke="var(--blue)" stroke-width="2"/>`).join('')}
+ <text x="20" y="126" font-size="12" text-anchor="middle" fill="var(--blue)">Jan</text>
+ <text x="220" y="126" font-size="12" text-anchor="middle" fill="var(--muted)">May</text>
+ <text x="120" y="60" font-size="14" text-anchor="middle" fill="var(--ink)">10 sessions, every other Friday</text>
+</svg>`;
+
+const reading=[
+ {title:'Causal Inference Reading Course', kind:'Reading course', fig:read,
+  desc:'Ten fortnightly sessions reading and discussing work on causal inference, from January to May 2027.',
+  facts:['10 sessions','Fridays 14:00–16:00','From 22 January 2027'],
+  links:[['Open course','/causal_reading/']]}
+];
 const workshops=[
  {title:'What to do when you have unmeasured confounding (which is always)', kind:'Workshop',
   desc:'Partial identification, triangulation and bias analysis: methods for when unmeasured confounding might explain your results.',
@@ -193,7 +209,7 @@ const render=(id,list)=>document.getElementById(id).innerHTML=list.map((c,i)=>
  `<ul class="facts">${c.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`+
  `<div class="links">${c.links.map(([l,u])=>`<a class="go" href="${esc(u)}">${esc(l)}</a>`).join('')}</div>`+
  `</div></li>`).join('');
-render('online',online);render('erasmus',erasmus);render('workshops',workshops);
+render('online',online);render('erasmus',erasmus);render('reading',reading);render('workshops',workshops);
 }
 </script>
 </body>
