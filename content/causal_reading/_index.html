@@ -13,10 +13,15 @@ html{scroll-padding-top:20px}
 .vids .vt .tm{font-weight:400;font-style:italic;color:var(--muted);white-space:nowrap}
 .sf{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 16px;margin:8px 0 0}
 .sf dt{color:var(--muted);font-style:italic}
-.sf dd{margin:0;color:var(--soft)}
+.sf dt{grid-column:1}
+.sf dd{margin:0;color:var(--soft);grid-column:2}
 .sf a{color:var(--blue)}
+header .lede{max-width:40em}
+.about{width:100%;border-bottom:2px solid var(--ink)}
+.about tbody tr:last-child td{border-bottom:0}
+.about th{width:10em;padding-left:0;font-weight:600}
 .sf .refs li{padding:4px 0;border:0}
-@media(max-width:600px){.sf{grid-template-columns:minmax(0,1fr)}.sf dd{margin-bottom:6px}}
+@media(max-width:600px){.sf{grid-template-columns:minmax(0,1fr)}.sf dt,.sf dd{grid-column:1}.sf dd{margin-bottom:6px}}
 </style>
 </head>
 <body>
@@ -25,21 +30,22 @@ html{scroll-padding-top:20px}
 <header class="band"><div class="wrap">
  <p class="lab">Reading course</p>
  <h1>Causal Inference Reading Course</h1>
- <p class="lede">Ten fortnightly sessions reading and discussing work on causal inference. Each session has a topic, a reading and a discussion leader; please read the reading before we meet.</p>
- <ul class="facts"><li>10 sessions</li><li>Every other Friday, 14:00–16:00</li><li>22 January – 28 May 2027</li></ul>
+ <p class="lede">Causal inference is a very important part of doing epidemiologic research. The more you know about it and the deeper you understand the concepts, the better your research questions and answers will be (in my opinion anyway). This course is aimed at trying to give you a bit of a deeper understanding and appreciation of causal inference.</p>
+ <p class="prose" style="color:var(--soft)">Ten fortnightly sessions reading and discussing work on causal inference. Each session has a topic, a reading and a discussion leader; please read the reading before we meet.</p>
+ <ul class="facts"><li>10 sessions</li><li>Every other Friday, 14:00–16:00</li><li>22 January – 28 May 2027</li><li>Room NA-2803</li></ul>
  <p class="lab" style="margin-top:18px">Lecturer: Jeremy A. Labrecque</p>
- <div class="links"><a class="go" href="#schedule">Schedule and readings</a></div>
+ <div class="links"><a class="go" href="#schedule">Schedule and readings</a><a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSddA-6KdBK3zrsLQ7j5o-b-lAL87gNhzT9bS0KsV3vFgLzYfg/viewform?usp=publish-editor">Give feedback</a></div>
 </div></header>
 
 <section class="band" id="about"><div class="wrap">
  <h2>About the course</h2>
- <table class="prose" style="max-width:42em">
+ <table class="about">
   <tbody>
    <tr><th scope="row">When</th><td>Fridays, 14:00–16:00, every two weeks</td></tr>
    <tr><th scope="row">Dates</th><td>22 January to 28 May 2027 (10 sessions)</td></tr>
-   <tr><th scope="row">Where</th><td class="empty">Location to come.</td></tr>
+   <tr><th scope="row">Where</th><td>NA-2803</td></tr>
    <tr><th scope="row">Format</th><td>Reading and discussion</td></tr>
-   <tr><th scope="row">Prerequisites</th><td class="empty">To come.</td></tr>
+   <tr><th scope="row">Prerequisites</th><td>None</td></tr>
   </tbody>
  </table>
 </div></section>
@@ -47,25 +53,36 @@ html{scroll-padding-top:20px}
 <section class="band" id="schedule"><div class="wrap">
  <h2>Schedule and readings</h2>
  <p class="lab" style="margin-top:-8px">All sessions run 14:00–16:00, Amsterdam time. Topics, readings and discussion leaders will be added as the course goes on.</p>
- <ol class="vids">
-  <li id="s1"><span class="num">1</span><div><div class="vt">Friday 22 January 2027 <span class="tm">14:00–16:00</span></div><dl class="sf"><dt>Topic</dt><dd>Introduction to causal inference</dd><dt>Reading</dt><dd><a href="https://static1.squarespace.com/static/675db8b0dd37046447128f5f/t/6a86cf7ecfcb6b4ca8eea5cb/1787219838424/hernanrobins_WhatIf_19aug26.pdf">Chapter 1: A definition of causal effect</a>, in <i>Causal Inference: What If</i>, Hernán and Robins</dd><dt>Discussion leader</dt><dd>Jeremy Labrecque</dd></dl></div></li>
-  <li id="s2"><span class="num">2</span><div><div class="vt">Friday 5 February 2027 <span class="tm">14:00–16:00</span></div><dl class="sf"><dt>Topic</dt><dd class="empty">To come.</dd><dt>Reading</dt><dd class="empty">To come.</dd><dt>Discussion leader</dt><dd class="empty">To come.</dd></dl></div></li>
-  <li id="s3"><span class="num">3</span><div><div class="vt">Friday 19 February 2027 <span class="tm">14:00–16:00</span></div><dl class="sf"><dt>Topic</dt><dd class="empty">To come.</dd><dt>Reading</dt><dd class="empty">To come.</dd><dt>Discussion leader</dt><dd class="empty">To come.</dd></dl></div></li>
-  <li id="s4"><span class="num">4</span><div><div class="vt">Friday 5 March 2027 <span class="tm">14:00–16:00</span></div><dl class="sf"><dt>Topic</dt><dd class="empty">To come.</dd><dt>Reading</dt><dd class="empty">To come.</dd><dt>Discussion leader</dt><dd class="empty">To come.</dd></dl></div></li>
-  <li id="s5"><span class="num">5</span><div><div class="vt">Friday 19 March 2027 <span class="tm">14:00–16:00</span></div><dl class="sf"><dt>Topic</dt><dd class="empty">To come.</dd><dt>Reading</dt><dd class="empty">To come.</dd><dt>Discussion leader</dt><dd class="empty">To come.</dd></dl></div></li>
-  <li id="s6"><span class="num">6</span><div><div class="vt">Friday 2 April 2027 <span class="tm">14:00–16:00</span></div><dl class="sf"><dt>Topic</dt><dd class="empty">To come.</dd><dt>Reading</dt><dd class="empty">To come.</dd><dt>Discussion leader</dt><dd class="empty">To come.</dd></dl></div></li>
-  <li id="s7"><span class="num">7</span><div><div class="vt">Friday 16 April 2027 <span class="tm">14:00–16:00</span></div><dl class="sf"><dt>Topic</dt><dd class="empty">To come.</dd><dt>Reading</dt><dd class="empty">To come.</dd><dt>Discussion leader</dt><dd class="empty">To come.</dd></dl></div></li>
-  <li id="s8"><span class="num">8</span><div><div class="vt">Friday 30 April 2027 <span class="tm">14:00–16:00</span></div><dl class="sf"><dt>Topic</dt><dd class="empty">To come.</dd><dt>Reading</dt><dd class="empty">To come.</dd><dt>Discussion leader</dt><dd class="empty">To come.</dd></dl></div></li>
-  <li id="s9"><span class="num">9</span><div><div class="vt">Friday 14 May 2027 <span class="tm">14:00–16:00</span></div><dl class="sf"><dt>Topic</dt><dd class="empty">To come.</dd><dt>Reading</dt><dd class="empty">To come.</dd><dt>Discussion leader</dt><dd class="empty">To come.</dd></dl></div></li>
-  <li id="s10"><span class="num">10</span><div><div class="vt">Friday 28 May 2027 <span class="tm">14:00–16:00</span></div><dl class="sf"><dt>Topic</dt><dd class="empty">To come.</dd><dt>Reading</dt><dd class="empty">To come.</dd><dt>Discussion leader</dt><dd class="empty">To come.</dd></dl></div></li>
- </ol>
- <!-- To fill in a session, replace its "To come." entries, for example:
-  <dt>Topic</dt><dd>Target trial emulation</dd>
-  <dt>Reading</dt><dd><a href="URL">Title</a>, <i>Authors Year</i></dd>
-  <dt>Discussion leader</dt><dd>Name</dd>
- -->
+ <ol class="vids" id="sessions"><li><div class="empty">Loading the schedule…</div></li></ol>
+ <!-- The schedule comes from /causal_reading/schedule.md (static/causal_reading/schedule.md). Edit that file, not this page. -->
 </div></section>
 
-<footer class="band"><div class="wrap">Causal Inference Reading Course · <a href="/teaching/">All courses</a> · <a href="/">Jeremy Labrecque</a></div></footer>
+<footer class="band"><div class="wrap">Causal Inference Reading Course · <a href="https://docs.google.com/forms/d/e/1FAIpQLSddA-6KdBK3zrsLQ7j5o-b-lAL87gNhzT9bS0KsV3vFgLzYfg/viewform?usp=publish-editor">Give feedback</a> · <a href="/teaching/">All courses</a> · <a href="/">Jeremy Labrecque</a></div></footer>
+<script>
+{
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inline=t=>esc(t)
+ .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2">$1</a>')
+ .replace(/\*([^*]+)\*/g,'<i>$1</i>');
+const fmt=d=>`${d.toLocaleDateString('en-GB',{weekday:'long'})} ${d.getDate()} ${d.toLocaleDateString('en-GB',{month:'long'})} ${d.getFullYear()}`;
+const dd=v=>v?`<dd>${inline(v)}</dd>`:'<dd class="empty">To come.</dd>';
+const ol=document.getElementById('sessions');
+fetch('/causal_reading/schedule.md',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(md=>{
+ md=md.replace(/<!--[\s\S]*?-->/g,'');
+ const S=[];let cur=null;
+ for(const raw of md.split(/\r?\n/)){
+  const line=raw.trim();
+  const h=line.match(/^##\s+(\d{4})-(\d{2})-(\d{2})/);
+  if(h){cur={d:new Date(+h[1],+h[2]-1,+h[3]),topic:'',reading:[],leader:''};S.push(cur);continue}
+  const f=cur&&line.match(/^(topic|reading|leader)\s*:\s*(.*)$/i);
+  if(!f)continue;
+  const k=f[1].toLowerCase(),v=f[2].trim();
+  if(k==='reading'){if(v)cur.reading.push(v)}else cur[k]=v;
+ }
+ ol.innerHTML=S.map((x,i)=>`<li id="s${i+1}"><span class="num">${i+1}</span><div><div class="vt">${fmt(x.d)} <span class="tm">14:00–16:00</span></div>`+
+  `<dl class="sf"><dt>Topic</dt>${dd(x.topic)}<dt>Reading</dt>${x.reading.length?x.reading.map(r=>dd(r)).join(''):dd('')}<dt>Discussion leader</dt>${dd(x.leader)}</dl></div></li>`).join('');
+}).catch(()=>{ol.innerHTML='<li><div class="empty">The schedule could not be loaded.</div></li>'});
+}
+</script>
 </body>
 </html>
