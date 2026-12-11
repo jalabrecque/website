@@ -9,7 +9,7 @@ summary: Journal club
 
 **Date:** December 11 at 13h (CET) — [sign up below](#subscribe-to-the-mailing-list) to receive a link to the meeting
 
-**Paper:** [How and when to use causal and associational language](https://www.bmj.com/content/392/bmj-2025-085749.abstract): A choose your own adventure
+**Paper:** [How and when to use causal and associational language](https://www.bmj.com/content/392/bmj-2025-085749.abstract): [A choose your own adventure](/cyoa-own/)
 
 
 
@@ -29,7 +29,7 @@ summary: Journal club
 | October 30 |Collyer 2026 |[Epistemic cultures, knowledge types, and disciplinary tensions in population health research: An international interview study](https://www.sciencedirect.com/science/article/pii/S0277953626008634) |
 | November 13 |Bassett et al 2026 |[From Claim to Brain: A Public and Patient Involvement and Engagement Project on how Causal Language is interpreted in Healthcare Studies](https://doi.org/10.1093/ajeadv/uuag042) |
 | November 27 |Naimi and Whitcomb 2025 |[Inferential Statistics and Direct versus Inverse Problems](https://pubmed.ncbi.nlm.nih.gov/40119642/) |
-| December 11 | Labrecque 202?|[How and when to use causal and associational language](https://www.bmj.com/content/392/bmj-2025-085749.abstract): A choose your own adventure |
+| December 11 | Labrecque 202?|[How and when to use causal and associational language](https://www.bmj.com/content/392/bmj-2025-085749.abstract): [A choose your own adventure](/cyoa-own/) |
 
 [→ Previous sessions](https://www.jeremylabrecque.org/journal_club/previous_sessions)
 
