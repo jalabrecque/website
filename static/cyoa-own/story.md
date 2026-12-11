@@ -141,7 +141,7 @@ It's ok to adjust for variables in a descriptive study, but they are chosen for 
 
 If you say you are adjusting for these variables because you want to control all confounding, you are admitting your question is causal.
 
-- [So my question is causal](admit)
+- [So, my question is causal](admit)
 - [Tell me more about adjustment to answer descriptive questions](spec)
 
 > Working source: EJE commentary, Problem 1; talk “What is the causal effect?”, Oct 2026
@@ -297,13 +297,12 @@ It sometimes feels weird to admit our question is causal. Most of us were taught
 
 This is probably the most common reason people give for using associational language. But it mixes up what you want to know with how well you can answer it.
 
-First, does the destination on you ticket change if your train breaks down in the wrong city? No, the train breaking down doesn't change the fact that you want to get to a different city. The same is true of research questions. You ask the question you want the answer to. You don't change your research question just because there were problems getting the answer you wanted. If you think there are problems with your answer, write that in your discussion section. Give the reader all the reason they should believe your results and all the reasons they should not. 
+First, it isn't true that observational data can't answer causal questions. If it was true, there are thousands or tens of thousands of articles and textbooks that clearly explain how you come to causal conclusions with observational data that would need to be retracted. Causal inference tells us exactly how and when we should come to causal conclusions: when we have good reason to believe that the causal assumptions we rely on are satisfied. Whether they hold in your study is something you have to argue for, and that's hard. But it's better to do this hard work than to take the easy way out and say "it's just an association."
 
-Second, it isn't true that observational data can't answer causal questions. If it was true, there are thousands or tens of thousands of articles and textbooks that clearly explain how you come to causal conclusions with observational data that would need to be retracted. Causal inference tells us exactly how and when we should come to causal conclusions: when we have good reason to believe that the causal assumptions we rely on are satisfied. Whether they hold in your study is something you have to argue for, and that's hard. But it's better to do this hard word than to take the easy way out and say "it's just an association."
-
-Third, if it were true, nothing could ever justify the first trial. Trials are usually run because observational studies suggested an effect. If those studies weren't allowed to be about effects, they couldn't be a reason to run a trial either.
+Second, if it were true, nothing could ever justify doing a randomized trial. Trials are usually run because observational studies suggested an effect. If those studies weren't allowed to be about causal effects, how could they be a reason to run a trial?
 
 - [Fair. Back to my objections.](admit)
+- [But isn't {aLINKA} still evidence that a trial is worth running?](hypgen)
 - [I have seen the light! My question is causal.](c1)
 
 > Source: [Labrecque, AJE 2026 (ticket to nowhere)](https://pubmed.ncbi.nlm.nih.gov/42841216/); [Prasad et al., J Clin Epidemiol 2013](https://doi.org/10.1016/j.jclinepi.2012.11.005)
