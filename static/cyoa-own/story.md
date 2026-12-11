@@ -11,7 +11,7 @@ How this file works (everything above the first `## ` line is ignored by the pag
 - Choices are list items: `- [What the button says](id-it-leads-to)`
 - Sources: `> Source:` is for published work and shows in both versions. `> Working source:` is for drafts, talks, slides and anything not yet published; it shows only in the working version.
 - Two versions: the public page is the production version (no hints under the choices, no working sources, no review marks). The working version shows everything; open it with `?work` at the end of the address (also on a local server, e.g. http://localhost:8000/?work).
-- Own-question mode: players can bring their own research question. `[[example text||own-question text]]` shows the first part in the vitamin B example and the second part when a player uses their own question. Fill-ins: `{X}` exposure, `{Y}` outcome (`{Xc}`/`{Yc}` capitalised, `{lvlX}` "levels of" the exposure), `{Q}` their objective sentence, `{LINK}` their linking word (association, relationship, impact…), `{aLINK}` the same with a/an, `{COV}` what they adjusted for, `{COVP}` the same in brackets (or nothing). A choice can end with `?assoc`, `?disguised`, `?causal`, `?own` or `?example` to show only in that case.
+- Own-question mode: players can bring their own research question. `[[example text||own-question text]]` shows the first part in the vitamin B example and the second part when a player uses their own question. Fill-ins: `{X}` exposure, `{Y}` outcome (`{Xc}`/`{Yc}` capitalised, `{lvlX}` "levels of" the exposure), `{Q}` their objective sentence, `{LINK}` their linking word (association, relationship, impact…), `{aLINK}` the same with a/an, `{LINKA}`/`{aLINKA}` their word plus “or association” (just “association” if that was their word), `{COV}` what they adjusted for, `{COVP}` the same in brackets (or nothing). A choice can end with `?assoc`, `?disguised`, `?causal`, `?own` or `?example` to show only in that case.
 - Diagrams: a line `![description](fig-name.svg)` shows that SVG file from this folder at that point in the scene.
 - Tables: lines starting with `|`, cells separated by `|`, as in Markdown. The first row is the header and the first column is the row labels. A `|` inside a cell is written `\|`. A cell that is just `?` is shown greyed out.
 - Review marks (working version only): add a line `> Reviewed` to a scene once you have gone through it, or `> Incomplete: what is missing` for a scene that still needs work. Players never see these lines.
@@ -148,7 +148,7 @@ If you say you are adjusting for these variables because you want to control all
 > Reviewed
 
 ## spec | gate | 3,3
-### Can I just be more specific?
+### The {LINK} adjusted for…
 
 So the question you're interested in is "[[to estimate the association between taking vitamin B supplements and dementia risk, adjusted for age, sex, baseline cognition, APOE and education||{Q}, adjusted for {COV}]]". But how and why did you choose these covariates?
 
@@ -227,7 +227,7 @@ But every answer you have given thus far implies you are not interested in estim
 
 Your paper now reports an adjusted {LINK} and says nothing about what it means. Before you submit, ask yourself what a reader is supposed to do with it. What would the reader do differently after having read your paper (assuming they believe your results)?
 
-The problem is that an association on its own isn't evidence for anything. It only becomes evidence once it's tied to a question. If the question is descriptive, [[it's evidence about how dementia risk differs between groups of people. If the question is predictive, it's evidence about whether vitamin B use helps predict who will get dementia. If your question is causal, it might be evidence about the effect of vitamin B.||it's evidence about how {Y} differs between groups of people. If the question is predictive, it's evidence about whether {X} helps predict {Y}. If your question is causal, it might be evidence about the effect of {X}.]] Tied to no question at all, there is nothing for the number to be right or wrong about. You can't even say what bias would mean.
+The problem is that {aLINKA} on its own isn't evidence for anything. It only becomes evidence once it's tied to a question. If the question is descriptive, [[it's evidence about how dementia risk differs between groups of people. If the question is predictive, it's evidence about whether vitamin B use helps predict who will get dementia. If your question is causal, it might be evidence about the effect of vitamin B.||it's evidence about how {Y} differs between groups of people. If the question is predictive, it's evidence about whether {X} helps predict {Y}. If your question is causal, it might be evidence about the effect of {X}.]] Tied to no question at all, there is nothing for the number to be right or wrong about. You can't even say what bias would mean.
 
 You are not alone. In a sample of articles from top epidemiology journals, 69% stated "seemingly causal" goals that didn't fit cleanly into description, prediction or causation.
 
@@ -242,7 +242,7 @@ What is your study evidence for?
 > Reviewed
 
 ## hypgen | gate | 7,3
-### Is an association evidence for a trial?
+### Is {aLINKA} evidence for a trial?
 
 We are very used to reading studies that say "we're only claiming to have found associations" and then go on to say "this result should be further studied with an RCT". Many RCTs also state that part of the motivation for running them is from associational research.
 
@@ -252,7 +252,7 @@ Associations alone are not evidence of anything. If you want to generate evidenc
 
 If you want to produce evidence regarding whether or not a trial is worth doing, the best way to do that is NOT to do an associational study. It's to do the best causal study possible follow the rules of causal inference to the extent you can and then interpreting the results with caution and nuance. 
 
-- [I'll call it an association and let readers draw their own causal conclusion](stolen)
+- [I'll call it {aLINKA} and let readers draw their own causal conclusion](stolen)
 - [Then I'll do the best causal analysis I can](admit)
 
 > Working source: EJE commentary; CIIG talk, “Are associations evidence for causation?”
@@ -277,9 +277,9 @@ Sure, this type of "associational" paper can be published, even in high-impact j
 > Reviewed
 
 ## admit | mid | 4,5
-### So your question is causal then?
+### So, your question is causal then?
 
-[[So, what you want to know, then, is what would happen to people's risk of dementia if they took vitamin B supplements.||So, what you want to know, then, is what would happen to {Y} if {X} were different.]] That's a causal question.
+[[It seems that what you want to know, then, is what would happen to people's risk of dementia if they took vitamin B supplements.||It seems that what you want to know, then, is what would happen to {Y} if {X} were different.]] That's a causal question.
 
 It sometimes feels weird to admit our question is causal. Most of us were taught to avoid causal language. Do you have any objections to using causal language in your question?
 
@@ -293,7 +293,7 @@ It sometimes feels weird to admit our question is causal. Most of us were taught
 > Reviewed
 
 ## obsdata | lesson | 3,5
-### My data can't answer causal questions, so it's an association
+### My data can't answer causal questions, so it's {aLINKA}
 
 This is probably the most common reason people give for using associational language. But it mixes up what you want to know with how well you can answer it.
 
@@ -347,7 +347,7 @@ But a rule is a rule and you still need to publish your paper somewhere. What do
 
 Not every paper has to be where you fight this, especially if you're early in your career and a rejection costs you more than it costs the journal.
 
-Design your study as a causal study. Do the best causal analysis you can, state your assumptions and argue for them. Then write it up in whatever language the journal requires. The words in the paper may say association, but the thinking behind it will be causal, and that's what determines whether your results are any good.
+Design your study as a causal study. Do the best causal analysis you can, state your assumptions and argue for them. Then write it up in whatever language the journal requires. The words in the paper may say {LINKA}, but the thinking behind it will be causal, and that's what determines whether your results are any good.
 
 And when you're in a position to change the rule, as a reviewer, an editor or on an editorial board, change it.
 
@@ -585,11 +585,11 @@ You know your data and your topic better than anyone. If you can't say how big t
 ## c4 | gate | 8,5
 ### 4. Use each word for what it means
 
-You don't have to stop using the word association. You just have to use it for what it means.
+You don't have to stop using the word {LINKA}. You just have to use it for what it means.
 
 The **causal effect** is the true quantity you want to know but can never observe. It belongs in your introduction and research question, and it's what bias is defined relative to.
 
-The **association** is the number your analysis produces. It belongs in your results.
+The **{LINKA}** is the number your analysis produces. It belongs in your results.
 
 The **estimated causal effect** is that number interpreted through your assumptions, together with a critical look at how violations of those assumptions could bias it. That belongs in your discussion.
 
@@ -700,13 +700,13 @@ If you find yourself choosing variables because of their causal role, to remove 
 > Source: [Labrecque & Kezios, BMJ 2026](https://doi.org/10.1136/bmj-2025-085749)
 
 ## descadj | gate | 4,4
-### A descriptive question with covariates
+### It sounds like your question is descriptive
 
-[[If your question is, in fact, descriptive and you want to adjust for age, sex, baseline cognition, APOE and education, then you are saying you want to know what difference in dementia risk would be observed if everyone was the same age, sex, baseline cognition, APOE variant and education level. Why do you want to know this specific difference adjusted for these specific covariates? In the real world, people are of different ages, sex, baseline cognition, APOE variant and education, so adjusting for these things describes a world that is very different from our own. It is possible to have covariates in research questions but this is driven by a specific question, not by controlling for confounding. ||If your question is, in fact, descriptive and you want to adjust for {COV}, then you are saying you want to know what difference in {Y} would be observed if everyone had the same values of these variables. Why do you want to know this specific difference adjusted for these specific covariates? In the real world, people differ on these variables, so adjusting for them describes a world that is very different from our own. It is possible to have covariates in research questions but this is driven by a specific question, not by controlling for confounding.]]
+If you want to know the difference between groups while only adjusting for {COV} but not all confounders, it sounds like you're trying to answer a descriptive question. Why do you want to know this specific difference adjusted for these specific covariates? In the real world, people differ on these variables, so adjusting for them describes a world that is very different from our own. It is possible to have covariates in research questions but this is driven by a specific question, not by controlling for confounding.
 
 Which differences between the groups do you actually want to remove?
 
-- [Only the ones that define the comparison I care about, like age and sex](desc2)
-- [All the differences that could explain the {LINK}](admit)
+- [Only the covariates I've chosen, or maybe even fewer](desc2)
+- [I want to remove all confounding](admit)
 
 > Source: [Labrecque & Kezios, BMJ 2026](https://doi.org/10.1136/bmj-2025-085749)

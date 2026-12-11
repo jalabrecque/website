@@ -254,8 +254,9 @@ function applyMode(md){
   const x=Q.own?(clean(Q.x)||'the exposure'):EXAMPLE.x, y=Q.own?(clean(Q.y)||'the outcome'):EXAMPLE.y;
   const link=nounOf(Q.link)||'association', cov=Q.own?clean(Q.cov):EXAMPLE.cov, q=(Q.own?clean(Q.q):EXAMPLE.q).replace(/[.\s]+$/,'');
   const V={X:x,Y:y,Q:q||'to estimate the '+link+' between '+x+' and '+y,LINK:link,aLINK:aOf(link),COV:cov||'the variables you chose',COVP:cov?' ('+cov+')':''};
+  V.LINKA=(Q.own&&link!=='association')?link+' or association':'association'; V.aLINKA=aOf(V.LINKA);
   V.Xc=V.X.charAt(0).toUpperCase()+V.X.slice(1); V.lvlX=/\blevels?\b/i.test(V.X)?V.X:'levels of '+V.X; V.Yc=V.Y.charAt(0).toUpperCase()+V.Y.slice(1);
-  return md.replace(/\{(X|Y|Xc|Yc|lvlX|Q|LINK|aLINK|COV|COVP)\}/g,(m,k)=>V[k]);
+  return md.replace(/\{(X|Y|Xc|Yc|lvlX|Q|LINKA|aLINKA|LINK|aLINK|COV|COVP)\}/g,(m,k)=>V[k]);
 }
 function build(){const r=parseStory(applyMode(RAW)); N=r.N; byId=Object.fromEntries(N.map(n=>[n.id,n])); return r}
 const POP=/\s+(?:in|among|amongst|within|using|across|over|during|from|of the)\s+(?:the\s+)?(?:[A-Z]|older|young|adult|children|women|men|people|patients|participants|adolescents|pregnant|residents|individuals|infants|elderly|a\s|an\s|\d).*$/;
