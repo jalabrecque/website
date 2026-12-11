@@ -131,6 +131,8 @@ But your methods section says you [[used a causal graph which suggested adjustin
 ## confof | lesson | 3,4
 ### Confounded relative to what?
 
+Confounding is a problem for causal questions: it's what stops an association from being an effect. If you don't want an effect, then the closest thing to "just {aLINK}" is a description of how [[dementia risk differs between people who do and don't take vitamin B||{Y} varies with {X}]]. That's a descriptive question.
+
 If your question is truly descriptive, then you don't need to adjust for confounding. Only if you are answering a causal question are you required to control all confounding. 
 
 ![Causal diagram: L causes vitamin B use and dementia](fig-dag.svg)
@@ -148,6 +150,8 @@ If you say you are adjusting for these variables because you want to control all
 ## spec | gate | 3,3
 ### Can I just be more specific?
 
+If you aren't trying to estimate an effect, then an adjusted {LINK} is a description: it describes how [[dementia risk differs between people who do and don't take vitamin B||{Y} varies with {X}]] among people who are alike on the variables you adjusted for.
+
 [[If your question is, in fact, descriptive and you want to adjust for age, sex, baseline cognition, APOE and education, then you are saying you want to know what difference in dementia risk would be observed if everyone was the same age, sex, baseline cognition, APOE variant and education level. Why do you want to know this specific difference adjusted for these specific covariates? In the real world, people are of different ages, sex, baseline cognition, APOE variant and education, so adjusting for these things describes a world that is very different from our own. It is possible to have covariates in research questions but this is driven by a specific question, not by controlling for confounding. ||If your question is, in fact, descriptive and you want to adjust for {COV}, then you are saying you want to know what difference in {Y} would be observed if everyone had the same values of these variables. Why do you want to know this specific difference adjusted for these specific covariates? In the real world, people differ on these variables, so adjusting for them describes a world that is very different from our own. It is possible to have covariates in research questions but this is driven by a specific question, not by controlling for confounding.]]
 
 Do you still think your question is associational or do you think what you want to know is descriptive?
@@ -156,7 +160,6 @@ Do you still think your question is associational or do you think what you want 
 - [I'm interested in a useful descriptive comparison so I'll adjust for fewer (maybe just age and sex) or no variables](desc2)
 
 > Source: [Labrecque & Kezios, BMJ 2026](https://doi.org/10.1136/bmj-2025-085749), Issue 1: research questions should come before the methods
-> Incomplete: the paragraph stops at “I am still”
 > Reviewed
 
 ## ticket | lesson | 3,2
@@ -260,11 +263,11 @@ If you want to produce evidence regarding whether or not a trial is worth doing,
 
 Bertrand Russell once wrote that "the method of 'postulating' what we want has many advantages; they are the same as the advantages of theft over honest toil."
 
-Russell was talking about mathematicians but there's a similar phenomenon in health research where people arrive at causal conclusions (or conclusions that require causal inference) without doing that. I have begun to call this stolen causal inference.
+Russell was talking about mathematicians but there's a similar phenomenon in health research where people arrive at causal conclusions (or conclusions that require causal inference) without doing the causal inference. I call this stolen causal inference.
 
 There is a huge, and I mean HUGE, body of literature on causal inference which talks about how to produce causal evidence with observational (or any) data. There is no excuse for not using causal inference if you are coming to any kind of causal conclusion.
 
-Sure, this type of paper can be published, even in high-impact journals, but that doesn't remove the fact that any causal conclusions from such studies are not justified (or at least explicitly justified).
+Sure, this type of "associational" paper can be published, even in high-impact journals, but that doesn't remove the fact that any causal conclusions from such studies are not justified.
 
 - [I want to arrive at my causal conclusions honestly](c1)
 - [Start over](start)
@@ -274,17 +277,17 @@ Sure, this type of paper can be published, even in high-impact journals, but tha
 > Reviewed
 
 ## admit | mid | 4,5
-### Your question was causal all along
+### So your question is causal then?
 
-[[What you want to know is what would happen to people's risk of dementia if they took vitamin B supplements.||What you want to know is what would happen to {Y} if {X} were different.]] That's a causal question. It always was!
+[[So, what you want to know, then, is what would happen to people's risk of dementia if they took vitamin B supplements.||So, what you want to know, then, is what would happen to {Y} if {X} were different.]] That's a causal question.
 
-It's OK if that feels uncomfortable. Most of us were taught to avoid causal language and you probably have some objections. Pick one.
+It sometimes feels weird to admit our question is causal. Most of us were taught to avoid causal language. Do you have any objections to using causal language in your question?
 
 - [Causal language claims more certainty than I have](humility)
 - [My data are observational, and observational data can't answer causal questions](obsdata)
 - [The journal won't let me use causal language](journal)
 - [Surely there is such a thing as an "associational" research question](table2)
-- [No objections. Show me the causal road.](c1)
+- [No objections. Show me how to answer a causal question.](c1)
 
 > Source: [Labrecque & Kezios, BMJ 2026](https://doi.org/10.1136/bmj-2025-085749), Fig 1
 > Reviewed
@@ -450,7 +453,7 @@ If your goal is to [[decide who should be screened for dementia||predict {Y} for
 
 How will you choose which other variables to include in your prediction model?
 
-- [I will select variables that remove confounding](confof)
+- [I will select variables that remove confounding](predconf)
 - [I will select variables that are good predictors](pred2)
 
 > Source: Labrecque & Kezios, BMJ 2026; [Steyerberg, Clinical Prediction Models](https://doi.org/10.1007/978-3-030-16399-0)
@@ -570,7 +573,7 @@ Arguing that your assumptions hold is by far the hardest part of causal inferenc
 
 "RR 1.15 (95% CI 1.04–1.27). Residual confounding remains possible."
 
-We've all written sentences like these. But without saying how much confounding there could be and in which direction, these two sentences together are consistent with any true effect, from strongly protective to strongly harmful. Why? Because "residual confounding remains possible" puts no limits on how much confounding there could actually be? I could the RR=10 and that still consistency with the statement above!
+We've all written sentences like these. But without saying how much confounding there could be and in which direction, these two sentences together are consistent with any true effect, from strongly protective to strongly harmful. Why? Because "residual confounding remains possible" puts no limits on how much confounding there could actually be? I could say the RR=10 and that still consistency with the statement above!
 
 You know your data and your topic better than anyone. If you can't say how big the bias might be, who can?
 
@@ -681,5 +684,17 @@ Asking a causal question is only the first step, though. You still have to say e
 
 - [Show me the causal road](c1)
 - [I'm still worried that causal language claims too much](humility)
+
+> Source: [Labrecque & Kezios, BMJ 2026](https://doi.org/10.1136/bmj-2025-085749)
+
+## predconf | lesson | 4,2
+### Confounding is a causal problem
+
+In a prediction model, confounding doesn't matter. You're not trying to estimate what [[vitamin B use||{X}]] does to [[dementia||{Y}]]. You're trying to predict [[who will get dementia||{Y}]] as accurately as possible. A variable that confounds the effect of [[vitamin B use||{X}]] might be a great predictor or a useless one. Either way, its causal role isn't a reason to include it.
+
+If you find yourself choosing variables because of their causal role, to remove confounding, then the question you care about is what [[vitamin B use||{X}]] does to [[dementia||{Y}]]. That's a causal question.
+
+- [So my question is causal](admit)
+- [Back to choosing variables for my prediction model](pred1)
 
 > Source: [Labrecque & Kezios, BMJ 2026](https://doi.org/10.1136/bmj-2025-085749)

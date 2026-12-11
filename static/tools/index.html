@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools · Jeremy Labrecque</title>
+<meta name="description" content="Interactive tools, exercises and a game by Jeremy Labrecque.">
+<style>
+@font-face{font-family:'Libertinus Serif';src:url('/decision-modelers/fonts/LibertinusSerif-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Libertinus Serif';src:url('/decision-modelers/fonts/LibertinusSerif-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Libertinus Serif';src:url('/decision-modelers/fonts/LibertinusSerif-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#FBFAF6,#16160F);--ink:light-dark(#1C1C1A,#EEEBE2);--soft:light-dark(#4B4B47,#BDB9AE);
+--muted:light-dark(#77746B,#8E8A80);--line:light-dark(#D8D5CC,#3A3933);--card:light-dark(#fff,#1d1d16);
+--blue:light-dark(#1F5FAD,#7FAEEA);--orange:light-dark(#B85A14,#E89B5C)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Libertinus Serif',Georgia,'Times New Roman',serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(28px,4vw,60px) 0}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{padding-block:14px}
+nav a{font-weight:600;text-decoration:none}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+h1{font-size:clamp(36px,5.4vw,52px);line-height:1.05;font-weight:600;margin:0 0 14px;text-wrap:balance}
+h2{font-size:30px;line-height:1.15;font-weight:600;margin:0 0 6px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+p{margin:0 0 12px}
+.lab{font-style:italic;color:var(--soft)}
+.lede{font-size:20px;color:var(--soft);max-width:34em}
+.note{font-style:italic;color:var(--muted);margin:8px 0 0}
+header.band{padding-bottom:clamp(12px,2vw,24px)}
+.list{list-style:none;margin:0 0 clamp(28px,4vw,48px);padding:0}
+.course{display:grid;grid-template-columns:minmax(160px,250px) minmax(0,1fr);gap:16px clamp(18px,3vw,36px);align-items:start;padding:clamp(20px,3vw,32px) 0;border-bottom:1px solid var(--line)}
+.course.nofig{grid-template-columns:minmax(0,1fr)}
+.fig{margin:0;border:1px solid var(--line);background:var(--card);padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig svg text{font-family:'Libertinus Serif',Georgia,serif}
+.kind{font-style:italic;color:var(--soft);margin:0 0 2px}
+h3{font-size:clamp(24px,3vw,30px);line-height:1.15;font-weight:600;margin:0 0 10px;text-wrap:balance}
+h3 a{text-decoration:none}
+h3 a:hover,h3 a:focus-visible{text-decoration:underline}
+.desc{color:var(--soft);max-width:38em}
+.facts{display:flex;gap:4px 24px;flex-wrap:wrap;font-style:italic;color:var(--muted);margin:8px 0 14px;padding:0;list-style:none}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);text-decoration:none;white-space:nowrap}
+.go:hover,.go:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+@media(max-width:760px){
+ .course{grid-template-columns:minmax(0,1fr)}
+ .fig{max-width:340px}
+}
+</style>
+<script data-goatcounter="https://jeremylabrecque.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<nav><div class="wrap"><a href="/">Jeremy Labrecque</a></div></nav>
+
+<header class="band"><div class="wrap">
+ <p class="lab">Tools</p>
+ <h1>Tools</h1>
+ <p class="lede">Things to click, play with or paste into. Everything runs in your browser.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+ <h2>Research tools</h2>
+ <ol class="list" id="research"></ol>
+ <h2>Causal Thinking exercises</h2>
+ <p class="note">From the <a href="/causal_thinking/">Causal Thinking (EL036)</a> course. <a href="/causal_thinking/tools/">See all exercises</a>.</p>
+ <ol class="list" id="exercises"></ol>
+ <h2>Games</h2>
+ <ol class="list" id="games"></ol>
+</div></main>
+
+<footer class="band"><div class="wrap"><a href="/">Jeremy Labrecque</a> · Tools</div></footer>
+
+<script>
+{
+/* To add a tool, add one object to a list below. Fields:
+   title, kind (short italic label), desc, facts (short phrases), links ([label, url] pairs; the first is the tool itself),
+   fig (an inline SVG string, or leave it out). */
+const ah=(id,col='var(--ink)')=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker></defs>`;
+
+const aim=`<svg viewBox="0 0 240 170" role="img" aria-label="A research aim with its exposure, outcome and population highlighted and checked off.">
+ <text x="22" y="34" font-size="12" font-style="italic" fill="var(--muted)">Aim</text>
+ <text x="22" y="60" font-size="14.5" fill="var(--ink)">To estimate the effect of</text>
+ <text x="22" y="84" font-size="14.5" fill="var(--ink)"><tspan fill="var(--blue)">smoking</tspan> on <tspan fill="var(--blue)">stroke</tspan> among</text>
+ <text x="22" y="108" font-size="14.5" fill="var(--blue)">adults over 50</text>
+ <line x1="22" y1="124" x2="218" y2="124" stroke="var(--line)" stroke-width="1.2"/>
+ <text x="22" y="148" font-size="11.5" font-style="italic" fill="var(--muted)"><tspan fill="var(--blue)">✓</tspan> exposure<tspan dx="12" fill="var(--blue)">✓</tspan> outcome<tspan dx="12" fill="var(--blue)">✓</tspan> population</text>
+</svg>`;
+
+const bias=`<svg viewBox="0 0 240 170" role="img" aria-label="Bias analysis: an unmeasured confounder U moves the observed estimate towards no effect.">${ah('ah-bias')}
+ <line x1="16" y1="104" x2="224" y2="104" stroke="var(--ink)" stroke-width="1.4"/>
+ <line x1="58" y1="40" x2="58" y2="110" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3"/>
+ <text x="58" y="32" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">no effect</text>
+ <path d="M174 92 Q142 52 112 92" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ah-bias)"/>
+ <text x="143" y="64" font-size="17" font-style="italic" text-anchor="middle" fill="var(--ink)">U</text>
+ <circle cx="180" cy="104" r="5.5" fill="var(--orange)"/>
+ <text x="180" y="128" font-size="12.5" text-anchor="middle" fill="var(--orange)">observed</text>
+ <circle cx="106" cy="104" r="5.5" fill="var(--blue)"/>
+ <text x="106" y="128" font-size="12.5" text-anchor="middle" fill="var(--blue)">corrected</text>
+ <text x="120" y="158" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">effect estimate</text>
+</svg>`;
+
+const feedRow=(y,tag,col,w)=>`<rect x="18" y="${y}" width="38" height="20" fill="${col}"/>
+ <text x="37" y="${y+14}" font-size="10.5" text-anchor="middle" fill="var(--card)">${tag}</text>
+ <line x1="66" y1="${y+6}" x2="222" y2="${y+6}" stroke="var(--ink)" stroke-width="2"/>
+ <line x1="66" y1="${y+15}" x2="${w}" y2="${y+15}" stroke="var(--muted)" stroke-width="1.4"/>`;
+const feed=`<svg viewBox="0 0 240 170" role="img" aria-label="A reading list of new papers, each tagged with its journal.">
+ ${feedRow(16,'AJE','var(--blue)',170)}
+ ${feedRow(54,'IJE','var(--orange)',196)}
+ ${feedRow(92,'EPI','var(--ink)',150)}
+ ${feedRow(130,'JCE','var(--muted)',184)}
+</svg>`;
+
+const causalQ=`<svg viewBox="0 0 240 170" role="img" aria-label="An associational research question rewritten as a causal one.">${ah('ah-cq')}
+ <rect x="18" y="16" width="204" height="40" fill="none" stroke="var(--orange)" stroke-width="2"/>
+ <text x="120" y="41" font-size="13.5" text-anchor="middle" fill="var(--orange)">Is coffee associated with sleep?</text>
+ <line x1="120" y1="60" x2="120" y2="98" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah-cq)"/>
+ <text x="128" y="84" font-size="10.5" font-style="italic" fill="var(--muted)">what they meant</text>
+ <rect x="18" y="104" width="204" height="40" fill="none" stroke="var(--blue)" stroke-width="2"/>
+ <text x="120" y="129" font-size="13.5" text-anchor="middle" fill="var(--blue)">Does coffee change sleep?</text>
+</svg>`;
+
+const valid=`<svg viewBox="0 0 240 170" role="img" aria-label="An argument with two premises and a conclusion. It is valid, but the first premise is questionable.">
+ <rect x="26" y="26" width="168" height="28" fill="none" stroke="var(--orange)" stroke-width="1.6" stroke-dasharray="4 3"/>
+ <text x="34" y="45" font-size="13" font-style="italic" fill="var(--muted)">1.</text>
+ <text x="52" y="45" font-size="14" fill="var(--ink)">No confounding</text>
+ <text x="208" y="46" font-size="18" text-anchor="middle" fill="var(--orange)">?</text>
+ <text x="34" y="80" font-size="13" font-style="italic" fill="var(--muted)">2.</text>
+ <text x="52" y="80" font-size="14" fill="var(--ink)"><tspan font-style="italic">A</tspan> and <tspan font-style="italic">Y</tspan> are associated</text>
+ <line x1="30" y1="96" x2="214" y2="96" stroke="var(--ink)" stroke-width="1.4"/>
+ <text x="34" y="122" font-size="15" fill="var(--blue)">∴</text>
+ <text x="52" y="122" font-size="14" fill="var(--blue)"><tspan font-style="italic">A</tspan> causes <tspan font-style="italic">Y</tspan></text>
+ <text x="34" y="154" font-size="11" font-style="italic" fill="var(--muted)">valid: <tspan fill="var(--blue)">yes</tspan><tspan dx="12">sound:</tspan> <tspan fill="var(--orange)">depends on 1</tspan></text>
+</svg>`;
+
+const dags=`<svg viewBox="0 0 240 170" role="img" aria-label="A DAG where L causes A and Y and A causes Y. Adjusting for L closes the backdoor path.">${ah('ah-dag')}
+ <rect x="106" y="22" width="28" height="28" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+ <text x="120" y="42" font-size="17" font-style="italic" text-anchor="middle" fill="var(--ink)">L</text>
+ <text x="40" y="110" font-size="17" font-style="italic" text-anchor="middle" fill="var(--ink)">A</text>
+ <text x="200" y="110" font-size="17" font-style="italic" text-anchor="middle" fill="var(--ink)">Y</text>
+ <line x1="108" y1="52" x2="50" y2="94" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah-dag)"/>
+ <line x1="132" y1="52" x2="190" y2="94" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah-dag)"/>
+ <line x1="54" y1="104" x2="186" y2="104" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah-dag)"/>
+ <line x1="20" y1="124" x2="220" y2="124" stroke="var(--line)" stroke-width="1.2"/>
+ <text x="22" y="144" font-size="12" fill="var(--ink)"><tspan font-style="italic">A</tspan> → <tspan font-style="italic">Y</tspan></text>
+ <text x="218" y="144" font-size="11.5" font-style="italic" text-anchor="end" fill="var(--blue)">open, causal</text>
+ <text x="22" y="162" font-size="12" fill="var(--ink)"><tspan font-style="italic">A</tspan> ← <tspan font-style="italic">L</tspan> → <tspan font-style="italic">Y</tspan></text>
+ <text x="218" y="162" font-size="11.5" font-style="italic" text-anchor="end" fill="var(--muted)">closed</text>
+</svg>`;
+
+const game=`<svg viewBox="0 0 240 170" role="img" aria-label="A backdoor path from A through C and D to Y, closed by adjusting for D.">${ah('ah-g')}${ah('ah-go','var(--orange)')}${ah('ah-gb','var(--blue)')}
+ <text x="120" y="24" font-size="11.5" font-style="italic" text-anchor="middle" fill="var(--orange)">backdoor</text>
+ <text x="70" y="50" font-size="17" font-style="italic" text-anchor="middle" fill="var(--ink)">C</text>
+ <rect x="156" y="30" width="28" height="28" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+ <text x="170" y="50" font-size="17" font-style="italic" text-anchor="middle" fill="var(--ink)">D</text>
+ <text x="170" y="76" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">adjusted</text>
+ <text x="30" y="128" font-size="17" font-style="italic" text-anchor="middle" fill="var(--ink)">A</text>
+ <text x="210" y="128" font-size="17" font-style="italic" text-anchor="middle" fill="var(--ink)">Y</text>
+ <line x1="82" y1="44" x2="152" y2="44" stroke="var(--orange)" stroke-width="1.6" marker-end="url(#ah-go)"/>
+ <line x1="64" y1="56" x2="36" y2="110" stroke="var(--orange)" stroke-width="1.6" marker-end="url(#ah-go)"/>
+ <line x1="180" y1="84" x2="204" y2="110" stroke="var(--orange)" stroke-width="1.6" marker-end="url(#ah-go)"/>
+ <line x1="44" y1="122" x2="196" y2="122" stroke="var(--blue)" stroke-width="2" marker-end="url(#ah-gb)"/>
+ <text x="30" y="150" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">exposure</text>
+ <text x="210" y="150" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">outcome</text>
+</svg>`;
+
+const node=(x,y,c='var(--ink)')=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--card)" stroke="${c}" stroke-width="1.6"/>`;
+const seg=(x1,y1,x2,y2,c='var(--line)',w=1.4)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`;
+const cyoa=`<svg viewBox="0 0 240 170" role="img" aria-label="A branching story: from the start, choices split into many paths, and one path leads through to the end.">
+ ${seg(26,85,88,45)}${seg(26,85,88,125)}${seg(88,125,152,105)}${seg(88,125,152,145)}${seg(88,45,152,25)}
+ ${seg(26,85,88,45,'var(--blue)',2)}${seg(88,45,152,65,'var(--blue)',2)}${seg(152,65,212,85,'var(--blue)',2)}
+ ${node(26,85)}${node(88,45,'var(--blue)')}${node(88,125)}${node(152,25)}${node(152,65,'var(--blue)')}${node(152,105)}${node(152,145)}
+ <circle cx="212" cy="85" r="6" fill="var(--blue)"/>
+ <text x="26" y="108" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--muted)">start</text>
+ <text x="212" y="108" font-size="10.5" font-style="italic" text-anchor="middle" fill="var(--blue)">the end</text>
+ <text x="166" y="29" font-size="13" fill="var(--orange)">×</text>
+ <text x="166" y="109" font-size="13" fill="var(--orange)">×</text>
+ <text x="166" y="149" font-size="13" fill="var(--orange)">×</text>
+</svg>`;
+
+const research=[
+ {title:'Aim Check', kind:'Writing tool', fig:aim,
+  desc:'Paste a research aim and check whether it says clearly what the study set out to do. Nothing you paste is sent or stored.',
+  facts:['Runs in your browser','First load takes 15–30 seconds'],
+  links:[['Open tool','/aim-check/'],['Open in its own window','https://jalabrecque.github.io/aim-check/']]},
+ {title:'Bias analysis calculator', kind:'Calculator', fig:bias,
+  desc:'How far could one binary unmeasured confounder move an estimate? Two bias analyses side by side. Change the estimate to analyse another paper.',
+  facts:['Unmeasured confounding','Any published estimate'],
+  links:[['Open calculator','/causal_thinking/tools/bias-analysis.html']]},
+ {title:'Epi Journal Feed', kind:'Reading list', fig:feed,
+  desc:'New papers from the main epidemiology journals in one place, grouped by day or laid out by journal, with filters.',
+  facts:['AJE, IJE, EJE, Epidemiology, JCE, JECH'],
+  links:[['Open feed','/epi-journal-feed.html']]}
+];
+const exercises=[
+ {title:'Is this question causal?', kind:'Exercise', fig:causalQ,
+  desc:'Classify each research question. If it’s associational, rewrite it as the question the authors probably meant.',
+  facts:['Research questions'],
+  links:[['Open exercise','/causal_thinking/tools/causal-question.html']]},
+ {title:'Valid or sound?', kind:'Exercise', fig:valid,
+  desc:'Decide whether a conclusion follows from its premises. If it does, pick the premise you’d challenge first.',
+  facts:['Causal arguments'],
+  links:[['Open exercise','/causal_thinking/tools/valid-sound.html']]},
+ {title:'DAG path checker', kind:'Interactive tool', fig:dags,
+  desc:'Type in a DAG, click nodes to adjust for them, and see which paths your adjustment set opens and closes.',
+  facts:['Your own DAGs','Unmeasured nodes'],
+  links:[['Open checker','/causal_thinking/tools/dags.html']]},
+ {title:'Close the backdoor', kind:'Game', fig:game,
+  desc:'Choose the smallest set of variables that identifies the effect of the exposure on the outcome. After you submit, open non-causal paths turn red and causal paths green.',
+  facts:['Adjustment sets'],
+  links:[['Play','/causal_thinking/tools/dag-game.html']]}
+];
+const games=[
+ {title:'The Estimand Strikes Back', kind:'Choose-your-own-adventure', fig:cyoa,
+  desc:'A choose-your-own-adventure for researchers who ask associational questions. The quest: keep the word “association” in your research question, legitimately. Most roads lead somewhere else.',
+  facts:['Many endings'],
+  links:[['Play','/cyoa/']]}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const render=(id,list)=>document.getElementById(id).innerHTML=list.map(c=>
+ `<li class="course${c.fig?'':' nofig'}">`+
+ (c.fig?`<figure class="fig">${c.fig}</figure>`:'')+
+ `<div><p class="kind">${esc(c.kind)}</p><h3><a href="${esc(c.links[0][1])}">${esc(c.title)}</a></h3><p class="desc">${esc(c.desc)}</p>`+
+ `<ul class="facts">${c.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`+
+ `<div class="links">${c.links.map(([l,u])=>`<a class="go" href="${esc(u)}">${esc(l)}</a>`).join('')}</div>`+
+ `</div></li>`).join('');
+render('research',research);render('exercises',exercises);render('games',games);
+}
+</script>
+</body>
+</html>
