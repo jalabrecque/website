@@ -70,7 +70,7 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
   <div class="grid">
     <div>
       <div class="board"><svg id="svg" viewBox="0 0 800 520" role="img" aria-label="Directed acyclic graph for this level"></svg></div>
-      <p class="legend">Click a variable to adjust for it (boxed). Grey variables are unmeasured. After you submit, open non-causal paths turn red and causal paths green.</p>
+      <p class="legend">Click a variable to adjust for it (boxed). Grey variables are unmeasured. After a correct answer, or when you run out of lives, open non-causal paths turn red and causal paths green.</p>
     </div>
     <div>
       <p class="skip"><button id="skip">Skip to endless mode</button></p>
@@ -222,15 +222,16 @@ function finish(ok,stars,msg,list){
   lbOffer($("lbOffer"),score);
   $("restart").onclick=()=>{score=0;lives=3;li=0;endless=false;ek=0;load()}}
  hud()}
-$("submit").onclick=()=>{if(done)return;draw(true);const m=minimal(G),dA=desc(G,G.A);
- if(valid(G,Z)){const st=Z.size===m?3:2;score+=st*10;finish(true,st,Z.size===m?"Valid and minimal.":`Valid, but a smaller set exists (size ${m}).`);return}
+$("submit").onclick=()=>{if(done)return;const m=minimal(G),dA=desc(G,G.A);
+ if(valid(G,Z)){draw(true);const st=Z.size===m?3:2;score+=st*10;finish(true,st,Z.size===m?"Valid and minimal.":`Valid, but a smaller set exists (size ${m}).`);return}
  lives--;const why=[];const bad=[...Z].filter(z=>dA.has(z));if(bad.length)why.push(`${bad.join(", ")} ${bad.length>1?"are descendants":"is a descendant"} of A.`);
  for(const p of paths(G))if(!p.every(x=>x[2]===1)&&!blocked(G,p,Z))why.push(`Open: ${p[0][0]}${p.map(x=>(x[2]?" → ":" ← ")+x[1]).join("")}`);
  if(m===null)why.push("Hint: is there any valid set at all?");
- finish(false,0,lives>0?"Not quite. Try again.":"Not quite.",`<ul>${why.map(w=>`<li>${w}</li>`).join("")}</ul>`)};
-$("none").onclick=()=>{if(done)return;const m=minimal(G);draw(true);
- if(m===null){score+=30;finish(true,3,"Correct: no valid set exists with the measured variables.")}
- else{lives--;finish(false,0,lives>0?`A valid set does exist (smallest has ${m} variable${m===1?"":"s"}). Try again.`:"A valid set did exist.")}};
+ // paths and reasons are only revealed once the player is out of lives
+ draw(lives<=0);finish(false,0,lives>0?"Not quite. Try again.":"Not quite.",lives>0?"":`<ul>${why.map(w=>`<li>${w}</li>`).join("")}</ul>`)};
+$("none").onclick=()=>{if(done)return;const m=minimal(G);
+ if(m===null){draw(true);score+=30;finish(true,3,"Correct: no valid set exists with the measured variables.")}
+ else{lives--;draw(lives<=0);finish(false,0,lives>0?`A valid set does exist (smallest has ${m} variable${m===1?"":"s"}). Try again.`:"A valid set did exist.")}};
 $("skip").onclick=()=>{endless=true;load()};
 $("next").onclick=()=>{if(!endless&&li<LEVELS.length-1)li++;else endless=true;load()};
 load();
