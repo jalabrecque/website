@@ -57,6 +57,8 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .lb .tabs button[aria-pressed=true]{background:var(--navy);color:var(--bg)}.lb ol{margin:4px 0 0;padding-left:26px}.lb li{display:flex;justify-content:space-between;gap:10px}
 .lb li::marker{color:var(--mute)}.lb li b{font-weight:600;color:var(--navy)}.lb .me{color:var(--red)}.lb input{font:18px 'EB Garamond',Georgia,serif;min-height:40px;padding:0 10px;border:1px solid var(--navy);border-radius:2px;background:var(--bg);color:var(--ink);width:12em;max-width:100%}
 .lb .msg{color:var(--mute);font-style:italic}
+#timer b{display:inline-block;min-width:2.2em}#timer.low b{color:var(--red)}
+.choose label{display:flex;gap:8px;align-items:center;font-size:17px;cursor:pointer}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.board{min-height:0}}
 @media(prefers-reduced-motion:no-preference){.edge{transition:stroke .25s,stroke-width .25s}.fb{animation:in .25s ease-out}@keyframes in{from{opacity:0}}}
 </style>
@@ -74,7 +76,7 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
     </div>
     <div>
       <p class="skip"><button id="skip">Skip to endless mode</button></p>
-      <div class="meta"><span>Score <b id="score">0</b></span><span>Lives <span class="lives" id="lives"></span></span><span class="lvl" id="lvlLab"></span></div>
+      <div class="meta"><span>Score <b id="score">0</b></span><span>Lives <span class="lives" id="lives"></span></span><span id="timer" hidden>Time <b id="tLeft">5.0</b></span><span class="lvl" id="lvlLab"></span></div>
       <h2 id="title"></h2>
       <p class="task" id="task"></p>
       <p class="sel">Adjusting for: <span id="selTxt">nothing</span></p>
@@ -86,7 +88,7 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
       <div id="fb"></div>
       <details class="rules"><summary>Rules and scoring</summary>
         <p>An adjustment set is valid if it blocks every non-causal path between the exposure and the outcome, and contains no descendant of the exposure. A path is blocked if it passes through an adjusted non-collider, or through a collider that is not adjusted and has no adjusted descendant.</p>
-        <p>A valid and minimal set earns 3 stars (30 points); a valid but larger set earns 2 (20). An invalid answer costs a life; you can try the level again. Some levels have no valid set using measured variables.</p>
+        <p>A valid and minimal set earns 3 stars (30 points); a valid but larger set earns 2 (20). An invalid answer costs a life; you can try the level again. In timed mode you have 5 seconds per try, and running out of time also costs a life. Only timed games count for the leaderboard. Some levels have no valid set using measured variables.</p>
       </details>
       <details class="rules" id="lbBox" hidden><summary>Leaderboard</summary><div class="lb" id="lbView"></div></details>
     </div>
@@ -98,18 +100,22 @@ const $=id=>document.getElementById(id);
 // ---------- leaderboard (Google Sheet via Apps Script, see scripts/leaderboard/Code.gs) ----------
 const LB_URL="https://script.google.com/macros/s/AKfycbxbddz6KvApFOB0Si1FRayAJOMM2SA3rSTWuLCZJAVh2SWQUxKyqbJZDL2UHPHMWDpD/exec";   // paste the Apps Script web app URL here; empty hides the leaderboard
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-let lbTab="day",lbData=null,lbMe=null;
-function lbRender(el){if(!lbData){el.innerHTML='<p class="msg">Loading…</p>';return}
- const names={day:"Today",month:"This month",all:"All time"},rows=lbData[lbTab]||[];
- el.innerHTML=`<div class="tabs">${Object.keys(names).map(k=>`<button data-t="${k}" aria-pressed="${k===lbTab}">${names[k]}</button>`).join("")}</div>`+
+// only timed games are ranked
+let lbTab="day",lbMode="timed",lbData={},lbMe=null;
+function lbRender(el){const d=lbData[lbMode];
+ const mt='<p class="msg" style="margin:0">Timed games only (5 seconds per level).</p>';
+ if(!d){el.innerHTML=mt+'<p class="msg">Loading…</p>';return}
+ const names={day:"Today",month:"This month",all:"All time"},rows=d[lbTab]||[];
+ el.innerHTML=mt+`<div class="tabs">${Object.keys(names).map(k=>`<button data-t="${k}" aria-pressed="${k===lbTab}">${names[k]}</button>`).join("")}</div>`+
   (rows.length?`<ol>${rows.map(r=>`<li class="${lbMe&&r.name.toLowerCase()===lbMe.toLowerCase()?"me":""}"><span>${esc(r.name)}</span><b>${r.score}</b></li>`).join("")}</ol>`:'<p class="msg">No scores yet.</p>');
- el.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{lbTab=b.dataset.t;lbRender(el)})}
-function lbLoad(el){lbRender(el);fetch(LB_URL).then(r=>r.json()).then(d=>{lbData=d;lbRender(el)}).catch(()=>{el.innerHTML='<p class="msg">Leaderboard unavailable right now.</p>'})}
-function lbOffer(el,sc){if(!LB_URL||sc<=0)return;
+ el.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{lbTab=b.dataset.t;lbRender(el)})}
+function lbLoad(el){lbRender(el);const m=lbMode;fetch(LB_URL+"?mode="+m).then(r=>r.json()).then(d=>{lbData[m]=d;lbRender(el)}).catch(()=>{el.innerHTML='<p class="msg">Leaderboard unavailable right now.</p>'})}
+function lbOffer(el,sc,mode){if(!LB_URL||sc<=0)return;
+ if(mode!=="timed"){el.innerHTML='<p class="msg" style="margin:0">Only timed games count for the leaderboard. Choose “Timed” next time to get ranked.</p>';return}
  el.innerHTML=`<p style="margin:0">Add your score to the leaderboard:</p><div class="btns" style="margin:8px 0"><input id="lbName" maxlength="24" placeholder="Your name" aria-label="Your name" value="${esc(localStorage.getItem("dagName")||"")}"><button class="primary" id="lbSend">Submit score</button></div><div id="lbOut"></div>`;
  const send=()=>{const name=$("lbName").value.trim();if(!name){$("lbName").focus();return}
   localStorage.setItem("dagName",name);lbMe=name;$("lbSend").disabled=true;$("lbName").disabled=true;$("lbOut").innerHTML='<p class="msg">Sending…</p>';
-  fetch(LB_URL,{method:"POST",body:JSON.stringify({name,score:sc})}).then(r=>r.json()).then(d=>{lbData=d;lbRender($("lbOut"));const v=$("lbView");if(v)lbRender(v)})
+  fetch(LB_URL,{method:"POST",body:JSON.stringify({name,score:sc,mode})}).then(r=>r.json()).then(d=>{lbMode=mode;lbData[mode]=d;lbRender($("lbOut"));const v=$("lbView");if(v)lbRender(v)})
    .catch(()=>{$("lbOut").innerHTML='<p class="msg">Could not reach the leaderboard. Try again.</p>';$("lbSend").disabled=false;$("lbName").disabled=false})};
  $("lbSend").onclick=send;$("lbName").onkeydown=e=>{if(e.key==="Enter")send()}}
 if(LB_URL){$("lbBox").hidden=false;$("lbBox").addEventListener("toggle",()=>{if($("lbBox").open)lbLoad($("lbView"))})}
@@ -189,13 +195,25 @@ function randomLevel(k){
   return L}
  return LEVELS[0]}
 // ---------- state ----------
-let li=0,lv,G,Z=new Set,score=0,lives=3,done=false,endless=false,ek=0,best=0;
+let li=0,lv,G,Z=new Set,score=0,lives=3,done=false,endless=false,ek=0,best={timed:0,untimed:0},timed=false,choosing=false;
+// ---------- timer (timed mode: TLIM seconds per try; running out costs a life) ----------
+const TLIM=5;let tEnd=0,tId=null;
+function tStop(){clearInterval(tId);tId=null}
+function tStart(){tStop();$("timer").hidden=!timed;if(!timed||done)return;tEnd=performance.now()+TLIM*1000;tTick();tId=setInterval(tTick,100)}
+function tTick(){const left=Math.max(0,(tEnd-performance.now())/1000);$("tLeft").textContent=left.toFixed(1)+" s";$("timer").classList.toggle("low",left<2);
+ if(left<=0){tStop();if(done)return;lives--;draw(lives<=0);finish(false,0,lives>0?"Time’s up. Try again.":"Time’s up.")}}
+// ---------- start: choose timed or untimed ----------
+function choose(){choosing=true;done=true;tStop();$("timer").hidden=true;$("skip").hidden=true;$("submit").disabled=true;$("none").disabled=true;
+ $("fb").innerHTML=`<div class="fb choose"><div class="v">How do you want to play?</div>
+  <div class="btns"><button class="primary" data-timed="0">No time limit</button><button data-timed="1">Timed: ${TLIM} seconds per level (counts for the leaderboard)</button></div>
+  <label><input type="checkbox" id="startEndless"> Start straight in endless mode</label></div>`;
+ $("fb").querySelectorAll("[data-timed]").forEach(b=>b.onclick=()=>{timed=b.dataset.timed==="1";endless=$("startEndless").checked;choosing=false;load()})}
 function load(){lv=endless?randomLevel(++ek):LEVELS[li];G=parse(lv);Z=new Set;done=false;
- $("modeLab").textContent=endless?"Endless mode":"Campaign";$("skip").hidden=endless;
+ $("modeLab").textContent=(endless?"Endless mode":"Campaign")+(timed?" · Timed":"");$("skip").hidden=endless;
  $("lvlLab").textContent=endless?`Endless · ${ek}`:`Level ${li+1} of ${LEVELS.length}`;
  $("title").textContent=lv.t;
  $("task").innerHTML=`Identify the total effect of <i>A</i> on <i>Y</i>.${G.u.size?` Unmeasured: <i>${[...G.u].join(", ")}</i>.`:""}`;
- $("fb").innerHTML="";$("next").hidden=true;$("submit").disabled=false;$("none").disabled=false;draw()}
+ $("fb").innerHTML="";$("next").hidden=true;$("submit").disabled=false;$("none").disabled=false;draw();tStart()}
 function hud(){$("score").textContent=score;$("lives").textContent="●".repeat(lives)+"○".repeat(Math.max(0,3-lives));$("selTxt").textContent=Z.size?"{"+[...Z].join(", ")+"}":"nothing"}
 function draw(showP){
  const pos=G.pos,R=30;const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`;
@@ -217,10 +235,11 @@ function finish(ok,stars,msg,list){
  $("fb").innerHTML=`<div class="fb"><div class="v ${ok?"y":"n"}">${msg}</div>${ok?`<div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>`:""}${list||""}${ok||lives<=0?ex:""}</div>`;
  if(ok){done=true;$("submit").disabled=true;$("none").disabled=true;$("next").hidden=false;
   $("next").textContent=(!endless&&li===LEVELS.length-1)?"Start endless mode":"Next level"}
- if(lives<=0){done=true;$("submit").disabled=true;$("none").disabled=true;best=Math.max(best,score);
-  $("fb").innerHTML+=`<p style="margin-top:12px">Out of lives. Final score <b>${score}</b>${best>score?` (best ${best})`:""}.</p><div class="lb" id="lbOffer"></div><div class="btns"><button class="primary" id="restart">Play again</button></div>`;
-  lbOffer($("lbOffer"),score);
-  $("restart").onclick=()=>{score=0;lives=3;li=0;endless=false;ek=0;load()}}
+ if(lives<=0){done=true;$("submit").disabled=true;$("none").disabled=true;const md=timed?"timed":"untimed";best[md]=Math.max(best[md],score);
+  $("fb").innerHTML+=`<p style="margin-top:12px">Out of lives. Final score <b>${score}</b>${timed?" (timed)":""}${best[md]>score?` (best ${best[md]})`:""}.</p><div class="lb" id="lbOffer"></div><div class="btns"><button class="primary" id="restart">Play again</button></div>`;
+  lbOffer($("lbOffer"),score,md);
+  $("restart").onclick=()=>{score=0;lives=3;li=0;endless=false;ek=0;load();choose()}}
+ if(done)tStop();else tStart();
  hud()}
 $("submit").onclick=()=>{if(done)return;const m=minimal(G),dA=desc(G,G.A);
  if(valid(G,Z)){draw(true);const st=Z.size===m?3:2;score+=st*10;finish(true,st,Z.size===m?"Valid and minimal.":`Valid, but a smaller set exists (size ${m}).`);return}
@@ -234,7 +253,7 @@ $("none").onclick=()=>{if(done)return;const m=minimal(G);
  else{lives--;draw(lives<=0);finish(false,0,lives>0?`A valid set does exist (smallest has ${m} variable${m===1?"":"s"}). Try again.`:"A valid set did exist.")}};
 $("skip").onclick=()=>{endless=true;load()};
 $("next").onclick=()=>{if(!endless&&li<LEVELS.length-1)li++;else endless=true;load()};
-load();
+load();choose();
 }
 </script>
 </body>
