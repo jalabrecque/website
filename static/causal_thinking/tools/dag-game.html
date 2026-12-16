@@ -143,7 +143,7 @@ const LEVELS=[
   ex:"The backdoor A ← U → Y can’t be closed: U is unmeasured, and M is a descendant of A. No valid adjustment set exists (although the front-door criterion could identify the effect, which is a different strategy)."},
 ];
 // ---------- graph helpers ----------
-function parse(L){const N=Object.keys(L.n),E=L.e.map(s=>s.split(">"));return{N,E,pos:L.n,u:new Set(L.u||[]),A:"A",Y:"Y"}}
+function parse(L){const N=Object.keys(L.n),E=L.e.map(s=>s.split(">"));return{N,E,pos:L.n,u:new Set(L.u||[]),A:"A",Y:"Y",m:L.m,best:L.best}}
 const kids=(G,v)=>G.E.filter(e=>e[0]===v).map(e=>e[1]);
 function desc(G,v){const s=new Set,st=[v];while(st.length)for(const c of kids(G,st.pop()))if(!s.has(c)){s.add(c);st.push(c)}return s}
 function paths(G){const adj={};G.N.forEach(v=>adj[v]=[]);G.E.forEach(([a,b])=>{adj[a].push([b,1]);adj[b].push([a,0])});
@@ -154,7 +154,7 @@ function blocked(G,p,Z){for(let i=0;i<p.length-1;i++){const v=p[i][1],col=p[i][2
 function valid(G,Z){const dA=desc(G,G.A);if([...Z].some(z=>dA.has(z)))return false;
  return paths(G).every(p=>p.every(s=>s[2]===1)||blocked(G,p,Z))}
 let bestSet=null;
-function minimal(G){const C=G.N.filter(v=>v!==G.A&&v!==G.Y&&!G.u.has(v));let best=null;bestSet=null;
+function minimal(G){if(G.m!==undefined){bestSet=G.best;return G.m}const C=G.N.filter(v=>v!==G.A&&v!==G.Y&&!G.u.has(v));let best=null;bestSet=null;
  for(let m=0;m<1<<C.length;m++){const Z=new Set(C.filter((_,i)=>m>>i&1));if(valid(G,Z)&&(best===null||Z.size<best)){best=Z.size;bestSet=[...Z]}}return best} // null = none
 // ---------- random DAGs ----------
 function rnd(n){return Math.floor(Math.random()*n)}
@@ -191,9 +191,74 @@ function randomLevel(k){
   const open=paths(G).filter(q=>!q.every(s=>s[2]===1)&&!blocked(G,q,new Set)).length;
   if(tries<15000?open!==want:open<Math.min(want,1))continue;
   if(want===0&&!paths(G).some(q=>!q.every(s=>s[2]===1)))continue; // still something to think about
-  const m=minimal(G);if(want>=2&&m!==null&&m<2&&Math.random()<.85)continue;
   return L}
  return LEVELS[0]}
+// ---------- big random DAGs: M separate backdoor motifs (so the minimal set has M variables) plus decoys ----------
+// A and Y sit left and right at mid-height; each motif or decoy gets its own horizontal lane above or below,
+// so the V shapes nest instead of crossing. Lanes are placed outermost first, each node at the first x that
+// keeps every drawn edge clear of other nodes. minimal() confirms the set size.
+const LET="BCDFGHJKLMNPQRSTVWXZ".split("");
+function bigLevel(k,M){
+ const BW=M>=5?1000+40*M:1000,A=[70,0],Y=[BW-70,0],TA=M>=5?.12:.25;
+ for(let tries=0;tries<300;tries++){
+  let ui=0;const nm=(()=>{const l=shuffle(LET.slice());let i=0;return()=>l[i++]})(),un=()=>"U"+(++ui),best=[];
+  const E=new Set(["A>Y"]),U=[],groups=[],e=(a,b)=>E.add(a+">"+b);
+  // a group is the nodes of one lane, as [node, side]: side -1 = left half, 1 = right half, 0 = middle
+  for(let i=0;i<M;i++){const t=rnd(10),f=rnd(2),[P,Q]=f?["A","Y"]:["Y","A"],sp=f?-1:1;
+   if(t<4){const c=nm();best.push(c);e(c,"A");e(c,"Y");groups.push([[c,0]])}                                   // fork: c
+   else if(t<6){const c=nm(),d=nm();best.push(c);e(c,P);e(d,c);e(d,Q);groups.push([[c,sp],[d,-sp]])}            // chain: c or d
+   else if(t<8){const c=nm(),u=un();best.push(c);U.push(u);e(u,c);e(c,P);e(u,Q);groups.push([[c,sp],[u,-sp]])} // needs c
+   else{const c=nm(),u=un();best.push(c);U.push(u);e(u,P);e(u,c);e(c,Q);groups.push([[u,sp],[c,-sp]])}}          // needs c
+  const nd=M>=8?rnd(2):rnd(3)+(k>8?1:0),meas=()=>groups.flat().map(g=>g[0]).filter(v=>!v.startsWith("U"));
+  for(let i=0;i<nd;i++){const t=rnd(4),x=nm();
+   if(t===0){e("A",x);e("Y",x)}else if(t===1){e("A",x);e(x,"Y")}else if(t===3){e("Y",x)}
+   else{const c=shuffle(meas()).slice(0,2);if(c.length<2){e("A",x);e("Y",x)}else{e(c[0],x);e(c[1],x)}}
+   groups.push([[x,t===3?1:0]])}
+  const S=[...E].map(x=>x.split(">"));
+  // lanes ±90, ±180, ±270 around the A–Y line; outermost placed first
+  const nl=Math.max(3,Math.ceil(groups.length/2)),lanes=shuffle([...Array(nl)].flatMap((_,i)=>[-(i+1)*90,(i+1)*90])).slice(0,groups.length);
+  const ord=groups.map((g,i)=>i).sort((a,b)=>Math.abs(lanes[b])-Math.abs(lanes[a]));
+  const pos={A,Y},placed=()=>Object.keys(pos);
+  const ok=()=>{const N=placed(),es=S.filter(([a,b])=>pos[a]&&pos[b]);
+   if(!es.every(([a,b])=>N.every(v=>v===a||v===b||segDist(pos[v],pos[a],pos[b])>RN+12)))return false;
+   if(!N.every(v=>N.every(w=>v===w||Math.hypot(pos[v][0]-pos[w][0],pos[v][1]-pos[w][1])>2.5*RN)))return false;
+   let nx=0;for(let i=0;i<es.length;i++)for(let j=i+1;j<es.length;j++)if(cross(pos[es[i][0]],pos[es[i][1]],pos[es[j][0]],pos[es[j][1]]))nx++;
+   if(nx>2)return false;
+   for(const v of N){const ang=es.filter(s=>s.includes(v)).map(s=>{const w=s[0]===v?s[1]:s[0];return Math.atan2(pos[w][1]-pos[v][1],pos[w][0]-pos[v][0])});
+    for(let i=0;i<ang.length;i++)for(let j=i+1;j<ang.length;j++){let d=Math.abs(ang[i]-ang[j]);d=Math.min(d,2*Math.PI-d);if(d<TA)return false}}
+   return true};
+  let fail=false;
+  for(const gi of ord){const g=groups[gi],y=lanes[gi];
+   const cand=v=>{const s=v[1],xs=[];for(let x=160;x<=BW-160;x+=40)if(s===0||(s<0?x<BW/2-20:x>BW/2+20))xs.push(x);return shuffle(xs)};
+   // try combos: for 2-node groups, keep left node left of right node
+   let done=false;const c0=cand(g[0]);
+   for(const x0 of c0){pos[g[0][0]]=[x0,y];if(!ok())continue;
+    if(g.length===1){done=true;break}
+    for(const x1 of cand(g[1])){pos[g[1][0]]=[x1,y];if(ok()){done=true;break}delete pos[g[1][0]]}
+    if(done)break}
+   if(!done){fail=true;break}}
+  if(fail)continue;
+  const N=placed();
+  let nx=0;for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++)if(cross(pos[S[i][0]],pos[S[i][1]],pos[S[j][0]],pos[S[j][1]]))nx++;
+  if(nx>2)continue;
+  let tight=false;for(const v of N){const ang=S.filter(s=>s.includes(v)).map(s=>{const w=s[0]===v?s[1]:s[0];return Math.atan2(pos[w][1]-pos[v][1],pos[w][0]-pos[v][0])});
+   for(let i=0;i<ang.length;i++)for(let j=i+1;j<ang.length;j++){let d=Math.abs(ang[i]-ang[j]);d=Math.min(d,2*Math.PI-d);if(d<TA)tight=true}}
+  if(tight)continue;
+  const top=Math.min(...N.map(v=>pos[v][1]));for(const v of N)pos[v]=[pos[v][0],pos[v][1]-top+60];
+  // every motif needs its own variable and decoys never help, so the minimal set has exactly M variables
+  // (checked against minimal() in testing); storing it avoids searching 2^n subsets on big graphs
+  const L={t:`Random DAG ${k}`,n:pos,e:[...E],u:U,rand:true,w:BW,m:M,best};
+  return L}
+ return null}
+// endless mode: the largest possible adjustment set grows by about one variable every 10 rounds, up to 10.
+// The ceiling is fuzzy and the size is drawn at random below it (bigger sizes more likely), so a late
+// round can still need only 1; now and then a small graph that needs nothing or has no valid set.
+function endlessLevel(k){
+ if(Math.random()<.08)return randomLevel(k);
+ const hi=Math.max(1,Math.min(10,Math.floor((k+rnd(11)-5)/10)));
+ let r=Math.random()*hi*(hi+1)/2,M=1;while(r>=M){r-=M;M++}   // P(M) proportional to M
+ if(M===1||(M===2&&Math.random()<.5))return randomLevel(k);
+ return bigLevel(k,M)||randomLevel(k)}
 // ---------- state ----------
 let li=0,lv,G,Z=new Set,score=0,lives=3,done=false,endless=false,ek=0,best={timed:0,untimed:0},timed=false,choosing=false;
 // ---------- timer (timed mode: TLIM seconds per try; running out costs a life) ----------
@@ -208,7 +273,7 @@ function choose(){choosing=true;done=true;tStop();$("timer").hidden=true;$("skip
   <div class="btns"><button class="primary" data-timed="0">No time limit</button><button data-timed="1">Timed: ${TLIM} seconds per level (counts for the leaderboard)</button></div>
   <label><input type="checkbox" id="startEndless"> Start straight in endless mode</label></div>`;
  $("fb").querySelectorAll("[data-timed]").forEach(b=>b.onclick=()=>{timed=b.dataset.timed==="1";endless=$("startEndless").checked;choosing=false;load()})}
-function load(){lv=endless?randomLevel(++ek):LEVELS[li];G=parse(lv);Z=new Set;done=false;
+function load(){lv=endless?endlessLevel(++ek):LEVELS[li];G=parse(lv);Z=new Set;done=false;
  $("modeLab").textContent=(endless?"Endless mode":"Campaign")+(timed?" · Timed":"");$("skip").hidden=endless;
  $("lvlLab").textContent=endless?`Endless · ${ek}`:`Level ${li+1} of ${LEVELS.length}`;
  $("title").textContent=lv.t;
@@ -216,7 +281,8 @@ function load(){lv=endless?randomLevel(++ek):LEVELS[li];G=parse(lv);Z=new Set;do
  $("fb").innerHTML="";$("next").hidden=true;$("submit").disabled=false;$("none").disabled=false;draw();tStart()}
 function hud(){$("score").textContent=score;$("lives").textContent="●".repeat(lives)+"○".repeat(Math.max(0,3-lives));$("selTxt").textContent=Z.size?"{"+[...Z].join(", ")+"}":"nothing"}
 function draw(showP){
- const pos=G.pos,R=30;const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`;
+ const pos=G.pos,R=30,fsz=Math.round(26*Math.min(1.6,(lv.w||800)/800)); // bigger labels on wide graphs, which are drawn smaller
+$("svg").setAttribute("viewBox",`0 0 ${lv.w||800} ${Math.max(520,...Object.values(pos).map(p=>p[1]+60))}`);const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`;
  let s=`<defs>${mk("ah","var(--mute)")}${mk("ahopen","var(--red)")}${mk("ahcausal","var(--ok)")}</defs>`;
  const cls={};if(showP)for(const p of paths(G)){const c=p.every(x=>x[2]===1)?"causal":blocked(G,p,Z)?null:"open";if(c)for(const[a,b,f]of p){const k=f?a+">"+b:b+">"+a;if(cls[k]!=="open")cls[k]=c}}
  for(const[a,b]of G.E){const[x1,y1]=pos[a],[x2,y2]=pos[b],d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;
@@ -225,7 +291,7 @@ function draw(showP){
   s+=`<g class="node ${fx?"fixed":""} ${u?"u":""}" data-v="${v}" ${fx||u?"":`tabindex="0" role="button" aria-pressed="${Z.has(v)}"`} aria-label="${v}${u?" (unmeasured)":""}">
    <circle class="hit" cx="${x}" cy="${y}" r="${R+6}"/><circle class="ring" cx="${x}" cy="${y}" r="${R}" fill="var(--bg)" stroke="${u?"var(--mute)":"transparent"}" stroke-dasharray="${u?"4 4":""}"/>
    ${Z.has(v)?`<rect class="box" x="${x-R}" y="${y-R}" width="${2*R}" height="${2*R}"/>`:""}
-   <text x="${x}" y="${y}" ${fx?'style="text-decoration:underline"':""}>${v}</text></g>`}
+   <text x="${x}" y="${y}" style="font-size:${fsz}px${fx?";text-decoration:underline":""}">${v}</text></g>`}
  $("svg").innerHTML=s;hud()}
 function toggle(v){if(done||v===G.A||v===G.Y||G.u.has(v))return;Z.has(v)?Z.delete(v):Z.add(v);draw()}
 $("svg").addEventListener("click",e=>{const g=e.target.closest(".node");if(g)toggle(g.dataset.v)});
