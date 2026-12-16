@@ -4,7 +4,7 @@
 // Deploy > New deployment > Web app, Execute as: Me, Who has access: Anyone.
 // Copy the web app URL into LB_URL in dag-game.html.
 // Each score is one row: time | name | score | mode. Delete rows in the sheet to remove entries.
-// Only timed games (5 s per level) are ranked: scores sent without mode "timed" are not stored,
+// Only timed games (10 s per level) are ranked: scores sent without mode "timed" are not stored,
 // and older rows without a mode are ignored.
 // After changing this file: Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy (keeps the same URL).
 

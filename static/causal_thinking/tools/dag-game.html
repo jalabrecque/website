@@ -38,6 +38,7 @@ h1{font-weight:400;font-size:clamp(34px,4.5vw,50px);color:var(--navy);margin:22p
 .lvl{font-size:15px;font-style:italic;color:var(--mute)}
 h2{font-weight:400;font-size:30px;color:var(--navy);margin:2px 0 8px;line-height:1.1}
 .task{margin:0 0 14px}
+[hidden]{display:none!important}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
 button{font:500 18px 'EB Garamond',Georgia,serif;min-height:44px;padding:0 16px;border:1px solid var(--navy);border-radius:2px;background:var(--bg);color:var(--navy);cursor:pointer}
 button.primary{background:var(--navy);color:var(--bg)}
@@ -75,8 +76,8 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
       <p class="legend">Click a variable to adjust for it (boxed). Grey variables are unmeasured. After a correct answer, or when you run out of lives, open non-causal paths turn red and causal paths green.</p>
     </div>
     <div>
-      <p class="skip"><button id="skip">Skip to endless mode</button></p>
-      <div class="meta"><span>Score <b id="score">0</b></span><span>Lives <span class="lives" id="lives"></span></span><span id="timer" hidden>Time <b id="tLeft">5.0</b></span><span class="lvl" id="lvlLab"></span></div>
+      <p class="skip"><button id="skip">Skip to random graphs</button></p>
+      <div class="meta"><span id="scoreBox">Score <b id="score">0</b></span><span id="livesBox">Lives <span class="lives" id="lives"></span></span><span id="timer" hidden>Time <b id="tLeft">10.0</b></span><span class="lvl" id="lvlLab"></span></div>
       <h2 id="title"></h2>
       <p class="task" id="task"></p>
       <p class="sel">Adjusting for: <span id="selTxt">nothing</span></p>
@@ -88,7 +89,7 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
       <div id="fb"></div>
       <details class="rules"><summary>Rules and scoring</summary>
         <p>An adjustment set is valid if it blocks every non-causal path between the exposure and the outcome, and contains no descendant of the exposure. A path is blocked if it passes through an adjusted non-collider, or through a collider that is not adjusted and has no adjusted descendant.</p>
-        <p>A valid and minimal set earns 3 stars (30 points); a valid but larger set earns 2 (20). An invalid answer costs a life; you can try the level again. In timed mode you have 5 seconds per try, and running out of time also costs a life. Only timed games count for the leaderboard. Some levels have no valid set using measured variables.</p>
+        <p>Only the timed game is scored. There, a valid and minimal set earns 30 points and a valid but larger set 20. You have 10 seconds per try; a wrong answer or running out of time costs one of your 3 lives, and you can try the level again. Your final score can go on the leaderboard.</p><p>Practice has no timer, points or lives. Some levels have no valid set using measured variables.</p>
       </details>
       <details class="rules" id="lbBox" hidden><summary>Leaderboard</summary><div class="lb" id="lbView"></div></details>
     </div>
@@ -103,7 +104,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 // only timed games are ranked
 let lbTab="day",lbMode="timed",lbData={},lbMe=null;
 function lbRender(el){const d=lbData[lbMode];
- const mt='<p class="msg" style="margin:0">Timed games only (5 seconds per level).</p>';
+ const mt='<p class="msg" style="margin:0">Timed games only (10 seconds per level).</p>';
  if(!d){el.innerHTML=mt+'<p class="msg">Loading…</p>';return}
  const names={day:"Today",month:"This month",all:"All time"},rows=d[lbTab]||[];
  el.innerHTML=mt+`<div class="tabs">${Object.keys(names).map(k=>`<button data-t="${k}" aria-pressed="${k===lbTab}">${names[k]}</button>`).join("")}</div>`+
@@ -262,19 +263,24 @@ function endlessLevel(k){
 // ---------- state ----------
 let li=0,lv,G,Z=new Set,score=0,lives=3,done=false,endless=false,ek=0,best={timed:0,untimed:0},timed=false,choosing=false;
 // ---------- timer (timed mode: TLIM seconds per try; running out costs a life) ----------
-const TLIM=5;let tEnd=0,tId=null;
+const TLIM=10;let tEnd=0,tId=null;
 function tStop(){clearInterval(tId);tId=null}
 function tStart(){tStop();$("timer").hidden=!timed;if(!timed||done)return;tEnd=performance.now()+TLIM*1000;tTick();tId=setInterval(tTick,100)}
-function tTick(){const left=Math.max(0,(tEnd-performance.now())/1000);$("tLeft").textContent=left.toFixed(1)+" s";$("timer").classList.toggle("low",left<2);
+function tTick(){const left=Math.max(0,(tEnd-performance.now())/1000);$("tLeft").textContent=left.toFixed(1)+" s";$("timer").classList.toggle("low",left<3);
  if(left<=0){tStop();if(done)return;lives--;draw(lives<=0);finish(false,0,lives>0?"Time’s up. Try again.":"Time’s up.")}}
 // ---------- start: choose timed or untimed ----------
+// no graph is shown until the player presses a Start button, so the timer never starts on a graph they've already seen
 function choose(){choosing=true;done=true;tStop();$("timer").hidden=true;$("skip").hidden=true;$("submit").disabled=true;$("none").disabled=true;
- $("fb").innerHTML=`<div class="fb choose"><div class="v">How do you want to play?</div>
-  <div class="btns"><button class="primary" data-timed="0">No time limit</button><button data-timed="1">Timed: ${TLIM} seconds per level (counts for the leaderboard)</button></div>
-  <label><input type="checkbox" id="startEndless"> Start straight in endless mode</label></div>`;
- $("fb").querySelectorAll("[data-timed]").forEach(b=>b.onclick=()=>{timed=b.dataset.timed==="1";endless=$("startEndless").checked;choosing=false;load()})}
+ $("svg").innerHTML="";document.querySelector(".sel").hidden=$("submit").parentElement.hidden=true;$("title").textContent="Ready?";$("task").textContent="Choose how to play. The first graph appears when you press Start.";$("lvlLab").textContent="";$("modeLab").textContent="";
+ $("fb").innerHTML=`<div class="fb choose">
+  <div class="v">Timed game</div><p style="margin:4px 0 0">Endless random graphs, ${TLIM} seconds per level, 3 lives. Only this mode scores points and counts for the leaderboard.</p>
+  <div class="btns"><button class="primary" data-timed="1">Start timed game</button></div>
+  <div class="v" style="margin-top:10px">Practice</div><p style="margin:4px 0 0">No time limit, no points, no lives. Starts with the 10 guided levels, and you can ask to see the answer.</p>
+  <div class="btns"><button data-timed="0">Start practice</button></div>
+  <label><input type="checkbox" id="startEndless"> Skip the guided levels and go straight to endless mode</label></div>`;
+ $("fb").querySelectorAll("[data-timed]").forEach(b=>b.onclick=()=>{timed=b.dataset.timed==="1";endless=timed||$("startEndless").checked;choosing=false;load()})}
 function load(){lv=endless?endlessLevel(++ek):LEVELS[li];G=parse(lv);Z=new Set;done=false;
- $("modeLab").textContent=(endless?"Endless mode":"Campaign")+(timed?" · Timed":"");$("skip").hidden=endless;
+ $("modeLab").textContent=timed?"Timed · scored":(endless?"Practice · endless":"Practice");$("skip").hidden=endless;document.querySelector(".sel").hidden=$("submit").parentElement.hidden=false;$("scoreBox").hidden=$("livesBox").hidden=!timed;
  $("lvlLab").textContent=endless?`Endless · ${ek}`:`Level ${li+1} of ${LEVELS.length}`;
  $("title").textContent=lv.t;
  $("task").innerHTML=`Identify the total effect of <i>A</i> on <i>Y</i>.${G.u.size?` Unmeasured: <i>${[...G.u].join(", ")}</i>.`:""}`;
@@ -296,8 +302,13 @@ $("svg").setAttribute("viewBox",`0 0 ${lv.w||800} ${Math.max(520,...Object.value
 function toggle(v){if(done||v===G.A||v===G.Y||G.u.has(v))return;Z.has(v)?Z.delete(v):Z.add(v);draw()}
 $("svg").addEventListener("click",e=>{const g=e.target.closest(".node");if(g)toggle(g.dataset.v)});
 $("svg").addEventListener("keydown",e=>{const g=e.target.closest(".node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggle(g.dataset.v)}});
+function exText(){minimal(G);return lv.ex?`<p style="margin:8px 0 0">${lv.ex}</p>`:`<p style="margin:8px 0 0">${bestSet===null?"No set of measured variables blocks every backdoor path.":bestSet.length?`One minimal set: {${bestSet.join(", ")}}.`:"No adjustment is needed: there are no open backdoor paths."}</p>`}
+// practice (untimed): no points or lives; after a wrong try the player can ask to see the answer
+function offerReveal(why){if(timed||done)return;const b=document.createElement("div");b.className="btns";b.innerHTML='<button id="reveal">Show answer</button>';$("fb").firstElementChild.appendChild(b);
+ $("reveal").onclick=()=>{draw(true);done=true;$("submit").disabled=true;$("none").disabled=true;$("next").hidden=false;$("next").textContent=(!endless&&li===LEVELS.length-1)?"Start endless mode":"Next level";
+  $("fb").innerHTML=`<div class="fb"><div class="v n">Answer</div>${why&&why.length?`<ul>${why.map(w=>`<li>${w}</li>`).join("")}</ul>`:""}${exText()}</div>`}}
 function finish(ok,stars,msg,list){
- minimal(G);const ex=lv.ex?`<p style="margin:8px 0 0">${lv.ex}</p>`:`<p style="margin:8px 0 0">${bestSet===null?"No set of measured variables blocks every backdoor path.":bestSet.length?`One minimal set: {${bestSet.join(", ")}}.`:"No adjustment is needed: there are no open backdoor paths."}</p>`;
+ const ex=exText();
  $("fb").innerHTML=`<div class="fb"><div class="v ${ok?"y":"n"}">${msg}</div>${ok?`<div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>`:""}${list||""}${ok||lives<=0?ex:""}</div>`;
  if(ok){done=true;$("submit").disabled=true;$("none").disabled=true;$("next").hidden=false;
   $("next").textContent=(!endless&&li===LEVELS.length-1)?"Start endless mode":"Next level"}
@@ -308,15 +319,15 @@ function finish(ok,stars,msg,list){
  if(done)tStop();else tStart();
  hud()}
 $("submit").onclick=()=>{if(done)return;const m=minimal(G),dA=desc(G,G.A);
- if(valid(G,Z)){draw(true);const st=Z.size===m?3:2;score+=st*10;finish(true,st,Z.size===m?"Valid and minimal.":`Valid, but a smaller set exists (size ${m}).`);return}
- lives--;const why=[];const bad=[...Z].filter(z=>dA.has(z));if(bad.length)why.push(`${bad.join(", ")} ${bad.length>1?"are descendants":"is a descendant"} of A.`);
+ if(valid(G,Z)){draw(true);const st=Z.size===m?3:2;if(timed)score+=st*10;finish(true,st,Z.size===m?"Valid and minimal.":`Valid, but a smaller set exists (size ${m}).`);return}
+ if(timed)lives--;const why=[];const bad=[...Z].filter(z=>dA.has(z));if(bad.length)why.push(`${bad.join(", ")} ${bad.length>1?"are descendants":"is a descendant"} of A.`);
  for(const p of paths(G))if(!p.every(x=>x[2]===1)&&!blocked(G,p,Z))why.push(`Open: ${p[0][0]}${p.map(x=>(x[2]?" → ":" ← ")+x[1]).join("")}`);
  if(m===null)why.push("Hint: is there any valid set at all?");
  // paths and reasons are only revealed once the player is out of lives
- draw(lives<=0);finish(false,0,lives>0?"Not quite. Try again.":"Not quite.",lives>0?"":`<ul>${why.map(w=>`<li>${w}</li>`).join("")}</ul>`)};
+ draw(lives<=0);finish(false,0,lives>0?"Not quite. Try again.":"Not quite.",lives>0?"":`<ul>${why.map(w=>`<li>${w}</li>`).join("")}</ul>`);offerReveal(why)};
 $("none").onclick=()=>{if(done)return;const m=minimal(G);
- if(m===null){draw(true);score+=30;finish(true,3,"Correct: no valid set exists with the measured variables.")}
- else{lives--;draw(lives<=0);finish(false,0,lives>0?`A valid set does exist (smallest has ${m} variable${m===1?"":"s"}). Try again.`:"A valid set did exist.")}};
+ if(m===null){draw(true);if(timed)score+=30;finish(true,3,"Correct: no valid set exists with the measured variables.")}
+ else{if(timed)lives--;draw(lives<=0);finish(false,0,lives>0?`A valid set does exist (smallest has ${m} variable${m===1?"":"s"}). Try again.`:"A valid set did exist.");offerReveal([])}};
 $("skip").onclick=()=>{endless=true;load()};
 $("next").onclick=()=>{if(!endless&&li<LEVELS.length-1)li++;else endless=true;load()};
 load();choose();
